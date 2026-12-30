@@ -1,0 +1,15 @@
+# Full 300-dpi print outputs (stored locally on Drive; web previews live in outputs_web/)
+outputs_full/
+# Temporary / raw raster downloads
+*.tif
+*.tiff
+*.npz
+scratch/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+.env
+credentials*

@@ -1,0 +1,12 @@
+# Editorial & Technical Decisions - World Climate Atlas
+
+- **Visibility:** Private GitHub repository (`sounny/world-climate-atlas`).
+- **Scope:** 252 land countries and territories from GADM 4.1 (`countries_full.txt` order, smallest to largest). `XCA` (Caspian Sea water body) is excluded.
+- **Boundary Policy:** Source default is GADM 4.1 ADM0. **Morocco (`MAR`)** merges `gadm41_MAR_0.json` and `gadm41_ESH_0.json` with a display-pixel-relative morphological close (`0.6 px`, fallback `0.3 px`, `10 m`) to bridge the ~200 m GADM sliver along `27.67°N` on both the main map and the Robinson world locator inset. Consequently, no separate `ESH` entry appears in the atlas.
+- **Climatology:** CHELSA v2.1 (`1981-2010`), `BIO1` (annual mean temperature, °C) and `BIO12` (annual precipitation, mm/yr), calibrated from raw `uint16` (`fill = 65535 -> NaN`).
+- **Topography:** Copernicus DEM GLO-90 cached in each country's optimal equal-area projection (`LAEA`, `Albers Equal-Area`, or `Polar LAEA` for Antarctica) from `landcover-maps/outputs/{iso3}/display_cache.npz` (read-only input). Multi-directional hillshade (`315°/35°`, `290°/22°`, `20°/55°`) plus subtle topographic openness is computed on the unclipped DEM before clipping to the border.
+- **Classification:** Equal-area 3x3 tertiles (`33.3% / 66.7%`) computed per country with exact numeric `°C` and `mm/yr` break values printed on the legend. Empty classes (such as Morocco's `11` Cool & Dry at `0.0%`) are reported honestly rather than dropped or faked.
+- **Color Palette:** Blue-Neutral-Orange/Plum 3x3 ramp verified under Machado (2009) CVD simulation at severity `1.0` (`min dE76 = 17.36` normal, `17.08` deuteranopia, `15.57` protanopia, `15.89` tritanopia).
+- **Small Nations & Data-Coverage Honesty:** Units are tagged `full` (`>= 100` valid climate pixels), `small` (`10-99` pixels), or `microstate` (`< 10` pixels). Lapse-rate regressions and 200 m elevation bins are only reported when sufficient valid pixels and vertical relief exist (`>= 3` populated elevation bins).
+- **Storage Split:** Full 300-dpi print PNGs and A4 PDFs stay on Google Drive in `outputs_full/` (`.gitignore`d). Compact web previews (`outputs_web/{iso3}/*.jpg`), all 252 Markdown reports, JSON stats, CSV tables, global rollups, and all pipeline code are committed to the private GitHub repo.
+- **Attribution:** `Moulay Anwar Sounny-Slitine, PhD | sounny.com | December 2026`. No north arrows on maps (per user preference and polar validity), no area clutter in the poster header, no em/en dashes anywhere.

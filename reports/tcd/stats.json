@@ -1,0 +1,578 @@
+{
+  "iso3": "TCD",
+  "name": "Chad",
+  "continent": "Africa",
+  "author": "Moulay Anwar Sounny-Slitine, PhD",
+  "website": "sounny.com",
+  "date": "December 2026",
+  "data_tier": "full",
+  "chelsa_unique_valid_cells": 1547121,
+  "chelsa_unique_total_cells": 1547121,
+  "coastal_fallback_km": null,
+  "projection": {
+    "label": "Lambert Azimuthal Equal-Area (15.4\u00b0N, 18.7\u00b0E)",
+    "proj4": "+proj=laea +lat_0=15.3648 +lon_0=18.6667 +datum=WGS84 +units=m +no_defs",
+    "grid_shape": [
+      2600,
+      1662
+    ],
+    "pixel_dx_m": 721.56,
+    "pixel_dy_m": 721.7,
+    "pixel_km2": 0.52075
+  },
+  "boundary": {
+    "source": "GADM 4.1 ADM0",
+    "heal_distance_m": 432.93,
+    "raster_inside_area_km2": 1269946.0961,
+    "inside_pixels": 2438688
+  },
+  "raw_nan_counts": {
+    "bio1": 0,
+    "bio12": 0,
+    "dem": 0
+  },
+  "tertiles": {
+    "bio1_c": {
+      "t1": 26.812,
+      "t2": 27.95
+    },
+    "bio12_mm": {
+      "p1": 26.76,
+      "p2": 384.54
+    }
+  },
+  "national_summary": {
+    "bio1_c": {
+      "min": 10.47,
+      "p05": 22.37,
+      "p25": 25.736,
+      "t1": 26.812,
+      "median": 27.55,
+      "mean": 26.678,
+      "t2": 27.95,
+      "p75": 28.25,
+      "p95": 28.87,
+      "max": 29.55,
+      "std": 2.284
+    },
+    "bio12_mm": {
+      "min": 1.4,
+      "p05": 3.1,
+      "p25": 14.749,
+      "t1": 26.759,
+      "median": 112.259,
+      "mean": 305.3,
+      "t2": 384.542,
+      "p75": 584.153,
+      "p95": 1003.089,
+      "max": 1647.738,
+      "std": 355.203
+    },
+    "elev_m": {
+      "min": 163.629,
+      "p05": 269.283,
+      "p25": 333.377,
+      "t1": 355.894,
+      "median": 418.213,
+      "mean": 516.248,
+      "t2": 513.552,
+      "p75": 601.99,
+      "p95": 1049.732,
+      "max": 3356.751,
+      "std": 298.878
+    },
+    "empirical_lapse_rate_c_per_1000m": -5.69,
+    "pearson_r_bio1_elev": -0.881,
+    "pearson_r_bio12_elev": -0.254,
+    "pearson_r_bio1_bio12": 0.383
+  },
+  "classes": [
+    {
+      "code": 11,
+      "label": "Cool & Dry",
+      "temp_tertile": 1,
+      "precip_tertile": 1,
+      "pixels": 562041,
+      "area_km2": 292682.69,
+      "pct": 23.05,
+      "bio1_mean_c": 24.07,
+      "bio1_min_c": 13.37,
+      "bio1_max_c": 26.81,
+      "bio12_mean_mm": 8.3,
+      "bio12_min_mm": 1.4,
+      "bio12_max_mm": 26.8,
+      "elev_mean_m": 721.0,
+      "elev_max_m": 2697.3
+    },
+    {
+      "code": 21,
+      "label": "Moderate & Dry",
+      "temp_tertile": 2,
+      "precip_tertile": 1,
+      "pixels": 140576,
+      "area_km2": 73204.91,
+      "pct": 5.76,
+      "bio1_mean_c": 27.37,
+      "bio1_min_c": 26.81,
+      "bio1_max_c": 27.95,
+      "bio12_mean_mm": 13.5,
+      "bio12_min_mm": 4.7,
+      "bio12_max_mm": 26.8,
+      "elev_mean_m": 394.2,
+      "elev_max_m": 894.5
+    },
+    {
+      "code": 31,
+      "label": "Hot & Dry",
+      "temp_tertile": 3,
+      "precip_tertile": 1,
+      "pixels": 110279,
+      "area_km2": 57427.76,
+      "pct": 4.52,
+      "bio1_mean_c": 28.39,
+      "bio1_min_c": 27.95,
+      "bio1_max_c": 29.43,
+      "bio12_mean_mm": 16.4,
+      "bio12_min_mm": 5.4,
+      "bio12_max_mm": 26.8,
+      "elev_mean_m": 255.1,
+      "elev_max_m": 512.9
+    },
+    {
+      "code": 12,
+      "label": "Cool & Moderate",
+      "temp_tertile": 1,
+      "precip_tertile": 2,
+      "pixels": 195033,
+      "area_km2": 101563.38,
+      "pct": 8.0,
+      "bio1_mean_c": 23.29,
+      "bio1_min_c": 10.47,
+      "bio1_max_c": 26.81,
+      "bio12_mean_mm": 100.8,
+      "bio12_min_mm": 26.8,
+      "bio12_max_mm": 384.5,
+      "elev_mean_m": 1081.7,
+      "elev_max_m": 3356.8
+    },
+    {
+      "code": 22,
+      "label": "Moderate & Moderate",
+      "temp_tertile": 2,
+      "precip_tertile": 2,
+      "pixels": 247188,
+      "area_km2": 128723.08,
+      "pct": 10.14,
+      "bio1_mean_c": 27.53,
+      "bio1_min_c": 26.81,
+      "bio1_max_c": 27.95,
+      "bio12_mean_mm": 78.9,
+      "bio12_min_mm": 26.8,
+      "bio12_max_mm": 384.5,
+      "elev_mean_m": 368.2,
+      "elev_max_m": 1015.5
+    },
+    {
+      "code": 32,
+      "label": "Hot & Moderate",
+      "temp_tertile": 3,
+      "precip_tertile": 2,
+      "pixels": 370675,
+      "area_km2": 193028.9,
+      "pct": 15.2,
+      "bio1_mean_c": 28.59,
+      "bio1_min_c": 27.95,
+      "bio1_max_c": 29.55,
+      "bio12_mean_mm": 215.1,
+      "bio12_min_mm": 26.8,
+      "bio12_max_mm": 384.5,
+      "elev_mean_m": 334.4,
+      "elev_max_m": 661.5
+    },
+    {
+      "code": 13,
+      "label": "Cool & Wet",
+      "temp_tertile": 1,
+      "precip_tertile": 3,
+      "pixels": 55822,
+      "area_km2": 29069.29,
+      "pct": 2.29,
+      "bio1_mean_c": 26.09,
+      "bio1_min_c": 23.07,
+      "bio1_max_c": 26.81,
+      "bio12_mean_mm": 752.8,
+      "bio12_min_mm": 384.6,
+      "bio12_max_mm": 1647.7,
+      "elev_mean_m": 706.5,
+      "elev_max_m": 1352.0
+    },
+    {
+      "code": 23,
+      "label": "Moderate & Wet",
+      "temp_tertile": 2,
+      "precip_tertile": 3,
+      "pixels": 396896,
+      "area_km2": 206683.48,
+      "pct": 16.27,
+      "bio1_mean_c": 27.47,
+      "bio1_min_c": 26.81,
+      "bio1_max_c": 27.95,
+      "bio12_mean_mm": 871.8,
+      "bio12_min_mm": 384.5,
+      "bio12_max_mm": 1326.6,
+      "elev_mean_m": 440.5,
+      "elev_max_m": 784.5
+    },
+    {
+      "code": 33,
+      "label": "Hot & Wet",
+      "temp_tertile": 3,
+      "precip_tertile": 3,
+      "pixels": 360178,
+      "area_km2": 187562.59,
+      "pct": 14.77,
+      "bio1_mean_c": 28.45,
+      "bio1_min_c": 27.95,
+      "bio1_max_c": 29.25,
+      "bio12_mean_mm": 636.3,
+      "bio12_min_mm": 384.5,
+      "bio12_max_mm": 970.8,
+      "elev_mean_m": 360.9,
+      "elev_max_m": 649.5
+    }
+  ],
+  "elevation_bins_200m": [
+    {
+      "mid_m": 100.0,
+      "count": 28983,
+      "bio1_med": 28.55,
+      "bio1_p25": 28.45,
+      "bio1_p75": 28.65,
+      "bio12_med": 19.7,
+      "bio12_p25": 16.12,
+      "bio12_p75": 24.13
+    },
+    {
+      "mid_m": 300.0,
+      "count": 1085111,
+      "bio1_med": 28.15,
+      "bio1_p25": 27.65,
+      "bio1_p75": 28.65,
+      "bio12_med": 246.63,
+      "bio12_p25": 47.56,
+      "bio12_p75": 660.18
+    },
+    {
+      "mid_m": 500.0,
+      "count": 711379,
+      "bio1_med": 27.45,
+      "bio1_p25": 26.354,
+      "bio1_p75": 27.85,
+      "bio12_med": 333.41,
+      "bio12_p25": 10.31,
+      "bio12_p75": 737.24
+    },
+    {
+      "mid_m": 700.0,
+      "count": 286695,
+      "bio1_med": 24.526,
+      "bio1_p25": 23.219,
+      "bio1_p75": 26.35,
+      "bio12_med": 11.73,
+      "bio12_p25": 3.68,
+      "bio12_p75": 52.81
+    },
+    {
+      "mid_m": 900.0,
+      "count": 180469,
+      "bio1_med": 23.6,
+      "bio1_p25": 22.719,
+      "bio1_p75": 24.75,
+      "bio12_med": 25.6,
+      "bio12_p25": 4.92,
+      "bio12_p75": 118.83
+    },
+    {
+      "mid_m": 1100.0,
+      "count": 71588,
+      "bio1_med": 22.972,
+      "bio1_p25": 22.393,
+      "bio1_p75": 23.861,
+      "bio12_med": 39.09,
+      "bio12_p25": 9.27,
+      "bio12_p75": 85.23
+    },
+    {
+      "mid_m": 1300.0,
+      "count": 21964,
+      "bio1_med": 21.89,
+      "bio1_p25": 21.343,
+      "bio1_p75": 22.533,
+      "bio12_med": 17.38,
+      "bio12_p25": 10.71,
+      "bio12_p75": 34.23
+    },
+    {
+      "mid_m": 1500.0,
+      "count": 15394,
+      "bio1_med": 20.81,
+      "bio1_p25": 20.276,
+      "bio1_p75": 21.459,
+      "bio12_med": 23.93,
+      "bio12_p25": 15.14,
+      "bio12_p75": 47.65
+    },
+    {
+      "mid_m": 1700.0,
+      "count": 13292,
+      "bio1_med": 19.571,
+      "bio1_p25": 18.973,
+      "bio1_p75": 20.043,
+      "bio12_med": 25.24,
+      "bio12_p25": 18.64,
+      "bio12_p75": 45.39
+    },
+    {
+      "mid_m": 1900.0,
+      "count": 9298,
+      "bio1_med": 18.425,
+      "bio1_p25": 17.971,
+      "bio1_p75": 18.916,
+      "bio12_med": 31.05,
+      "bio12_p25": 23.43,
+      "bio12_p75": 60.14
+    },
+    {
+      "mid_m": 2100.0,
+      "count": 5708,
+      "bio1_med": 17.384,
+      "bio1_p25": 16.95,
+      "bio1_p75": 17.794,
+      "bio12_med": 48.18,
+      "bio12_p25": 31.7,
+      "bio12_p75": 74.84
+    },
+    {
+      "mid_m": 2300.0,
+      "count": 4682,
+      "bio1_med": 16.398,
+      "bio1_p25": 15.921,
+      "bio1_p75": 16.9,
+      "bio12_med": 73.03,
+      "bio12_p25": 41.48,
+      "bio12_p75": 93.2
+    },
+    {
+      "mid_m": 2500.0,
+      "count": 2473,
+      "bio1_med": 15.155,
+      "bio1_p25": 14.596,
+      "bio1_p75": 15.699,
+      "bio12_med": 72.19,
+      "bio12_p25": 41.44,
+      "bio12_p75": 98.22
+    },
+    {
+      "mid_m": 2700.0,
+      "count": 997,
+      "bio1_med": 13.744,
+      "bio1_p25": 13.346,
+      "bio1_p75": 14.308,
+      "bio12_med": 58.32,
+      "bio12_p25": 42.23,
+      "bio12_p75": 104.66
+    },
+    {
+      "mid_m": 2900.0,
+      "count": 405,
+      "bio1_med": 12.807,
+      "bio1_p25": 12.44,
+      "bio1_p75": 13.321,
+      "bio12_med": 206.6,
+      "bio12_p25": 97.77,
+      "bio12_p75": 234.34
+    },
+    {
+      "mid_m": 3100.0,
+      "count": 222,
+      "bio1_med": 11.958,
+      "bio1_p25": 11.564,
+      "bio1_p75": 12.372,
+      "bio12_med": 226.26,
+      "bio12_p25": 218.14,
+      "bio12_p75": 244.71
+    }
+  ],
+  "extrema": [
+    {
+      "kind": "Hottest pixel",
+      "lat": 13.7492,
+      "lon": 13.6262,
+      "bio1_c": 29.55,
+      "bio12_mm": 307.5,
+      "elev_m": 272.8
+    },
+    {
+      "kind": "Coldest pixel",
+      "lat": 19.7795,
+      "lon": 18.541,
+      "bio1_c": 10.47,
+      "bio12_mm": 222.6,
+      "elev_m": 3081.5
+    },
+    {
+      "kind": "Wettest pixel",
+      "lat": 7.4606,
+      "lon": 15.8472,
+      "bio1_c": 23.96,
+      "bio12_mm": 1647.7,
+      "elev_m": 956.3
+    },
+    {
+      "kind": "Driest pixel",
+      "lat": 20.9455,
+      "lon": 21.2011,
+      "bio1_c": 23.65,
+      "bio12_mm": 1.4,
+      "elev_m": 550.7
+    },
+    {
+      "kind": "Highest pixel",
+      "lat": 19.7926,
+      "lon": 18.5479,
+      "bio1_c": 11.73,
+      "bio12_mm": 227.6,
+      "elev_m": 3356.8
+    },
+    {
+      "kind": "Lowest pixel",
+      "lat": 17.1488,
+      "lon": 17.7427,
+      "bio1_c": 29.03,
+      "bio12_mm": 16.7,
+      "elev_m": 163.6
+    }
+  ],
+  "cities": [
+    {
+      "name": "N'Djamena",
+      "lat": 12.115,
+      "lon": 15.0472,
+      "bio1_c": 28.75,
+      "bio12_mm": 486.0,
+      "elev_m": 296.7,
+      "class_code": 33,
+      "class_label": "Hot & Wet"
+    },
+    {
+      "name": "Bongor",
+      "lat": 10.2859,
+      "lon": 15.3872,
+      "bio1_c": 28.35,
+      "bio12_mm": 768.3,
+      "elev_m": 328.1,
+      "class_code": 33,
+      "class_label": "Hot & Wet"
+    },
+    {
+      "name": "Sarh",
+      "lat": 9.15,
+      "lon": 18.39,
+      "bio1_c": 27.56,
+      "bio12_mm": 1015.5,
+      "elev_m": 367.4,
+      "class_code": 23,
+      "class_label": "Moderate & Wet"
+    },
+    {
+      "name": "Ab\u00e9ch\u00e9",
+      "lat": 13.84,
+      "lon": 20.83,
+      "bio1_c": 28.25,
+      "bio12_mm": 377.5,
+      "elev_m": 532.7,
+      "class_code": 32,
+      "class_label": "Hot & Moderate"
+    },
+    {
+      "name": "Moundou",
+      "lat": 8.55,
+      "lon": 16.09,
+      "bio1_c": 27.05,
+      "bio12_mm": 992.5,
+      "elev_m": 400.2,
+      "class_code": 23,
+      "class_label": "Moderate & Wet"
+    },
+    {
+      "name": "Kelo",
+      "lat": 9.3171,
+      "lon": 15.8,
+      "bio1_c": 27.45,
+      "bio12_mm": 936.3,
+      "elev_m": 377.6,
+      "class_code": 23,
+      "class_label": "Moderate & Wet"
+    },
+    {
+      "name": "Pala",
+      "lat": 9.3504,
+      "lon": 14.9666,
+      "bio1_c": 26.86,
+      "bio12_mm": 1048.6,
+      "elev_m": 458.2,
+      "class_code": 23,
+      "class_label": "Moderate & Wet"
+    },
+    {
+      "name": "Am Timan",
+      "lat": 11.0333,
+      "lon": 20.2833,
+      "bio1_c": 27.75,
+      "bio12_mm": 743.3,
+      "elev_m": 434.8,
+      "class_code": 23,
+      "class_label": "Moderate & Wet"
+    },
+    {
+      "name": "Doba",
+      "lat": 8.6504,
+      "lon": 16.85,
+      "bio1_c": 27.19,
+      "bio12_mm": 1002.1,
+      "elev_m": 386.6,
+      "class_code": 23,
+      "class_label": "Moderate & Wet"
+    },
+    {
+      "name": "Mongo",
+      "lat": 12.1837,
+      "lon": 18.7,
+      "bio1_c": 27.85,
+      "bio12_mm": 664.5,
+      "elev_m": 411.9,
+      "class_code": 23,
+      "class_label": "Moderate & Wet"
+    },
+    {
+      "name": "Ati",
+      "lat": 13.2171,
+      "lon": 18.3333,
+      "bio1_c": 28.85,
+      "bio12_mm": 343.5,
+      "elev_m": 333.4,
+      "class_code": 32,
+      "class_label": "Hot & Moderate"
+    },
+    {
+      "name": "La\u00ef",
+      "lat": 9.395,
+      "lon": 16.305,
+      "bio1_c": 27.75,
+      "bio12_mm": 973.2,
+      "elev_m": 359.9,
+      "class_code": 23,
+      "class_label": "Moderate & Wet"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+code,label,temp_tertile,precip_tertile,pixels,area_km2,pct,bio1_mean_c,bio1_min_c,bio1_max_c,bio12_mean_mm,bio12_min_mm,bio12_max_mm,elev_mean_m,elev_max_m
+11,Cool & Dry,1,1,0,0.0,0.0,,,,,,,,
+21,Moderate & Dry,2,1,0,0.0,0.0,,,,,,,,
+31,Hot & Dry,3,1,14341,4.51,33.33,26.05,26.05,26.05,1929.2,1924.8,1934.5,5.2,15.0
+12,Cool & Moderate,1,2,0,0.0,0.0,,,,,,,,
+22,Moderate & Moderate,2,2,0,0.0,0.0,,,,,,,,
+32,Hot & Moderate,3,2,14341,4.51,33.33,26.05,26.05,26.05,1943.0,1934.5,1950.8,3.7,15.2
+13,Cool & Wet,1,3,0,0.0,0.0,,,,,,,,
+23,Moderate & Wet,2,3,0,0.0,0.0,,,,,,,,
+33,Hot & Wet,3,3,14341,4.51,33.33,26.06,26.05,26.15,1984.8,1950.8,2074.3,4.2,16.5

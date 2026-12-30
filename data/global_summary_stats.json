@@ -1,0 +1,383 @@
+{
+  "total_units": 252,
+  "tiers": {
+    "full": 242,
+    "small": 9,
+    "microstate": 1
+  },
+  "continents": {
+    "Asia": 53,
+    "Europe": 52,
+    "Africa": 58,
+    "Oceania": 28,
+    "North America": 42,
+    "Antarctica": 5,
+    "South America": 14
+  },
+  "full_countries_with_empty_11_cool_dry": 16,
+  "full_countries_with_empty_33_hot_wet": 10,
+  "hottest_top10": [
+    {
+      "iso3": "SEN",
+      "name": "Senegal",
+      "bio1_mean_c": 28.62
+    },
+    {
+      "iso3": "BFA",
+      "name": "Burkina Faso",
+      "bio1_mean_c": 28.454
+    },
+    {
+      "iso3": "MLI",
+      "name": "Mali",
+      "bio1_mean_c": 28.437
+    },
+    {
+      "iso3": "DJI",
+      "name": "Djibouti",
+      "bio1_mean_c": 28.153
+    },
+    {
+      "iso3": "GMB",
+      "name": "Gambia",
+      "bio1_mean_c": 27.784
+    },
+    {
+      "iso3": "OMN",
+      "name": "Oman",
+      "bio1_mean_c": 27.648
+    },
+    {
+      "iso3": "ARE",
+      "name": "United Arab Emirates",
+      "bio1_mean_c": 27.535
+    },
+    {
+      "iso3": "GNB",
+      "name": "Guinea-Bissau",
+      "bio1_mean_c": 27.485
+    },
+    {
+      "iso3": "BEN",
+      "name": "Benin",
+      "bio1_mean_c": 27.381
+    },
+    {
+      "iso3": "SSD",
+      "name": "South Sudan",
+      "bio1_mean_c": 27.319
+    }
+  ],
+  "coldest_top10": [
+    {
+      "iso3": "ATA",
+      "name": "Antarctica",
+      "bio1_mean_c": -34.959
+    },
+    {
+      "iso3": "GRL",
+      "name": "Greenland",
+      "bio1_mean_c": -18.688
+    },
+    {
+      "iso3": "SJM",
+      "name": "Svalbard and Jan Mayen",
+      "bio1_mean_c": -8.928
+    },
+    {
+      "iso3": "RUS",
+      "name": "Russia",
+      "bio1_mean_c": -4.035
+    },
+    {
+      "iso3": "CAN",
+      "name": "Canada",
+      "bio1_mean_c": -4.03
+    },
+    {
+      "iso3": "SGS",
+      "name": "South Georgia and the South Sandwich Islands",
+      "bio1_mean_c": -1.803
+    },
+    {
+      "iso3": "BVT",
+      "name": "Bouvet Island",
+      "bio1_mean_c": -1.564
+    },
+    {
+      "iso3": "HMD",
+      "name": "Heard Island and McDonald Islands",
+      "bio1_mean_c": -1.259
+    },
+    {
+      "iso3": "TJK",
+      "name": "Tajikistan",
+      "bio1_mean_c": -0.24
+    },
+    {
+      "iso3": "KGZ",
+      "name": "Kyrgyzstan",
+      "bio1_mean_c": 0.182
+    }
+  ],
+  "wettest_top10": [
+    {
+      "iso3": "ASM",
+      "name": "American Samoa",
+      "bio12_mean_mm": 5492.597
+    },
+    {
+      "iso3": "WLF",
+      "name": "Wallis and Futuna",
+      "bio12_mean_mm": 4601.959
+    },
+    {
+      "iso3": "FSM",
+      "name": "Micronesia",
+      "bio12_mean_mm": 4542.413
+    },
+    {
+      "iso3": "WSM",
+      "name": "Samoa",
+      "bio12_mean_mm": 4076.432
+    },
+    {
+      "iso3": "PLW",
+      "name": "Palau",
+      "bio12_mean_mm": 3932.553
+    },
+    {
+      "iso3": "BRN",
+      "name": "Brunei",
+      "bio12_mean_mm": 3904.934
+    },
+    {
+      "iso3": "SLB",
+      "name": "Solomon Islands",
+      "bio12_mean_mm": 3783.874
+    },
+    {
+      "iso3": "CRI",
+      "name": "Costa Rica",
+      "bio12_mean_mm": 3716.061
+    },
+    {
+      "iso3": "TKL",
+      "name": "Tokelau",
+      "bio12_mean_mm": 3331.435
+    },
+    {
+      "iso3": "PNG",
+      "name": "Papua New Guinea",
+      "bio12_mean_mm": 3298.655
+    }
+  ],
+  "driest_top10": [
+    {
+      "iso3": "EGY",
+      "name": "Egypt",
+      "bio12_mean_mm": 12.316
+    },
+    {
+      "iso3": "LBY",
+      "name": "Libya",
+      "bio12_mean_mm": 30.285
+    },
+    {
+      "iso3": "OMN",
+      "name": "Oman",
+      "bio12_mean_mm": 67.856
+    },
+    {
+      "iso3": "DZA",
+      "name": "Algeria",
+      "bio12_mean_mm": 74.626
+    },
+    {
+      "iso3": "ARE",
+      "name": "United Arab Emirates",
+      "bio12_mean_mm": 77.97
+    },
+    {
+      "iso3": "BHR",
+      "name": "Bahrain",
+      "bio12_mean_mm": 83.309
+    },
+    {
+      "iso3": "SAU",
+      "name": "Saudi Arabia",
+      "bio12_mean_mm": 89.649
+    },
+    {
+      "iso3": "MRT",
+      "name": "Mauritania",
+      "bio12_mean_mm": 92.457
+    },
+    {
+      "iso3": "QAT",
+      "name": "Qatar",
+      "bio12_mean_mm": 93.875
+    },
+    {
+      "iso3": "KWT",
+      "name": "Kuwait",
+      "bio12_mean_mm": 122.117
+    }
+  ],
+  "widest_temp_range_top10": [
+    {
+      "iso3": "PAK",
+      "name": "Pakistan",
+      "bio1_range_c": 60.34
+    },
+    {
+      "iso3": "USA",
+      "name": "United States",
+      "bio1_range_c": 53.84
+    },
+    {
+      "iso3": "CHN",
+      "name": "China",
+      "bio1_range_c": 52.31
+    },
+    {
+      "iso3": "ATA",
+      "name": "Antarctica",
+      "bio1_range_c": 52.24
+    },
+    {
+      "iso3": "AFG",
+      "name": "Afghanistan",
+      "bio1_range_c": 51.47
+    },
+    {
+      "iso3": "NPL",
+      "name": "Nepal",
+      "bio1_range_c": 50.8
+    },
+    {
+      "iso3": "IND",
+      "name": "India",
+      "bio1_range_c": 50.01
+    },
+    {
+      "iso3": "TJK",
+      "name": "Tajikistan",
+      "bio1_range_c": 47.9
+    },
+    {
+      "iso3": "KGZ",
+      "name": "Kyrgyzstan",
+      "bio1_range_c": 46.14
+    },
+    {
+      "iso3": "ARG",
+      "name": "Argentina",
+      "bio1_range_c": 44.49
+    }
+  ],
+  "widest_precip_range_top10": [
+    {
+      "iso3": "PER",
+      "name": "Peru",
+      "bio12_range_mm": 6547.4
+    },
+    {
+      "iso3": "CHL",
+      "name": "Chile",
+      "bio12_range_mm": 6534.1
+    },
+    {
+      "iso3": "ETH",
+      "name": "Ethiopia",
+      "bio12_range_mm": 6476.8
+    },
+    {
+      "iso3": "IND",
+      "name": "India",
+      "bio12_range_mm": 6414.5
+    },
+    {
+      "iso3": "USA",
+      "name": "United States",
+      "bio12_range_mm": 6399.3
+    },
+    {
+      "iso3": "CAN",
+      "name": "Canada",
+      "bio12_range_mm": 6378.5
+    },
+    {
+      "iso3": "CHN",
+      "name": "China",
+      "bio12_range_mm": 6370.9
+    },
+    {
+      "iso3": "ARG",
+      "name": "Argentina",
+      "bio12_range_mm": 6370.1
+    },
+    {
+      "iso3": "NPL",
+      "name": "Nepal",
+      "bio12_range_mm": 6298.1
+    },
+    {
+      "iso3": "VEN",
+      "name": "Venezuela",
+      "bio12_range_mm": 6282.6
+    }
+  ],
+  "steepest_lapse_rate_top10": [
+    {
+      "iso3": "AUS",
+      "name": "Australia",
+      "lapse_rate_c_per_1000m": -10.59
+    },
+    {
+      "iso3": "ATA",
+      "name": "Antarctica",
+      "lapse_rate_c_per_1000m": -9.95
+    },
+    {
+      "iso3": "PAK",
+      "name": "Pakistan",
+      "lapse_rate_c_per_1000m": -8.16
+    },
+    {
+      "iso3": "SWE",
+      "name": "Sweden",
+      "lapse_rate_c_per_1000m": -8.01
+    },
+    {
+      "iso3": "IRQ",
+      "name": "Iraq",
+      "lapse_rate_c_per_1000m": -7.71
+    },
+    {
+      "iso3": "AFG",
+      "name": "Afghanistan",
+      "lapse_rate_c_per_1000m": -7.66
+    },
+    {
+      "iso3": "FIN",
+      "name": "Finland",
+      "lapse_rate_c_per_1000m": -7.28
+    },
+    {
+      "iso3": "URY",
+      "name": "Uruguay",
+      "lapse_rate_c_per_1000m": -7.17
+    },
+    {
+      "iso3": "BRA",
+      "name": "Brazil",
+      "lapse_rate_c_per_1000m": -7.09
+    },
+    {
+      "iso3": "IND",
+      "name": "India",
+      "lapse_rate_c_per_1000m": -7.02
+    }
+  ]
+}

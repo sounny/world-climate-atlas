@@ -1,0 +1,337 @@
+{
+  "iso3": "WLF",
+  "name": "Wallis and Futuna",
+  "continent": "Oceania",
+  "author": "Moulay Anwar Sounny-Slitine, PhD",
+  "website": "sounny.com",
+  "date": "December 2026",
+  "data_tier": "full",
+  "chelsa_unique_valid_cells": 293,
+  "chelsa_unique_total_cells": 293,
+  "coastal_fallback_km": null,
+  "projection": {
+    "label": "Lambert Azimuthal Equal-Area (13.8\u00b0S, 177.1\u00b0W)",
+    "proj4": "+proj=laea +lat_0=-13.7685 +lon_0=-177.1087 +datum=WGS84 +units=m +no_defs",
+    "grid_shape": [
+      1534,
+      2600
+    ],
+    "pixel_dx_m": 90.71,
+    "pixel_dy_m": 90.71,
+    "pixel_km2": 0.008228
+  },
+  "boundary": {
+    "source": "GADM 4.1 ADM0",
+    "heal_distance_m": 54.43,
+    "raster_inside_area_km2": 155.7556,
+    "inside_pixels": 18929
+  },
+  "raw_nan_counts": {
+    "bio1": 0,
+    "bio12": 1740,
+    "dem": 0
+  },
+  "tertiles": {
+    "bio1_c": {
+      "t1": 26.336,
+      "t2": 26.643
+    },
+    "bio12_mm": {
+      "p1": 4083.63,
+      "p2": 4872.77
+    }
+  },
+  "national_summary": {
+    "bio1_c": {
+      "min": 24.558,
+      "p05": 25.295,
+      "p25": 26.152,
+      "t1": 26.336,
+      "median": 26.513,
+      "mean": 26.34,
+      "t2": 26.643,
+      "p75": 26.677,
+      "p95": 26.766,
+      "max": 26.85,
+      "std": 0.469
+    },
+    "bio12_mm": {
+      "min": 3381.835,
+      "p05": 3604.321,
+      "p25": 3960.319,
+      "t1": 4083.628,
+      "median": 4426.609,
+      "mean": 4601.959,
+      "t2": 4872.772,
+      "p75": 5099.014,
+      "p95": 6178.887,
+      "max": 6520.396,
+      "std": 781.867
+    },
+    "elev_m": {
+      "min": -1.585,
+      "p05": 0.0,
+      "p25": 14.656,
+      "t1": 22.061,
+      "median": 41.398,
+      "mean": 84.433,
+      "t2": 79.544,
+      "p75": 114.127,
+      "p95": 320.874,
+      "max": 508.713,
+      "std": 102.045
+    },
+    "empirical_lapse_rate_c_per_1000m": -3.36,
+    "pearson_r_bio1_elev": -0.946,
+    "pearson_r_bio12_elev": 0.843,
+    "pearson_r_bio1_bio12": -0.91
+  },
+  "classes": [
+    {
+      "code": 11,
+      "label": "Cool & Dry",
+      "temp_tertile": 1,
+      "precip_tertile": 1,
+      "pixels": 0,
+      "area_km2": 0.0,
+      "pct": 0.0,
+      "bio1_mean_c": null,
+      "bio1_min_c": null,
+      "bio1_max_c": null,
+      "bio12_mean_mm": null,
+      "bio12_min_mm": null,
+      "bio12_max_mm": null,
+      "elev_mean_m": null,
+      "elev_max_m": null
+    },
+    {
+      "code": 21,
+      "label": "Moderate & Dry",
+      "temp_tertile": 2,
+      "precip_tertile": 1,
+      "pixels": 810,
+      "area_km2": 6.67,
+      "pct": 4.28,
+      "bio1_mean_c": 26.58,
+      "bio1_min_c": 26.43,
+      "bio1_max_c": 26.64,
+      "bio12_mean_mm": 3895.1,
+      "bio12_min_mm": 3566.3,
+      "bio12_max_mm": 4083.1,
+      "elev_mean_m": 13.3,
+      "elev_max_m": 105.2
+    },
+    {
+      "code": 31,
+      "label": "Hot & Dry",
+      "temp_tertile": 3,
+      "precip_tertile": 1,
+      "pixels": 5500,
+      "area_km2": 45.26,
+      "pct": 29.06,
+      "bio1_mean_c": 26.73,
+      "bio1_min_c": 26.64,
+      "bio1_max_c": 26.85,
+      "bio12_mean_mm": 3814.0,
+      "bio12_min_mm": 3381.8,
+      "bio12_max_mm": 4083.6,
+      "elev_mean_m": 16.8,
+      "elev_max_m": 99.0
+    },
+    {
+      "code": 12,
+      "label": "Cool & Moderate",
+      "temp_tertile": 1,
+      "precip_tertile": 2,
+      "pixels": 825,
+      "area_km2": 6.79,
+      "pct": 4.36,
+      "bio1_mean_c": 26.19,
+      "bio1_min_c": 25.1,
+      "bio1_max_c": 26.34,
+      "bio12_mean_mm": 4696.0,
+      "bio12_min_mm": 4271.3,
+      "bio12_max_mm": 4872.3,
+      "elev_mean_m": 100.5,
+      "elev_max_m": 372.1
+    },
+    {
+      "code": 22,
+      "label": "Moderate & Moderate",
+      "temp_tertile": 2,
+      "precip_tertile": 2,
+      "pixels": 4674,
+      "area_km2": 38.46,
+      "pct": 24.69,
+      "bio1_mean_c": 26.51,
+      "bio1_min_c": 26.34,
+      "bio1_max_c": 26.64,
+      "bio12_mean_mm": 4440.3,
+      "bio12_min_mm": 4083.6,
+      "bio12_max_mm": 4872.0,
+      "elev_mean_m": 41.7,
+      "elev_max_m": 150.0
+    },
+    {
+      "code": 32,
+      "label": "Hot & Moderate",
+      "temp_tertile": 3,
+      "precip_tertile": 2,
+      "pixels": 810,
+      "area_km2": 6.67,
+      "pct": 4.28,
+      "bio1_mean_c": 26.67,
+      "bio1_min_c": 26.64,
+      "bio1_max_c": 26.75,
+      "bio12_mean_mm": 4187.1,
+      "bio12_min_mm": 4083.8,
+      "bio12_max_mm": 4503.1,
+      "elev_mean_m": 24.5,
+      "elev_max_m": 48.8
+    },
+    {
+      "code": 13,
+      "label": "Cool & Wet",
+      "temp_tertile": 1,
+      "precip_tertile": 3,
+      "pixels": 5485,
+      "area_km2": 45.13,
+      "pct": 28.98,
+      "bio1_mean_c": 25.73,
+      "bio1_min_c": 24.56,
+      "bio1_max_c": 26.34,
+      "bio12_mean_mm": 5621.0,
+      "bio12_min_mm": 4873.0,
+      "bio12_max_mm": 6520.4,
+      "elev_mean_m": 207.3,
+      "elev_max_m": 508.7
+    },
+    {
+      "code": 23,
+      "label": "Moderate & Wet",
+      "temp_tertile": 2,
+      "precip_tertile": 3,
+      "pixels": 825,
+      "area_km2": 6.79,
+      "pct": 4.36,
+      "bio1_mean_c": 26.41,
+      "bio1_min_c": 26.34,
+      "bio1_max_c": 26.52,
+      "bio12_mean_mm": 5002.7,
+      "bio12_min_mm": 4873.2,
+      "bio12_max_mm": 5411.1,
+      "elev_mean_m": 73.3,
+      "elev_max_m": 141.3
+    },
+    {
+      "code": 33,
+      "label": "Hot & Wet",
+      "temp_tertile": 3,
+      "precip_tertile": 3,
+      "pixels": 0,
+      "area_km2": 0.0,
+      "pct": 0.0,
+      "bio1_mean_c": null,
+      "bio1_min_c": null,
+      "bio1_max_c": null,
+      "bio12_mean_mm": null,
+      "bio12_min_mm": null,
+      "bio12_max_mm": null,
+      "elev_mean_m": null,
+      "elev_max_m": null
+    }
+  ],
+  "elevation_bins_200m": [
+    {
+      "mid_m": -100.0,
+      "count": 130,
+      "bio1_med": 26.752,
+      "bio1_p25": 26.737,
+      "bio1_p75": 26.772,
+      "bio12_med": 3841.41,
+      "bio12_p25": 3678.23,
+      "bio12_p75": 3905.28
+    },
+    {
+      "mid_m": 100.0,
+      "count": 16129,
+      "bio1_med": 26.571,
+      "bio1_p25": 26.366,
+      "bio1_p75": 26.695,
+      "bio12_med": 4252.18,
+      "bio12_p25": 3920.93,
+      "bio12_p75": 4822.7
+    },
+    {
+      "mid_m": 300.0,
+      "count": 2358,
+      "bio1_med": 25.492,
+      "bio1_p25": 25.275,
+      "bio1_p75": 25.671,
+      "bio12_med": 5946.65,
+      "bio12_p25": 5582.07,
+      "bio12_p75": 6276.77
+    },
+    {
+      "mid_m": 500.0,
+      "count": 312,
+      "bio1_med": 24.871,
+      "bio1_p25": 24.752,
+      "bio1_p75": 24.999,
+      "bio12_med": 6332.7,
+      "bio12_p25": 5967.63,
+      "bio12_p75": 6332.7
+    }
+  ],
+  "extrema": [
+    {
+      "kind": "Hottest pixel",
+      "lat": -13.1837,
+      "lon": -176.2045,
+      "bio1_c": 26.85,
+      "bio12_mm": 3526.7,
+      "elev_m": 3.7
+    },
+    {
+      "kind": "Coldest pixel",
+      "lat": -14.2712,
+      "lon": -178.1381,
+      "bio1_c": 24.56,
+      "bio12_mm": 6332.7,
+      "elev_m": 488.3
+    },
+    {
+      "kind": "Wettest pixel",
+      "lat": -14.338,
+      "lon": -178.0375,
+      "bio1_c": 25.46,
+      "bio12_mm": 6520.4,
+      "elev_m": 310.8
+    },
+    {
+      "kind": "Driest pixel",
+      "lat": -13.2896,
+      "lon": -176.2502,
+      "bio1_c": 26.8,
+      "bio12_mm": 3381.8,
+      "elev_m": 2.7
+    },
+    {
+      "kind": "Highest pixel",
+      "lat": -14.2703,
+      "lon": -178.1389,
+      "bio1_c": 24.68,
+      "bio12_mm": 6332.7,
+      "elev_m": 508.7
+    },
+    {
+      "kind": "Lowest pixel",
+      "lat": -13.319,
+      "lon": -176.225,
+      "bio1_c": 26.74,
+      "bio12_mm": 3664.9,
+      "elev_m": -1.6
+    }
+  ],
+  "cities": []
+}

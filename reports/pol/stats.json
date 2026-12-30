@@ -1,0 +1,538 @@
+{
+  "iso3": "POL",
+  "name": "Poland",
+  "continent": "Europe",
+  "author": "Moulay Anwar Sounny-Slitine, PhD",
+  "website": "sounny.com",
+  "date": "December 2026",
+  "data_tier": "full",
+  "chelsa_unique_valid_cells": 593589,
+  "chelsa_unique_total_cells": 593589,
+  "coastal_fallback_km": null,
+  "projection": {
+    "label": "Lambert Azimuthal Equal-Area (52.1\u00b0N, 19.4\u00b0E)",
+    "proj4": "+proj=laea +lat_0=52.1296 +lon_0=19.3935 +datum=WGS84 +units=m +no_defs",
+    "grid_shape": [
+      2429,
+      2600
+    ],
+    "pixel_dx_m": 280.95,
+    "pixel_dy_m": 280.91,
+    "pixel_km2": 0.078922
+  },
+  "boundary": {
+    "source": "GADM 4.1 ADM0",
+    "heal_distance_m": 168.57,
+    "raster_inside_area_km2": 312416.979,
+    "inside_pixels": 3958544
+  },
+  "raw_nan_counts": {
+    "bio1": 0,
+    "bio12": 0,
+    "dem": 0
+  },
+  "tertiles": {
+    "bio1_c": {
+      "t1": 8.05,
+      "t2": 8.65
+    },
+    "bio12_mm": {
+      "p1": 591.01,
+      "p2": 653.45
+    }
+  },
+  "national_summary": {
+    "bio1_c": {
+      "min": -2.451,
+      "p05": 7.197,
+      "p25": 7.85,
+      "t1": 8.05,
+      "median": 8.362,
+      "mean": 8.29,
+      "t2": 8.65,
+      "p75": 8.765,
+      "p95": 9.25,
+      "max": 9.75,
+      "std": 0.705
+    },
+    "bio12_mm": {
+      "min": 493.068,
+      "p05": 538.266,
+      "p25": 577.662,
+      "t1": 591.015,
+      "median": 619.659,
+      "mean": 647.669,
+      "t2": 653.45,
+      "p75": 681.358,
+      "p95": 847.528,
+      "max": 2329.421,
+      "std": 112.626
+    },
+    "elev_m": {
+      "min": -78.058,
+      "p05": 44.647,
+      "p25": 104.201,
+      "t1": 118.1,
+      "median": 147.911,
+      "mean": 174.553,
+      "t2": 179.61,
+      "p75": 204.834,
+      "p95": 392.122,
+      "max": 2314.673,
+      "std": 129.463
+    },
+    "empirical_lapse_rate_c_per_1000m": -4.84,
+    "pearson_r_bio1_elev": -0.552,
+    "pearson_r_bio12_elev": 0.783,
+    "pearson_r_bio1_bio12": -0.521
+  },
+  "classes": [
+    {
+      "code": 11,
+      "label": "Cool & Dry",
+      "temp_tertile": 1,
+      "precip_tertile": 1,
+      "pixels": 172822,
+      "area_km2": 13639.49,
+      "pct": 4.37,
+      "bio1_mean_c": 7.77,
+      "bio1_min_c": 7.05,
+      "bio1_max_c": 8.05,
+      "bio12_mean_mm": 574.1,
+      "bio12_min_mm": 535.6,
+      "bio12_max_mm": 591.0,
+      "elev_mean_m": 130.5,
+      "elev_max_m": 355.6
+    },
+    {
+      "code": 21,
+      "label": "Moderate & Dry",
+      "temp_tertile": 2,
+      "precip_tertile": 1,
+      "pixels": 587024,
+      "area_km2": 46329.22,
+      "pct": 14.83,
+      "bio1_mean_c": 8.35,
+      "bio1_min_c": 8.05,
+      "bio1_max_c": 8.65,
+      "bio12_mean_mm": 558.7,
+      "bio12_min_mm": 493.1,
+      "bio12_max_mm": 591.0,
+      "elev_mean_m": 123.7,
+      "elev_max_m": 333.0
+    },
+    {
+      "code": 31,
+      "label": "Hot & Dry",
+      "temp_tertile": 3,
+      "precip_tertile": 1,
+      "pixels": 559666,
+      "area_km2": 44170.07,
+      "pct": 14.14,
+      "bio1_mean_c": 8.97,
+      "bio1_min_c": 8.65,
+      "bio1_max_c": 9.67,
+      "bio12_mean_mm": 560.4,
+      "bio12_min_mm": 494.1,
+      "bio12_max_mm": 591.0,
+      "elev_mean_m": 101.6,
+      "elev_max_m": 281.7
+    },
+    {
+      "code": 12,
+      "label": "Cool & Moderate",
+      "temp_tertile": 1,
+      "precip_tertile": 2,
+      "pixels": 496862,
+      "area_km2": 39213.44,
+      "pct": 12.55,
+      "bio1_mean_c": 7.61,
+      "bio1_min_c": 6.55,
+      "bio1_max_c": 8.05,
+      "bio12_mean_mm": 623.2,
+      "bio12_min_mm": 591.0,
+      "bio12_max_mm": 653.5,
+      "elev_mean_m": 148.6,
+      "elev_max_m": 548.0
+    },
+    {
+      "code": 22,
+      "label": "Moderate & Moderate",
+      "temp_tertile": 2,
+      "precip_tertile": 2,
+      "pixels": 390897,
+      "area_km2": 30850.45,
+      "pct": 9.87,
+      "bio1_mean_c": 8.35,
+      "bio1_min_c": 8.05,
+      "bio1_max_c": 8.65,
+      "bio12_mean_mm": 618.2,
+      "bio12_min_mm": 591.0,
+      "bio12_max_mm": 653.5,
+      "elev_mean_m": 190.8,
+      "elev_max_m": 416.5
+    },
+    {
+      "code": 32,
+      "label": "Hot & Moderate",
+      "temp_tertile": 3,
+      "precip_tertile": 2,
+      "pixels": 431757,
+      "area_km2": 34075.21,
+      "pct": 10.91,
+      "bio1_mean_c": 9.03,
+      "bio1_min_c": 8.65,
+      "bio1_max_c": 9.75,
+      "bio12_mean_mm": 619.0,
+      "bio12_min_mm": 591.0,
+      "bio12_max_mm": 653.5,
+      "elev_mean_m": 134.4,
+      "elev_max_m": 316.7
+    },
+    {
+      "code": 13,
+      "label": "Cool & Wet",
+      "temp_tertile": 1,
+      "precip_tertile": 3,
+      "pixels": 583805,
+      "area_km2": 46075.17,
+      "pct": 14.75,
+      "bio1_mean_c": 7.31,
+      "bio1_min_c": -2.45,
+      "bio1_max_c": 8.05,
+      "bio12_mean_mm": 806.3,
+      "bio12_min_mm": 653.5,
+      "bio12_max_mm": 2329.4,
+      "elev_mean_m": 318.7,
+      "elev_max_m": 2314.7
+    },
+    {
+      "code": 23,
+      "label": "Moderate & Wet",
+      "temp_tertile": 2,
+      "precip_tertile": 3,
+      "pixels": 402536,
+      "area_km2": 31769.02,
+      "pct": 10.17,
+      "bio1_mean_c": 8.36,
+      "bio1_min_c": 8.05,
+      "bio1_max_c": 8.65,
+      "bio12_mean_mm": 734.1,
+      "bio12_min_mm": 653.5,
+      "bio12_max_mm": 1114.3,
+      "elev_mean_m": 200.3,
+      "elev_max_m": 475.6
+    },
+    {
+      "code": 33,
+      "label": "Hot & Wet",
+      "temp_tertile": 3,
+      "precip_tertile": 3,
+      "pixels": 333175,
+      "area_km2": 26294.9,
+      "pct": 8.42,
+      "bio1_mean_c": 8.92,
+      "bio1_min_c": 8.65,
+      "bio1_max_c": 9.65,
+      "bio12_mean_mm": 714.9,
+      "bio12_min_mm": 653.5,
+      "bio12_max_mm": 964.9,
+      "elev_mean_m": 197.7,
+      "elev_max_m": 367.7
+    }
+  ],
+  "elevation_bins_200m": [
+    {
+      "mid_m": -100.0,
+      "count": 9135,
+      "bio1_med": 8.45,
+      "bio1_p25": 8.35,
+      "bio1_p75": 8.55,
+      "bio12_med": 661.46,
+      "bio12_p25": 618.52,
+      "bio12_p75": 683.71
+    },
+    {
+      "mid_m": 100.0,
+      "count": 2907540,
+      "bio1_med": 8.421,
+      "bio1_p25": 7.85,
+      "bio1_p75": 8.85,
+      "bio12_med": 599.63,
+      "bio12_p25": 567.66,
+      "bio12_p75": 640.93
+    },
+    {
+      "mid_m": 300.0,
+      "count": 851077,
+      "bio1_med": 8.45,
+      "bio1_p25": 8.192,
+      "bio1_p75": 8.699,
+      "bio12_med": 677.75,
+      "bio12_p25": 634.81,
+      "bio12_p75": 748.15
+    },
+    {
+      "mid_m": 500.0,
+      "count": 106547,
+      "bio1_med": 7.35,
+      "bio1_p25": 7.061,
+      "bio1_p75": 7.651,
+      "bio12_med": 884.22,
+      "bio12_p25": 819.9,
+      "bio12_p75": 966.61
+    },
+    {
+      "mid_m": 700.0,
+      "count": 57492,
+      "bio1_med": 6.414,
+      "bio1_p25": 6.123,
+      "bio1_p75": 6.662,
+      "bio12_med": 1020.75,
+      "bio12_p25": 924.15,
+      "bio12_p75": 1112.42
+    },
+    {
+      "mid_m": 900.0,
+      "count": 19404,
+      "bio1_med": 5.351,
+      "bio1_p25": 5.052,
+      "bio1_p75": 5.614,
+      "bio12_med": 1174.54,
+      "bio12_p25": 1080.15,
+      "bio12_p75": 1308.79
+    },
+    {
+      "mid_m": 1100.0,
+      "count": 4960,
+      "bio1_med": 4.329,
+      "bio1_p25": 4.024,
+      "bio1_p75": 4.581,
+      "bio12_med": 1323.43,
+      "bio12_p25": 1183.46,
+      "bio12_p75": 1421.48
+    },
+    {
+      "mid_m": 1300.0,
+      "count": 1205,
+      "bio1_med": 3.055,
+      "bio1_p25": 2.671,
+      "bio1_p75": 3.486,
+      "bio12_med": 1533.65,
+      "bio12_p25": 1354.67,
+      "bio12_p75": 1644.11
+    },
+    {
+      "mid_m": 1500.0,
+      "count": 543,
+      "bio1_med": 1.814,
+      "bio1_p25": 1.433,
+      "bio1_p75": 2.112,
+      "bio12_med": 1799.05,
+      "bio12_p25": 1691.52,
+      "bio12_p75": 1874.75
+    },
+    {
+      "mid_m": 1700.0,
+      "count": 371,
+      "bio1_med": 0.659,
+      "bio1_p25": 0.341,
+      "bio1_p75": 0.999,
+      "bio12_med": 1943.51,
+      "bio12_p25": 1871.61,
+      "bio12_p75": 2045.09
+    },
+    {
+      "mid_m": 1900.0,
+      "count": 203,
+      "bio1_med": -0.271,
+      "bio1_p25": -0.623,
+      "bio1_p75": -0.047,
+      "bio12_med": 2125.49,
+      "bio12_p25": 1988.92,
+      "bio12_p75": 2206.88
+    },
+    {
+      "mid_m": 2100.0,
+      "count": 60,
+      "bio1_med": -1.111,
+      "bio1_p25": -1.278,
+      "bio1_p75": -0.908,
+      "bio12_med": 2235.55,
+      "bio12_p25": 2200.76,
+      "bio12_p75": 2266.5
+    }
+  ],
+  "extrema": [
+    {
+      "kind": "Hottest pixel",
+      "lat": 52.0295,
+      "lon": 14.7435,
+      "bio1_c": 9.75,
+      "bio12_mm": 608.2,
+      "elev_m": 36.5
+    },
+    {
+      "kind": "Coldest pixel",
+      "lat": 49.1819,
+      "lon": 20.0867,
+      "bio1_c": -2.45,
+      "bio12_mm": 2318.4,
+      "elev_m": 2314.7
+    },
+    {
+      "kind": "Wettest pixel",
+      "lat": 49.1871,
+      "lon": 20.0599,
+      "bio1_c": -1.81,
+      "bio12_mm": 2329.4,
+      "elev_m": 2208.1
+    },
+    {
+      "kind": "Driest pixel",
+      "lat": 53.2452,
+      "lon": 18.3622,
+      "bio1_c": 8.55,
+      "bio12_mm": 493.1,
+      "elev_m": 29.4
+    },
+    {
+      "kind": "Highest pixel",
+      "lat": 49.1819,
+      "lon": 20.0867,
+      "bio1_c": -2.45,
+      "bio12_mm": 2318.4,
+      "elev_m": 2314.7
+    },
+    {
+      "kind": "Lowest pixel",
+      "lat": 51.2424,
+      "lon": 19.2726,
+      "bio1_c": 9.19,
+      "bio12_mm": 590.8,
+      "elev_m": -78.1
+    }
+  ],
+  "cities": [
+    {
+      "name": "Warsaw",
+      "lat": 52.2309,
+      "lon": 21.0053,
+      "bio1_c": 8.45,
+      "bio12_mm": 583.7,
+      "elev_m": 117.8,
+      "class_code": 21,
+      "class_label": "Moderate & Dry"
+    },
+    {
+      "name": "Katowice",
+      "lat": 50.2604,
+      "lon": 19.02,
+      "bio1_c": 8.71,
+      "bio12_mm": 777.8,
+      "elev_m": 271.1,
+      "class_code": 33,
+      "class_label": "Hot & Wet"
+    },
+    {
+      "name": "\u0141\u00f3d\u017a",
+      "lat": 51.7678,
+      "lon": 19.4582,
+      "bio1_c": 8.25,
+      "bio12_mm": 612.9,
+      "elev_m": 220.1,
+      "class_code": 22,
+      "class_label": "Moderate & Moderate"
+    },
+    {
+      "name": "Krak\u00f3w",
+      "lat": 50.0619,
+      "lon": 19.9581,
+      "bio1_c": 8.95,
+      "bio12_mm": 686.8,
+      "elev_m": 207.7,
+      "class_code": 33,
+      "class_label": "Hot & Wet"
+    },
+    {
+      "name": "Gda\u0144sk",
+      "lat": 54.36,
+      "lon": 18.64,
+      "bio1_c": 8.3,
+      "bio12_mm": 572.0,
+      "elev_m": 15.5,
+      "class_code": 21,
+      "class_label": "Moderate & Dry"
+    },
+    {
+      "name": "Bytom",
+      "lat": 50.35,
+      "lon": 18.91,
+      "bio1_c": 8.65,
+      "bio12_mm": 771.3,
+      "elev_m": 283.3,
+      "class_code": 33,
+      "class_label": "Hot & Wet"
+    },
+    {
+      "name": "Wroc\u0142aw",
+      "lat": 51.1104,
+      "lon": 17.03,
+      "bio1_c": 9.35,
+      "bio12_mm": 575.4,
+      "elev_m": 126.0,
+      "class_code": 31,
+      "class_label": "Hot & Dry"
+    },
+    {
+      "name": "Pozna\u0144",
+      "lat": 52.4058,
+      "lon": 16.8999,
+      "bio1_c": 8.86,
+      "bio12_mm": 547.2,
+      "elev_m": 92.5,
+      "class_code": 31,
+      "class_label": "Hot & Dry"
+    },
+    {
+      "name": "Gliwice",
+      "lat": 50.3304,
+      "lon": 18.67,
+      "bio1_c": 8.83,
+      "bio12_mm": 721.0,
+      "elev_m": 271.2,
+      "class_code": 33,
+      "class_label": "Hot & Wet"
+    },
+    {
+      "name": "Szczecin",
+      "lat": 53.4204,
+      "lon": 14.53,
+      "bio1_c": 8.94,
+      "bio12_mm": 553.4,
+      "elev_m": 16.0,
+      "class_code": 31,
+      "class_label": "Hot & Dry"
+    },
+    {
+      "name": "Bydgoszcz",
+      "lat": 53.1204,
+      "lon": 18.01,
+      "bio1_c": 8.54,
+      "bio12_mm": 516.2,
+      "elev_m": 42.8,
+      "class_code": 21,
+      "class_label": "Moderate & Dry"
+    },
+    {
+      "name": "Lublin",
+      "lat": 51.2504,
+      "lon": 22.5727,
+      "bio1_c": 8.37,
+      "bio12_mm": 579.2,
+      "elev_m": 175.9,
+      "class_code": 21,
+      "class_label": "Moderate & Dry"
+    }
+  ]
+}

@@ -1,0 +1,301 @@
+#!/usr/bin/env python3
+"""
+build_global_summary.py - Aggregate all completed country stats.json files
+into global tables, overview chart, GLOBAL_SUMMARY.md, and README.md.
+
+Attribution: Moulay Anwar Sounny-Slitine, PhD | sounny.com | December 2026
+"""
+
+from __future__ import annotations
+
+import csv
+import json
+import sys
+from pathlib import Path
+
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+from matplotlib.font_manager import FontProperties
+from matplotlib.gridspec import GridSpec
+import numpy as np
+from PIL import Image
+
+SCRIPT_DIR = Path(__file__).resolve().parent
+sys.path.insert(0, str(SCRIPT_DIR))
+import palette_utils as pu  # noqa: E402
+
+REPO_ROOT = SCRIPT_DIR.parent
+DATA_DIR = REPO_ROOT / "data"
+REPORTS_DIR = REPO_ROOT / "reports"
+OUT_FULL_DIR = REPO_ROOT / "outputs_full"
+
+FONT_DIR = Path(r"C:\Windows\Fonts")
+FP = {
+    "serif_bold": FontProperties(fname=str(FONT_DIR / "georgiab.ttf")),
+    "sans": FontProperties(fname=str(FONT_DIR / "segoeui.ttf")),
+    "sans_semi": FontProperties(
+        fname=str(FONT_DIR / ("seguisb.ttf" if (FONT_DIR / "seguisb.ttf").exists() else "segoeuib.ttf"))
+    ),
+    "sans_bold": FontProperties(fname=str(FONT_DIR / "segoeuib.ttf")),
+}
+PALETTE = pu.DEFAULT_PALETTE
+PAPER = "#FFFFFF"
+INK = "#1D2024"
+MUTED = "#4B525A"
+HAIRLINE = "#D0D4D8"
+
+
+def _clean(s: str) -> str:
+    return s.replace("\u2014", "-").replace("\u2013", "-")
+
+
+def main():
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    stat_files = sorted(REPORTS_DIR.glob("*/stats.json"))
+    print(f"[GLOBAL] Found {len(stat_files)} completed country stats.json files")
+    if not stat_files:
+        print("[GLOBAL] Nothing to aggregate yet.")
+        return
+
+    rows = []
+    all_stats = []
+    for sf in stat_files:
+        st = json.loads(sf.read_text(encoding="utf-8"))
+        all_stats.append(st)
+        ns = st["national_summary"]
+        b1, b12, el = ns["bio1_c"], ns["bio12_mm"], ns["elev_m"]
+        cls_sorted = sorted(st["classes"], key=lambda r: -r["pct"])
+        dom = cls_sorted[0]
+        empty = [str(r["code"]) for r in st["classes"] if r["pixels"] == 0]
+        rows.append({
+            "iso3": st["iso3"],
+            "name": st["name"],
+            "continent": st.get("continent") or "Unassigned",
+            "data_tier": st["data_tier"],
+            "area_km2": round(st["boundary"]["raster_inside_area_km2"], 2),
+            "chelsa_cells": st["chelsa_unique_valid_cells"],
+            "bio1_min_c": b1["min"],
+            "bio1_median_c": b1["median"],
+            "bio1_mean_c": b1["mean"],
+            "bio1_max_c": b1["max"],
+            "bio1_range_c": round(b1["max"] - b1["min"], 2),
+            "bio12_min_mm": b12["min"],
+            "bio12_median_mm": b12["median"],
+            "bio12_mean_mm": b12["mean"],
+            "bio12_max_mm": b12["max"],
+            "bio12_range_mm": round(b12["max"] - b12["min"], 1),
+            "elev_min_m": el["min"],
+            "elev_max_m": el["max"],
+            "lapse_rate_c_per_1000m": ns["empirical_lapse_rate_c_per_1000m"],
+            "dominant_class": dom["code"],
+            "dominant_label": dom["label"],
+            "dominant_pct": dom["pct"],
+            "empty_classes": ";".join(empty),
+            "cities_count": len(st.get("cities", [])),
+        })
+
+    rows.sort(key=lambda r: r["name"].lower())
+
+    # Save master CSV
+    csv_path = DATA_DIR / "global_countries_index.csv"
+    with csv_path.open("w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
+        w.writeheader()
+        w.writerows(rows)
+    print(f"[SAVE] {csv_path} ({len(rows)} rows)")
+
+    # Tier & continent breakdowns
+    tiers = {}
+    continents = {}
+    empty_11 = [r["name"] for r in rows if "11" in r["empty_classes"].split(";") and r["data_tier"] == "full"]
+    empty_33 = [r["name"] for r in rows if "33" in r["empty_classes"].split(";") and r["data_tier"] == "full"]
+    for r in rows:
+        tiers[r["data_tier"]] = tiers.get(r["data_tier"], 0) + 1
+        c = r["continent"]
+        continents[c] = continents.get(c, 0) + 1
+
+    full_rows = [r for r in rows if r["data_tier"] == "full"]
+    hottest = sorted(full_rows, key=lambda r: -r["bio1_mean_c"])[:10]
+    coldest = sorted(full_rows, key=lambda r: r["bio1_mean_c"])[:10]
+    wettest = sorted(full_rows, key=lambda r: -r["bio12_mean_mm"])[:10]
+    driest = sorted(full_rows, key=lambda r: r["bio12_mean_mm"])[:10]
+    widest_t = sorted(full_rows, key=lambda r: -r["bio1_range_c"])[:10]
+    widest_p = sorted(full_rows, key=lambda r: -r["bio12_range_mm"])[:10]
+    steepest_lr = sorted([r for r in full_rows if r["lapse_rate_c_per_1000m"] is not None], key=lambda r: r["lapse_rate_c_per_1000m"])[:10]
+
+    # Global overview figure
+    fig = plt.figure(figsize=(14.0, 8.6), dpi=250)
+    fig.patch.set_facecolor(PAPER)
+    fig.text(0.055, 0.932, f"World Climate Atlas - Global Overview ({len(rows)} Countries & Territories)", fontproperties=FP["serif_bold"], fontsize=19.0, color=INK)
+    fig.text(0.055, 0.896, "CHELSA v2.1 (BIO1 & BIO12, 1981-2010) and Copernicus DEM GLO-90  |  Equal-area per-country analysis", fontproperties=FP["sans"], fontsize=9.5, color=MUTED)
+    fig.add_artist(plt.Line2D([0.055, 0.955], [0.878, 0.878], color=HAIRLINE, lw=0.8))
+
+    gs = GridSpec(2, 2, figure=fig, left=0.125, right=0.955, top=0.835, bottom=0.105, wspace=0.34, hspace=0.38)
+
+    # Panel A: Global country mean BIO1 vs mean BIO12
+    ax1 = fig.add_subplot(gs[0, 0])
+    ax1.set_facecolor("#FAFAFA")
+    xs = [r["bio1_mean_c"] for r in rows]
+    ys = [max(r["bio12_mean_mm"], 1.0) for r in rows]
+    cs = [PALETTE[r["dominant_class"]] for r in rows]
+    ax1.scatter(xs, ys, c=cs, s=34, alpha=0.82, edgecolors="#FFFFFF", lw=0.4, zorder=3)
+    ax1.set_yscale("log")
+    ax1.set_title("A.  Mean Temperature vs Precipitation by Country", loc="left", fontproperties=FP["serif_bold"], fontsize=10.8, color=INK, pad=8)
+    ax1.set_xlabel("Country Mean BIO1 (°C)", fontproperties=FP["sans_semi"], fontsize=8.8, color=INK)
+    ax1.set_ylabel("Country Mean BIO12 (mm/yr, log)", fontproperties=FP["sans_semi"], fontsize=8.8, color=INK)
+    ax1.grid(True, color="#E4E7EA", lw=0.5, zorder=1)
+    for sp in ("top", "right"):
+        ax1.spines[sp].set_visible(False)
+
+    # Panel B: Widest Temperature Range (top 10 full countries)
+    ax2 = fig.add_subplot(gs[0, 1])
+    w10 = widest_t[::-1]
+    ax2.barh([r["name"][:22] for r in w10], [r["bio1_range_c"] for r in w10], color=PALETTE[31], height=0.68, zorder=3)
+    for i, r in enumerate(w10):
+        ax2.text(r["bio1_range_c"] + 0.6, i, f"{r['bio1_range_c']:.1f}°C", va="center", fontproperties=FP["sans_semi"], fontsize=7.6, color=INK)
+    ax2.set_xlim(0, max(r["bio1_range_c"] for r in w10) * 1.24)
+    ax2.set_title("B.  Largest Internal Temperature Range (BIO1)", loc="left", fontproperties=FP["serif_bold"], fontsize=10.8, color=INK, pad=8)
+    ax2.grid(axis="x", color="#E4E7EA", lw=0.5, zorder=1)
+    for sp in ("top", "right"):
+        ax2.spines[sp].set_visible(False)
+
+    # Panel C: Wettest vs Driest Means (top 5 each)
+    ax3 = fig.add_subplot(gs[1, 0])
+    w5 = wettest[:5][::-1]
+    ax3.barh([r["name"][:22] for r in w5], [r["bio12_mean_mm"] for r in w5], color=PALETTE[13], height=0.62, zorder=3)
+    for i, r in enumerate(w5):
+        ax3.text(r["bio12_mean_mm"] + 45, i, f"{r['bio12_mean_mm']:,.0f} mm", va="center", fontproperties=FP["sans_semi"], fontsize=7.6, color=INK)
+    ax3.set_xlim(0, max(r["bio12_mean_mm"] for r in w5) * 1.28)
+    ax3.set_title("C.  Highest Mean Annual Precipitation (Top 5)", loc="left", fontproperties=FP["serif_bold"], fontsize=10.8, color=INK, pad=8)
+    ax3.grid(axis="x", color="#E4E7EA", lw=0.5, zorder=1)
+    for sp in ("top", "right"):
+        ax3.spines[sp].set_visible(False)
+
+    # Panel D: Driest Means (top 5)
+    ax4 = fig.add_subplot(gs[1, 1])
+    d5 = driest[:5][::-1]
+    ax4.barh([r["name"][:22] for r in d5], [r["bio12_mean_mm"] for r in d5], color=PALETTE[21], height=0.62, zorder=3)
+    for i, r in enumerate(d5):
+        ax4.text(r["bio12_mean_mm"] + 1.5, i, f"{r['bio12_mean_mm']:.1f} mm", va="center", fontproperties=FP["sans_semi"], fontsize=7.6, color=INK)
+    ax4.set_xlim(0, max(r["bio12_mean_mm"] for r in d5) * 1.32)
+    ax4.set_title("D.  Lowest Mean Annual Precipitation (Top 5)", loc="left", fontproperties=FP["serif_bold"], fontsize=10.8, color=INK, pad=8)
+    ax4.grid(axis="x", color="#E4E7EA", lw=0.5, zorder=1)
+    for sp in ("top", "right"):
+        ax4.spines[sp].set_visible(False)
+
+    fig.add_artist(plt.Line2D([0.055, 0.955], [0.048, 0.048], color=HAIRLINE, lw=0.75))
+    fig.text(0.5, 0.026, "Author: Moulay Anwar Sounny-Slitine, PhD  |  sounny.com  |  December 2026  |  Sources: CHELSA v2.1, Copernicus DEM GLO-90, GADM 4.1", ha="center", va="center", fontproperties=FP["sans"], fontsize=7.6, color=MUTED)
+
+    OUT_FULL_DIR.mkdir(parents=True, exist_ok=True)
+    ov_png = OUT_FULL_DIR / "global_overview_charts.png"
+    ov_jpg = DATA_DIR / "global_overview_charts.jpg"
+    fig.savefig(ov_png, dpi=250, facecolor=PAPER)
+    plt.close(fig)
+    with Image.open(ov_png) as im:
+        rgb = im.convert("RGB")
+        if rgb.width > 1600:
+            rgb = rgb.resize((1600, int(round(rgb.height * 1600 / rgb.width))), Image.Resampling.LANCZOS)
+        rgb.save(ov_jpg, "JPEG", quality=88, optimize=True)
+    print(f"[SAVE] {ov_jpg}")
+
+    summary_json = {
+        "total_units": len(rows),
+        "tiers": tiers,
+        "continents": continents,
+        "full_countries_with_empty_11_cool_dry": len(empty_11),
+        "full_countries_with_empty_33_hot_wet": len(empty_33),
+        "hottest_top10": [{"iso3": r["iso3"], "name": r["name"], "bio1_mean_c": r["bio1_mean_c"]} for r in hottest],
+        "coldest_top10": [{"iso3": r["iso3"], "name": r["name"], "bio1_mean_c": r["bio1_mean_c"]} for r in coldest],
+        "wettest_top10": [{"iso3": r["iso3"], "name": r["name"], "bio12_mean_mm": r["bio12_mean_mm"]} for r in wettest],
+        "driest_top10": [{"iso3": r["iso3"], "name": r["name"], "bio12_mean_mm": r["bio12_mean_mm"]} for r in driest],
+        "widest_temp_range_top10": [{"iso3": r["iso3"], "name": r["name"], "bio1_range_c": r["bio1_range_c"]} for r in widest_t],
+        "widest_precip_range_top10": [{"iso3": r["iso3"], "name": r["name"], "bio12_range_mm": r["bio12_range_mm"]} for r in widest_p],
+        "steepest_lapse_rate_top10": [{"iso3": r["iso3"], "name": r["name"], "lapse_rate_c_per_1000m": r["lapse_rate_c_per_1000m"]} for r in steepest_lr],
+    }
+    (DATA_DIR / "global_summary_stats.json").write_text(_clean(json.dumps(summary_json, indent=2)), encoding="utf-8")
+
+    # Write GLOBAL_SUMMARY.md
+    gs_lines = [
+        "# World Climate Atlas - Global Summary (1981-2010)",
+        "",
+        f"**Author:** Moulay Anwar Sounny-Slitine, PhD (`sounny.com`)  ",
+        f"**Coverage:** `{len(rows)}` land countries and territories (`full`: `{tiers.get('full', 0)}`, `small`: `{tiers.get('small', 0)}`, `microstate`: `{tiers.get('microstate', 0)}`)  ",
+        f"**Data:** CHELSA v2.1 (`BIO1` and `BIO12`, `1981-2010`), Copernicus DEM GLO-90, GADM 4.1 (`MAR+ESH` unified for Morocco; `XCA` Caspian Sea excluded)",
+        "",
+        "![Global Overview Charts](data/global_overview_charts.jpg)",
+        "",
+        "## Matrix Sparsity Among Full-Resolution Countries",
+        "",
+        f"- Countries with **`0.00%` Cool & Dry (`11`)**: `{len(empty_11)}` of `{len(full_rows)}` full units.",
+        f"- Countries with **`0.00%` Hot & Wet (`33`)**: `{len(empty_33)}` of `{len(full_rows)}` full units.",
+        "",
+        "## Global Rankings (Full-Resolution Countries, `>= 100` CHELSA Cells)",
+        "",
+        "### Largest Internal Temperature Range (`BIO1` max - min)",
+        "| Rank | Country | Range (°C) | Mean (°C) |",
+        "| ---: | :--- | ---: | ---: |",
+    ]
+    for i, r in enumerate(widest_t, 1):
+        gs_lines.append(f"| {i} | [{r['name']}](reports/{r['iso3'].lower()}/REPORT.md) | {r['bio1_range_c']:.1f} | {r['bio1_mean_c']:.1f} |")
+
+    gs_lines += [
+        "",
+        "### Highest Mean Annual Precipitation (`BIO12`)",
+        "| Rank | Country | Mean (mm/yr) | Max (mm/yr) |",
+        "| ---: | :--- | ---: | ---: |",
+    ]
+    for i, r in enumerate(wettest, 1):
+        gs_lines.append(f"| {i} | [{r['name']}](reports/{r['iso3'].lower()}/REPORT.md) | {r['bio12_mean_mm']:,.0f} | {r['bio12_max_mm']:,.0f} |")
+
+    gs_lines += [
+        "",
+        "### Lowest Mean Annual Precipitation (`BIO12`)",
+        "| Rank | Country | Mean (mm/yr) | Min (mm/yr) |",
+        "| ---: | :--- | ---: | ---: |",
+    ]
+    for i, r in enumerate(driest, 1):
+        gs_lines.append(f"| {i} | [{r['name']}](reports/{r['iso3'].lower()}/REPORT.md) | {r['bio12_mean_mm']:.1f} | {r['bio12_min_mm']:.1f} |")
+
+    gs_lines += [
+        "",
+        "### Steepest Empirical Temperature Lapse Rates (`°C per 1,000 m`)",
+        "| Rank | Country | Lapse Rate (°C / 1,000 m) | Max Elev. (m) |",
+        "| ---: | :--- | ---: | ---: |",
+    ]
+    for i, r in enumerate(steepest_lr, 1):
+        gs_lines.append(f"| {i} | [{r['name']}](reports/{r['iso3'].lower()}/REPORT.md) | {r['lapse_rate_c_per_1000m']:.2f} | {r['elev_max_m']:,.0f} |")
+
+    (REPO_ROOT / "GLOBAL_SUMMARY.md").write_text(_clean("\n".join(gs_lines) + "\n"), encoding="utf-8")
+
+    # Write README.md with complete linked 252-country directory
+    rd_lines = [
+        "# World Climate Atlas (CHELSA v2.1, 1981-2010)",
+        "",
+        f"Global thermo-pluviometric bivariate 3D relief atlas covering **{len(rows)} countries and territories**, built in Python by **Moulay Anwar Sounny-Slitine, PhD** (`sounny.com`).",
+        "",
+        "Each country includes:",
+        "- `4:5` social poster (`map_4x5.png` locally, web preview committed in `outputs_web/{iso3}/map_4x5.jpg`)",
+        "- `A4` print poster PNG and vector-text PDF (`outputs_full/{iso3}/map_a4.pdf`, local Drive archive)",
+        "- 3-panel climate-topography summary chart (`summary_chart.jpg` committed in `outputs_web/{iso3}/`)",
+        "- Structured report (`reports/{iso3}/REPORT.md`), full metrics (`stats.json`), and 9-class table (`classes.csv`)",
+        "",
+        "See [GLOBAL_SUMMARY.md](GLOBAL_SUMMARY.md) for global rankings and [DECISIONS.md](DECISIONS.md) for boundary, palette, projection, and storage decisions.",
+        "",
+        "## Complete Country & Territory Index",
+        "",
+        "| ISO3 | Country / Territory | Continent | Tier | Area (km²) | Mean BIO1 (°C) | Mean BIO12 (mm/yr) | Dominant Class | Report |",
+        "| :--- | :--- | :--- | :--- | ---: | ---: | ---: | :--- | :--- |",
+    ]
+    for r in rows:
+        area_s = f"{r['area_km2']:,.0f}" if r["area_km2"] >= 10 else f"{r['area_km2']:.2f}"
+        rd_lines.append(
+            f"| `{r['iso3']}` | {r['name']} | {r['continent']} | `{r['data_tier']}` | {area_s} | {r['bio1_mean_c']:.1f} | {r['bio12_mean_mm']:,.0f} | {r['dominant_class']} ({r['dominant_label']}) | [Report](reports/{r['iso3'].lower()}/REPORT.md) |"
+        )
+    (REPO_ROOT / "README.md").write_text(_clean("\n".join(rd_lines) + "\n"), encoding="utf-8")
+    print("[DONE] Wrote GLOBAL_SUMMARY.md, README.md, global_countries_index.csv, global_summary_stats.json")
+
+
+if __name__ == "__main__":
+    main()

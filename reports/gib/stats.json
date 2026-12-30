@@ -1,0 +1,328 @@
+{
+  "iso3": "GIB",
+  "name": "Gibraltar",
+  "continent": "Europe",
+  "author": "Moulay Anwar Sounny-Slitine, PhD",
+  "website": "sounny.com",
+  "date": "December 2026",
+  "data_tier": "small",
+  "chelsa_unique_valid_cells": 23,
+  "chelsa_unique_total_cells": 23,
+  "coastal_fallback_km": null,
+  "projection": {
+    "label": "Lambert Azimuthal Equal-Area (36.1\u00b0N, 5.3\u00b0W)",
+    "proj4": "+proj=laea +lat_0=36.1368 +lon_0=-5.3491 +datum=WGS84 +units=m +no_defs",
+    "grid_shape": [
+      2600,
+      1261
+    ],
+    "pixel_dx_m": 2.2,
+    "pixel_dy_m": 2.2,
+    "pixel_km2": 5e-06
+  },
+  "boundary": {
+    "source": "GADM 4.1 ADM0",
+    "heal_distance_m": 1.32,
+    "raster_inside_area_km2": 7.1619,
+    "inside_pixels": 1476585
+  },
+  "raw_nan_counts": {
+    "bio1": 0,
+    "bio12": 0,
+    "dem": 0
+  },
+  "tertiles": {
+    "bio1_c": {
+      "t1": 17.405,
+      "t2": 17.654
+    },
+    "bio12_mm": {
+      "p1": 799.27,
+      "p2": 819.05
+    }
+  },
+  "national_summary": {
+    "bio1_c": {
+      "min": 16.951,
+      "p05": 17.078,
+      "p25": 17.331,
+      "t1": 17.405,
+      "median": 17.539,
+      "mean": 17.495,
+      "t2": 17.654,
+      "p75": 17.696,
+      "p95": 17.75,
+      "max": 17.75,
+      "std": 0.221
+    },
+    "bio12_mm": {
+      "min": 768.732,
+      "p05": 782.414,
+      "p25": 794.815,
+      "t1": 799.271,
+      "median": 809.614,
+      "mean": 808.691,
+      "t2": 819.048,
+      "p75": 823.96,
+      "p95": 830.819,
+      "max": 836.072,
+      "std": 16.241
+    },
+    "elev_m": {
+      "min": 0.0,
+      "p05": 0.0,
+      "p25": 2.992,
+      "t1": 4.632,
+      "median": 19.049,
+      "mean": 68.962,
+      "t2": 73.86,
+      "p75": 110.382,
+      "p95": 276.506,
+      "max": 360.027,
+      "std": 90.861
+    },
+    "empirical_lapse_rate_c_per_1000m": null,
+    "pearson_r_bio1_elev": -0.875,
+    "pearson_r_bio12_elev": 0.367,
+    "pearson_r_bio1_bio12": -0.408
+  },
+  "classes": [
+    {
+      "code": 11,
+      "label": "Cool & Dry",
+      "temp_tertile": 1,
+      "precip_tertile": 1,
+      "pixels": 25037,
+      "area_km2": 0.12,
+      "pct": 1.7,
+      "bio1_mean_c": 17.37,
+      "bio1_min_c": 17.3,
+      "bio1_max_c": 17.41,
+      "bio12_mean_mm": 797.2,
+      "bio12_min_mm": 794.2,
+      "bio12_max_mm": 799.3,
+      "elev_mean_m": 92.5,
+      "elev_max_m": 120.3
+    },
+    {
+      "code": 21,
+      "label": "Moderate & Dry",
+      "temp_tertile": 2,
+      "precip_tertile": 1,
+      "pixels": 205078,
+      "area_km2": 0.99,
+      "pct": 13.89,
+      "bio1_mean_c": 17.55,
+      "bio1_min_c": 17.41,
+      "bio1_max_c": 17.65,
+      "bio12_mean_mm": 790.4,
+      "bio12_min_mm": 778.8,
+      "bio12_max_mm": 799.3,
+      "elev_mean_m": 34.7,
+      "elev_max_m": 111.7
+    },
+    {
+      "code": 31,
+      "label": "Hot & Dry",
+      "temp_tertile": 3,
+      "precip_tertile": 1,
+      "pixels": 262080,
+      "area_km2": 1.27,
+      "pct": 17.75,
+      "bio1_mean_c": 17.72,
+      "bio1_min_c": 17.65,
+      "bio1_max_c": 17.75,
+      "bio12_mean_mm": 788.4,
+      "bio12_min_mm": 768.7,
+      "bio12_max_mm": 799.3,
+      "elev_mean_m": 3.2,
+      "elev_max_m": 21.9
+    },
+    {
+      "code": 12,
+      "label": "Cool & Moderate",
+      "temp_tertile": 1,
+      "precip_tertile": 2,
+      "pixels": 236880,
+      "area_km2": 1.15,
+      "pct": 16.04,
+      "bio1_mean_c": 17.25,
+      "bio1_min_c": 16.99,
+      "bio1_max_c": 17.41,
+      "bio12_mean_mm": 810.0,
+      "bio12_min_mm": 799.3,
+      "bio12_max_mm": 819.0,
+      "elev_mean_m": 157.6,
+      "elev_max_m": 360.0
+    },
+    {
+      "code": 22,
+      "label": "Moderate & Moderate",
+      "temp_tertile": 2,
+      "precip_tertile": 2,
+      "pixels": 133374,
+      "area_km2": 0.65,
+      "pct": 9.03,
+      "bio1_mean_c": 17.52,
+      "bio1_min_c": 17.41,
+      "bio1_max_c": 17.65,
+      "bio12_mean_mm": 808.9,
+      "bio12_min_mm": 799.3,
+      "bio12_max_mm": 819.0,
+      "elev_mean_m": 34.9,
+      "elev_max_m": 202.9
+    },
+    {
+      "code": 32,
+      "label": "Hot & Moderate",
+      "temp_tertile": 3,
+      "precip_tertile": 2,
+      "pixels": 121941,
+      "area_km2": 0.59,
+      "pct": 8.26,
+      "bio1_mean_c": 17.72,
+      "bio1_min_c": 17.65,
+      "bio1_max_c": 17.75,
+      "bio12_mean_mm": 808.4,
+      "bio12_min_mm": 799.3,
+      "bio12_max_mm": 819.0,
+      "elev_mean_m": 3.0,
+      "elev_max_m": 19.9
+    },
+    {
+      "code": 13,
+      "label": "Cool & Wet",
+      "temp_tertile": 1,
+      "precip_tertile": 3,
+      "pixels": 230277,
+      "area_km2": 1.12,
+      "pct": 15.6,
+      "bio1_mean_c": 17.19,
+      "bio1_min_c": 16.95,
+      "bio1_max_c": 17.41,
+      "bio12_mean_mm": 825.8,
+      "bio12_min_mm": 819.0,
+      "bio12_max_mm": 830.8,
+      "elev_mean_m": 194.3,
+      "elev_max_m": 339.8
+    },
+    {
+      "code": 23,
+      "label": "Moderate & Wet",
+      "temp_tertile": 2,
+      "precip_tertile": 3,
+      "pixels": 153741,
+      "area_km2": 0.75,
+      "pct": 10.41,
+      "bio1_mean_c": 17.53,
+      "bio1_min_c": 17.41,
+      "bio1_max_c": 17.65,
+      "bio12_mean_mm": 827.8,
+      "bio12_min_mm": 819.0,
+      "bio12_max_mm": 832.4,
+      "elev_mean_m": 27.4,
+      "elev_max_m": 247.8
+    },
+    {
+      "code": 33,
+      "label": "Hot & Wet",
+      "temp_tertile": 3,
+      "precip_tertile": 3,
+      "pixels": 108177,
+      "area_km2": 0.52,
+      "pct": 7.33,
+      "bio1_mean_c": 17.71,
+      "bio1_min_c": 17.65,
+      "bio1_max_c": 17.75,
+      "bio12_mean_mm": 828.8,
+      "bio12_min_mm": 819.0,
+      "bio12_max_mm": 836.1,
+      "elev_mean_m": 2.5,
+      "elev_max_m": 17.4
+    }
+  ],
+  "elevation_bins_200m": [
+    {
+      "mid_m": 100.0,
+      "count": 1287999,
+      "bio1_med": 17.588,
+      "bio1_p25": 17.415,
+      "bio1_p75": 17.709,
+      "bio12_med": 805.43,
+      "bio12_p25": 793.17,
+      "bio12_p75": 821.8
+    },
+    {
+      "mid_m": 300.0,
+      "count": 188586,
+      "bio1_med": 17.105,
+      "bio1_p25": 17.041,
+      "bio1_p75": 17.23,
+      "bio12_med": 823.03,
+      "bio12_p25": 816.42,
+      "bio12_p75": 828.68
+    }
+  ],
+  "extrema": [
+    {
+      "kind": "Hottest pixel",
+      "lat": 36.1572,
+      "lon": -5.3535,
+      "bio1_c": 17.75,
+      "bio12_mm": 810.2,
+      "elev_m": 1.1
+    },
+    {
+      "kind": "Coldest pixel",
+      "lat": 36.1373,
+      "lon": -5.346,
+      "bio1_c": 16.95,
+      "bio12_mm": 830.8,
+      "elev_m": 289.6
+    },
+    {
+      "kind": "Wettest pixel",
+      "lat": 36.1547,
+      "lon": -5.339,
+      "bio1_c": 17.75,
+      "bio12_mm": 836.1,
+      "elev_m": 1.0
+    },
+    {
+      "kind": "Driest pixel",
+      "lat": 36.1343,
+      "lon": -5.366,
+      "bio1_c": 17.75,
+      "bio12_mm": 768.7,
+      "elev_m": 0.0
+    },
+    {
+      "kind": "Highest pixel",
+      "lat": 36.1258,
+      "lon": -5.3442,
+      "bio1_c": 17.18,
+      "bio12_mm": 816.1,
+      "elev_m": 360.0
+    },
+    {
+      "kind": "Lowest pixel",
+      "lat": 36.155,
+      "lon": -5.3526,
+      "bio1_c": 17.75,
+      "bio12_mm": 810.0,
+      "elev_m": 0.0
+    }
+  ],
+  "cities": [
+    {
+      "name": "Gibraltar",
+      "lat": 36.1283,
+      "lon": -5.346,
+      "bio1_c": 16.97,
+      "bio12_mm": 820.6,
+      "elev_m": 298.7,
+      "class_code": 13,
+      "class_label": "Cool & Wet"
+    }
+  ]
+}
