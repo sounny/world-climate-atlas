@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sounny.github.io/world-climate-atlas/sitemap.xml

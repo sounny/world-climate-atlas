@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>World Climate Atlas | 252 Countries &amp; Territories (1981-2010)</title>
+  <meta name="description" content="Explore thermo-pluviometric 3D relief bivariate climate maps, 2D climate-space charts, elevation lapse rates, and structured reports for 252 countries and territories from CHELSA v2.1 (1981-2010) and Copernicus DEM GLO-90.">
+  <meta name="author" content="Moulay Anwar Sounny-Slitine, PhD">
+  <link rel="canonical" href="https://sounny.github.io/world-climate-atlas/">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="World Climate Atlas (1981-2010)">
+  <meta property="og:description" content="Bivariate 3D relief climate maps, elevation gradients, and downloadable data for 252 countries and territories built from CHELSA v2.1 and Copernicus DEM GLO-90.">
+  <meta property="og:url" content="https://sounny.github.io/world-climate-atlas/">
+  <meta property="og:image" content="https://sounny.github.io/world-climate-atlas/outputs_web/mar/map_4x5.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="World Climate Atlas (1981-2010)">
+  <meta name="twitter:description" content="252 countries and territories mapped in equal-area bivariate climate space from CHELSA v2.1 and Copernicus DEM GLO-90.">
+  <meta name="twitter:image" content="https://sounny.github.io/world-climate-atlas/outputs_web/mar/map_4x5.jpg">
+
+  <link rel="stylesheet" href="assets/style.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://sounny.com/#person",
+        "name": "Moulay Anwar Sounny-Slitine",
+        "honorificSuffix": "PhD",
+        "url": "https://sounny.com",
+        "sameAs": [
+          "https://www.wikidata.org/wiki/Q140745446",
+          "https://orcid.org/0000-0001-6669-9246",
+          "https://scholar.google.com/citations?user=7xUuX4QAAAAJ",
+          "https://www.linkedin.com/in/sounny/",
+          "https://github.com/sounny"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://sounny.github.io/world-climate-atlas/#website",
+        "name": "World Climate Atlas",
+        "url": "https://sounny.github.io/world-climate-atlas/",
+        "creator": { "@id": "https://sounny.com/#person" }
+      },
+      {
+        "@type": "Dataset",
+        "name": "World Climate Atlas (CHELSA v2.1, 1981-2010)",
+        "description": "Thermo-pluviometric bivariate classification (BIO1 annual mean temperature and BIO12 annual precipitation), elevation gradients, and 3D relief maps across 252 countries and territories.",
+        "url": "https://sounny.github.io/world-climate-atlas/",
+        "creator": { "@id": "https://sounny.com/#person" },
+        "temporalCoverage": "1981/2010",
+        "spatialCoverage": "Global",
+        "distribution": {
+          "@type": "DataDownload",
+          "encodingFormat": "text/csv",
+          "contentUrl": "https://sounny.github.io/world-climate-atlas/data/global_countries_index.csv"
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#top" class="brand" aria-label="World Climate Atlas home">
+        <span class="brand-swatch" aria-hidden="true">
+          <i style="background:#1C6BA0"></i><i style="background:#2E4A6E"></i><i style="background:#2E1E36"></i>
+          <i style="background:#8AB8D8"></i><i style="background:#9E93A6"></i><i style="background:#994D32"></i>
+          <i style="background:#E4E1DB"></i><i style="background:#F2B980"></i><i style="background:#D95F02"></i>
+        </span>
+        <span class="brand-text">World Climate Atlas</span>
+      </a>
+
+      <nav class="header-nav" aria-label="Primary navigation">
+        <a href="#explore">Explore</a>
+        <a href="#compare">Climate Space</a>
+        <a href="#rankings">Rankings</a>
+        <a href="#methodology">Data</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="surpriseBtn" class="btn-ghost" title="Open a random country">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+          <span>Random</span>
+        </button>
+        <button type="button" id="themeToggle" class="btn-icon" aria-label="Toggle dark or light theme" title="Toggle theme">
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+        <a href="https://github.com/sounny/world-climate-atlas" target="_blank" rel="noopener" class="btn-icon" aria-label="View source on GitHub" title="GitHub Repository">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">CHELSA v2.1 &middot; Copernicus DEM GLO-90 &middot; 1981-2010</p>
+          <h1>World Climate Atlas</h1>
+          <p class="hero-lead">
+            Thermo-pluviometric 3D relief maps crossing annual mean temperature (BIO1) and annual precipitation (BIO12) across 252 countries and territories in equal-area projections.
+          </p>
+
+          <div class="hero-metrics" id="heroMetrics" aria-label="Atlas summary statistics">
+            <div class="metric"><span class="metric-val" id="mCount">252</span><span class="metric-lbl">Countries &amp; Territories</span></div>
+            <div class="metric"><span class="metric-val" id="mFull">...</span><span class="metric-lbl">Full-Resolution Units</span></div>
+            <div class="metric"><span class="metric-val">1981-2010</span><span class="metric-lbl">Climatology Baseline</span></div>
+            <div class="metric"><span class="metric-val">3 &times; 3</span><span class="metric-lbl">Equal-Area Tertiles</span></div>
+          </div>
+
+          <div class="hero-quick">
+            <span class="quick-label">Featured:</span>
+            <button type="button" class="chip" data-open="MAR">Morocco</button>
+            <button type="button" class="chip" data-open="FRA">France</button>
+            <button type="button" class="chip" data-open="USA">United States</button>
+            <button type="button" class="chip" data-open="IND">India</button>
+            <button type="button" class="chip" data-open="BRA">Brazil</button>
+            <button type="button" class="chip" data-open="ATA">Antarctica</button>
+            <button type="button" class="chip" data-open="JPN">Japan</button>
+            <button type="button" class="chip" data-open="CHL">Chile</button>
+          </div>
+
+          <div class="hero-legend-wrap">
+            <div class="hero-legend-grid" id="heroLegend" role="group" aria-label="Filter by dominant climate class"></div>
+            <p class="hero-legend-note">
+              Click any class to filter by dominant regime. Columns run cool to hot (BIO1); rows run dry to wet (BIO12).
+            </p>
+          </div>
+        </div>
+
+        <figure class="hero-showcase">
+          <button type="button" class="showcase-btn" data-open="MAR" aria-label="Open Morocco full climate profile">
+            <img src="outputs_web/mar/map_4x5.jpg" alt="Morocco 3D shaded relief thermo-pluviometric bivariate climate map (1981-2010)" width="1000" height="1250">
+          </button>
+          <figcaption>
+            <span>Morocco &middot; Unified recognized borders</span>
+            <button type="button" class="link-btn" data-open="MAR">Inspect profile &rarr;</button>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Explorer -->
+    <section id="explore" class="section">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Directory</p>
+          <h2>Explore All Countries &amp; Territories</h2>
+        </div>
+        <div class="results-count" id="resultsCount">Loading 252 units...</div>
+      </div>
+
+      <div class="controls-bar">
+        <div class="search-wrap">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" id="searchInput" placeholder="Search country, ISO3, or city (press /)" aria-label="Search country, ISO3 code, or city">
+        </div>
+
+        <select id="tierFilter" aria-label="Filter by data resolution tier">
+          <option value="all">All resolution tiers</option>
+          <option value="full">Full (&ge;100 cells)</option>
+          <option value="small">Small (10-99 cells)</option>
+          <option value="microstate">Microstate (&lt;10 cells)</option>
+        </select>
+
+        <select id="sortSelect" aria-label="Sort countries">
+          <option value="name">Sort: Name (A-Z)</option>
+          <option value="area_desc">Sort: Area (largest)</option>
+          <option value="t_avg_desc">Sort: Warmest mean</option>
+          <option value="t_avg_asc">Sort: Coldest mean</option>
+          <option value="p_avg_desc">Sort: Wettest mean</option>
+          <option value="p_avg_asc">Sort: Driest mean</option>
+          <option value="t_rng_desc">Sort: Widest temp range</option>
+          <option value="p_rng_desc">Sort: Widest precip range</option>
+          <option value="lr_asc">Sort: Steepest lapse rate</option>
+        </select>
+
+        <button type="button" id="resetFiltersBtn" class="btn-ghost" hidden>Clear filters</button>
+      </div>
+
+      <div class="pill-row" id="continentPills" role="group" aria-label="Filter by continent"></div>
+
+      <div class="cards-grid" id="cardsGrid" aria-live="polite"></div>
+    </section>
+
+    <!-- Interactive Climate Space Scatter -->
+    <section id="compare" class="section section-alt">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Global Comparison</p>
+          <h2>All 252 Units in Climate Space</h2>
+        </div>
+        <div class="segmented" role="group" aria-label="Plot mode">
+          <button type="button" class="seg-btn active" data-plot="means">Mean BIO1 vs BIO12</button>
+          <button type="button" class="seg-btn" data-plot="ranges">Internal Range (Max - Min)</button>
+        </div>
+      </div>
+
+      <div class="scatter-panel">
+        <div class="scatter-wrap">
+          <svg id="globalScatter" viewBox="0 0 920 460" role="img" aria-label="Interactive scatter plot of all 252 countries in temperature and precipitation space"></svg>
+          <div id="scatterTooltip" class="scatter-tooltip" hidden></div>
+        </div>
+        <p class="scatter-caption">
+          Dot color indicates each country's dominant bivariate climate class. Hover for statistics or click any point to open its full profile.
+        </p>
+      </div>
+    </section>
+
+    <!-- Rankings -->
+    <section id="rankings" class="section">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Full-Resolution Units (&ge;100 CHELSA Cells)</p>
+          <h2>Global Rankings</h2>
+        </div>
+        <div class="tab-row" id="rankingTabs" role="tablist" aria-label="Global ranking metrics">
+          <button type="button" class="tab-btn active" data-rank="t_rng" role="tab">Widest Temp Range</button>
+          <button type="button" class="tab-btn" data-rank="p_avg_hi" role="tab">Wettest</button>
+          <button type="button" class="tab-btn" data-rank="p_avg_lo" role="tab">Driest</button>
+          <button type="button" class="tab-btn" data-rank="t_avg_hi" role="tab">Warmest</button>
+          <button type="button" class="tab-btn" data-rank="t_avg_lo" role="tab">Coldest</button>
+          <button type="button" class="tab-btn" data-rank="lr" role="tab">Steepest Lapse Rate</button>
+        </div>
+      </div>
+
+      <div class="rankings-list" id="rankingsList"></div>
+    </section>
+
+    <!-- Methodology & Citations -->
+    <section id="methodology" class="section section-alt">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Methodology &amp; Sources</p>
+          <h2>How These Maps Are Made</h2>
+        </div>
+      </div>
+
+      <div class="method-grid">
+        <article class="method-card">
+          <h3>Climate &amp; Terrain Inputs</h3>
+          <p>
+            Annual mean temperature (BIO1, &deg;C) and annual precipitation (BIO12, mm/yr) come from <strong>CHELSA v2.1 (1981-2010)</strong> at 30 arc-second (~1 km) resolution. Terrain relief comes from <strong>Copernicus DEM GLO-90</strong>. All statistics derive from native projected pixels with no synthetic fill.
+          </p>
+        </article>
+        <article class="method-card">
+          <h3>Equal-Area Projections &amp; Relief</h3>
+          <p>
+            Each unit uses its optimal equal-area projection: Lambert Azimuthal Equal-Area for compact countries, Albers Equal-Area Conic for wide countries, and Polar LAEA for Antarctica. Multi-directional hillshading (315&deg;, 290&deg;, and 20&deg;) plus ridge-and-valley openness runs on unclipped DEMs before border clipping.
+          </p>
+        </article>
+        <article class="method-card">
+          <h3>Boundaries &amp; Accessibility</h3>
+          <p>
+            Country boundaries come from <strong>GADM 4.1 ADM0</strong>. The Morocco plate unifies <code>MAR</code> and <code>ESH</code> with a display-pixel morphological close bridging the ~200 m sliver along 27.67&deg;N. <code>XCA</code> (Caspian Sea) is excluded. The blue-neutral-orange/plum 3&times;3 palette was checked under Machado (2009) CVD simulation (minimum pairwise CIELAB dE76 &ge; 15.6 across normal vision, deuteranopia, protanopia, and tritanopia).
+          </p>
+        </article>
+      </div>
+
+      <div class="downloads-strip">
+        <a href="data/global_countries_index.csv" class="btn-solid" download>Download Master CSV (252 Rows)</a>
+        <a href="data/atlas_data.json" class="btn-ghost-box" download>Download JSON Bundle</a>
+        <a href="GLOBAL_SUMMARY.md" class="btn-ghost-box">Global Summary (MD)</a>
+        <a href="DECISIONS.md" class="btn-ghost-box">Editorial Decisions</a>
+      </div>
+
+      <div class="citations">
+        <h3>Formal Citations</h3>
+        <ul>
+          <li>Karger, D. N., Conrad, O., Bohner, J., Kawohl, T., Kreft, H., Soria-Auza, R. W., Zimmermann, N. E., Linder, H. P., &amp; Kessler, M. (2017). Climatologies at high resolution for the earth's land surface areas. <em>Scientific Data</em>, 4, 170122. <a href="https://doi.org/10.1038/sdata.2017.122" target="_blank" rel="noopener">doi:10.1038/sdata.2017.122</a></li>
+          <li>Karger, D. N., et al. (2021). Climatologies at high resolution for the earth's land surface areas Version 2.1 (CHELSA V2.1). EnviDat. <a href="https://doi.org/10.16904/envidat.228.v2.1" target="_blank" rel="noopener">doi:10.16904/envidat.228.v2.1</a></li>
+          <li>European Space Agency (ESA) &amp; Airbus (2024). Copernicus DEM GLO-90. <a href="https://doi.org/10.5270/ESA-c5d3d65" target="_blank" rel="noopener">doi:10.5270/ESA-c5d3d65</a></li>
+          <li>GADM (2022). Database of Global Administrative Areas, Version 4.1. <a href="https://gadm.org" target="_blank" rel="noopener">gadm.org</a></li>
+          <li>Machado, G. M., Oliveira, M. M., &amp; Fernandes, L. A. F. (2009). A physiologically-based model for simulation of color vision deficiency. <em>IEEE TVCG</em>, 15(6), 1291-1298. <a href="https://doi.org/10.1109/TVCG.2009.113" target="_blank" rel="noopener">doi:10.1109/TVCG.2009.113</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      <strong>Moulay Anwar Sounny-Slitine, PhD</strong> &middot;
+      <a href="https://sounny.com" target="_blank" rel="noopener">sounny.com</a> &middot;
+      <a href="https://github.com/sounny/world-climate-atlas" target="_blank" rel="noopener">GitHub</a> &middot;
+      December 2026
+    </p>
+  </footer>
+
+  <!-- Country Detail Modal -->
+  <div id="countryModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div>
+          <span class="modal-iso" id="modalIso">MAR</span>
+          <h2 id="modalTitle">Morocco</h2>
+          <p class="modal-sub" id="modalSub">Africa &middot; Full resolution</p>
+        </div>
+        <div class="modal-nav">
+          <button type="button" id="prevCountry" class="btn-icon" aria-label="Previous country" title="Previous (Left Arrow)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <button type="button" id="nextCountry" class="btn-icon" aria-label="Next country" title="Next (Right Arrow)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+          <button type="button" class="btn-icon" data-close aria-label="Close modal" title="Close (Esc)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-visuals">
+          <div class="view-tabs" role="tablist">
+            <button type="button" class="view-tab active" data-view="map">4:5 Bivariate Map</button>
+            <button type="button" class="view-tab" data-view="chart">Summary Chart</button>
+          </div>
+          <div class="modal-img-frame" id="modalImgFrame" title="Click to view larger">
+            <img id="modalImg" src="" alt="">
+          </div>
+          <div class="modal-links">
+            <a id="modalReportLink" href="#" target="_blank" rel="noopener" class="btn-solid-sm">Full Report (MD)</a>
+            <a id="modalCsvLink" href="#" download class="btn-ghost-box-sm">Classes CSV</a>
+            <a id="modalJsonLink" href="#" download class="btn-ghost-box-sm">Stats JSON</a>
+          </div>
+        </div>
+
+        <div class="modal-data">
+          <div class="kpi-grid" id="modalKpis"></div>
+          <p class="modal-note" id="modalNote" hidden></p>
+
+          <h3>3 &times; 3 Equal-Area Tertile Breakdown</h3>
+          <div class="modal-matrix" id="modalMatrix"></div>
+
+          <div class="modal-meta-line" id="modalMeta"></div>
+
+          <h3>Climate &amp; Terrain Extrema</h3>
+          <div class="table-scroll">
+            <table class="data-table" id="modalExtremaTable"></table>
+          </div>
+
+          <div id="modalCitiesWrap">
+            <h3>Benchmark Cities (Natural Earth 10m)</h3>
+            <div class="table-scroll">
+              <table class="data-table" id="modalCitiesTable"></table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="lightbox" hidden>
+    <button type="button" class="lightbox-close" aria-label="Close full image">&times;</button>
+    <img id="lightboxImg" src="" alt="">
+  </div>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

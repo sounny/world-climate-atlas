@@ -1,5 +1,7 @@
 # World Climate Atlas (CHELSA v2.1, 1981-2010)
 
+**Live Interactive Atlas:** https://sounny.github.io/world-climate-atlas/
+
 Global thermo-pluviometric bivariate 3D relief atlas covering **252 countries and territories**, built in Python by **Moulay Anwar Sounny-Slitine, PhD** (`sounny.com`).
 
 Each country includes:
