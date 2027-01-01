@@ -80,8 +80,10 @@
 
   /* Continent Pills */
   function renderContinentPills() {
-    const counts = { All: allCountries.length };
-    allCountries.forEach((c) => {
+    const national = allCountries.filter((c) => c.ut !== "subnational");
+    const subCount = allCountries.length - national.length;
+    const counts = { All: national.length };
+    national.forEach((c) => {
       counts[c.ct] = (counts[c.ct] || 0) + 1;
     });
     const order = ["All", "Africa", "Asia", "Europe", "North America", "South America", "Oceania", "Antarctica"];
@@ -89,12 +91,16 @@
     Object.keys(counts).forEach((k) => {
       if (!present.includes(k)) present.push(k);
     });
+    if (subCount > 0) {
+      counts["US Regions & States"] = subCount;
+      present.push("US Regions & States");
+    }
     const el = $("#continentPills");
     el.innerHTML = present
-      .map(
-        (k) =>
-          `<button type="button" class="pill${k === activeContinent ? " active" : ""}" data-ct="${esc(k)}">${esc(k)} (${counts[k]})</button>`
-      )
+      .map((k) => {
+        const lbl = k === "All" ? `All Countries (${counts[k]})` : `${esc(k)} (${counts[k]})`;
+        return `<button type="button" class="pill${k === activeContinent ? " active" : ""}" data-ct="${esc(k)}">${lbl}</button>`;
+      })
       .join("");
     el.addEventListener("click", (e) => {
       const btn = e.target.closest(".pill");
@@ -109,8 +115,16 @@
   /* Filter & Sort */
   function applyFilters() {
     const q = searchQuery.trim().toLowerCase();
+    const nationalTotal = allCountries.filter((c) => c.ut !== "subnational").length;
     filtered = allCountries.filter((c) => {
-      if (activeContinent !== "All" && c.ct !== activeContinent) return false;
+      const isSub = c.ut === "subnational";
+      if (activeContinent === "All") {
+        if (!q && isSub) return false;
+      } else if (activeContinent === "US Regions & States") {
+        if (!isSub) return false;
+      } else {
+        if (isSub || c.ct !== activeContinent) return false;
+      }
       if (activeTier !== "all" && c.tr !== activeTier) return false;
       if (activeClass !== null && c.dom !== activeClass) return false;
       if (q) {
@@ -139,7 +153,10 @@
     const anyFilter = activeContinent !== "All" || activeTier !== "all" || activeClass !== null || q.length > 0;
     $("#resetFiltersBtn").hidden = !anyFilter;
 
-    let label = `Showing ${filtered.length} of ${allCountries.length}`;
+    const denom = activeContinent === "US Regions & States"
+      ? allCountries.filter((c) => c.ut === "subnational").length
+      : (q && activeContinent === "All" ? allCountries.length : nationalTotal);
+    let label = `Showing ${filtered.length} of ${denom}`;
     if (activeClass !== null) label += ` \u00B7 Dominant ${activeClass} (${CLASS_LABELS[activeClass]})`;
     $("#resultsCount").textContent = label;
     renderCards();
@@ -193,8 +210,9 @@
     const ph = H - m.t - m.b;
 
     const isMean = plotMode === "means";
-    const xs = allCountries.map((c) => (isMean ? c.t_avg : c.t_rng));
-    const ys = allCountries.map((c) => (isMean ? Math.max(c.p_avg, 5) : Math.max(c.p_rng, 1)));
+    const national = allCountries.filter((c) => c.ut !== "subnational");
+    const xs = national.map((c) => (isMean ? c.t_avg : c.t_rng));
+    const ys = national.map((c) => (isMean ? Math.max(c.p_avg, 5) : Math.max(c.p_rng, 1)));
 
     const xMin = isMean ? Math.floor(Math.min(...xs) - 2) : 0;
     const xMax = isMean ? Math.ceil(Math.max(...xs) + 2) : Math.ceil(Math.max(...xs) + 3);
@@ -226,8 +244,8 @@
     out += `<text x="${m.l + pw / 2}" y="${H - 12}" text-anchor="middle" fill="${textCol}" font-size="12.5" font-weight="600">${isMean ? "Mean Annual Temperature, BIO1 (\u00B0C)" : "Internal Temperature Range, Max - Min (\u00B0C)"}</text>`;
     out += `<text x="18" y="${m.t + ph / 2}" text-anchor="middle" fill="${textCol}" font-size="12.5" font-weight="600" transform="rotate(-90 18 ${m.t + ph / 2})">${isMean ? "Mean Annual Precipitation, BIO12 (mm/yr, log)" : "Internal Precipitation Range (mm/yr, log)"}</text>`;
 
-    allCountries.forEach((c) => {
-      const active = activeContinent === "All" || c.ct === activeContinent;
+    national.forEach((c) => {
+      const active = activeContinent === "All" || activeContinent === "US Regions & States" || c.ct === activeContinent;
       const cx = sx(isMean ? c.t_avg : c.t_rng);
       const cy = sy(isMean ? Math.max(c.p_avg, 8) : Math.max(c.p_rng, 1));
       const r = active ? (c.tr === "full" ? 5.2 : 3.8) : 3.2;
@@ -270,7 +288,7 @@
 
   /* Rankings */
   function renderRankings() {
-    const full = allCountries.filter((c) => c.tr === "full");
+    const full = allCountries.filter((c) => c.ut !== "subnational" && c.tr === "full");
     let items = [];
     let valFmt = (c) => "";
     if (activeRank === "t_rng") {
@@ -325,6 +343,25 @@
     $("#modalReportLink").href = `https://github.com/sounny/world-climate-atlas/blob/main/reports/${c.s}/REPORT.md`;
     $("#modalCsvLink").href = `reports/${c.s}/classes.csv`;
     $("#modalJsonLink").href = `reports/${c.s}/stats.json`;
+
+    const qj = $("#modalQuickJump");
+    if (c.iso === "USA") {
+      const children = allCountries.filter((x) => x.par === "USA").sort((a, b) => a.n.localeCompare(b.n));
+      if (children.length) {
+        qj.innerHTML = `<span class="qj-label">US Plates:</span>` + children.map((ch) => {
+          const shortLbl = ch.n.replace("United States (Lower 48)", "Lower 48");
+          return `<button type="button" class="chip" data-open="${esc(ch.iso)}">${esc(shortLbl)}</button>`;
+        }).join("");
+        qj.hidden = false;
+      } else {
+        qj.hidden = true;
+      }
+    } else if (c.par === "USA") {
+      qj.innerHTML = `<button type="button" class="chip qj-back" data-open="USA">&larr; United States (Full Inset Map)</button>`;
+      qj.hidden = false;
+    } else {
+      qj.hidden = true;
+    }
 
     const kpis = [
       { v: `${c.t_avg.toFixed(1)}&deg;C`, l: `Mean BIO1 (${c.t_min.toFixed(1)} to ${c.t_max.toFixed(1)})` },
@@ -464,7 +501,7 @@
     });
 
     $("#surpriseBtn").addEventListener("click", () => {
-      const pool = allCountries.filter((c) => c.tr === "full");
+      const pool = allCountries.filter((c) => c.ut !== "subnational" && c.tr === "full");
       if (!pool.length) return;
       const pick = pool[Math.floor(Math.random() * pool.length)];
       openModal(pick.iso);
@@ -549,7 +586,7 @@
       renderRankings();
 
       const hash = location.hash.replace("#", "").toUpperCase();
-      if (hash && hash.length === 3 && allCountries.some((c) => c.iso === hash)) {
+      if (hash && allCountries.some((c) => c.iso === hash)) {
         openModal(hash, false);
       }
     } catch (err) {

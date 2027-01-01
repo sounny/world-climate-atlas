@@ -17,7 +17,7 @@
 | Rank | Country | Range (°C) | Mean (°C) |
 | ---: | :--- | ---: | ---: |
 | 1 | [Pakistan](reports/pak/REPORT.md) | 60.3 | 20.6 |
-| 2 | [United States](reports/usa/REPORT.md) | 53.8 | 9.2 |
+| 2 | [United States](reports/usa/REPORT.md) | 58.9 | 9.2 |
 | 3 | [China](reports/chn/REPORT.md) | 52.3 | 6.8 |
 | 4 | [Antarctica](reports/ata/REPORT.md) | 52.2 | -35.0 |
 | 5 | [Afghanistan](reports/afg/REPORT.md) | 51.5 | 12.1 |

@@ -233,7 +233,7 @@
     {
       "iso3": "USA",
       "name": "United States",
-      "bio1_range_c": 53.84
+      "bio1_range_c": 58.91
     },
     {
       "iso3": "CHN",
@@ -293,14 +293,14 @@
       "bio12_range_mm": 6476.8
     },
     {
+      "iso3": "USA",
+      "name": "United States",
+      "bio12_range_mm": 6469.6
+    },
+    {
       "iso3": "IND",
       "name": "India",
       "bio12_range_mm": 6414.5
-    },
-    {
-      "iso3": "USA",
-      "name": "United States",
-      "bio12_range_mm": 6399.3
     },
     {
       "iso3": "CAN",

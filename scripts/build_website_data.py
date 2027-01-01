@@ -37,6 +37,8 @@ def main():
     countries = []
     tier_counts = {}
     continent_counts = {}
+    country_count = 0
+    subnational_count = 0
     total_area_km2 = 0.0
     total_pixels = 0
 
@@ -44,6 +46,8 @@ def main():
         st = json.loads(sf.read_text(encoding="utf-8"))
         iso3 = st["iso3"]
         slug = iso3.lower()
+        unit_type = st.get("unit_type", "country")
+        parent_iso3 = st.get("parent_iso3")
         ns = st["national_summary"]
         b1, b12, el = ns["bio1_c"], ns["bio12_mm"], ns["elev_m"]
         cls_sorted = sorted(st["classes"], key=lambda r: -r["pct"])
@@ -52,10 +56,14 @@ def main():
         continent = st.get("continent") or "Unassigned"
         tier = st["data_tier"]
 
-        tier_counts[tier] = tier_counts.get(tier, 0) + 1
-        continent_counts[continent] = continent_counts.get(continent, 0) + 1
-        total_area_km2 += float(st["boundary"]["raster_inside_area_km2"])
-        total_pixels += int(st["boundary"]["inside_pixels"])
+        if unit_type == "country":
+            country_count += 1
+            tier_counts[tier] = tier_counts.get(tier, 0) + 1
+            continent_counts[continent] = continent_counts.get(continent, 0) + 1
+            total_area_km2 += float(st["boundary"]["raster_inside_area_km2"])
+            total_pixels += int(st["boundary"]["inside_pixels"])
+        else:
+            subnational_count += 1
 
         compact_classes = []
         for r in st["classes"]:
@@ -72,6 +80,8 @@ def main():
         countries.append({
             "iso": iso3,
             "s": slug,
+            "ut": unit_type,
+            "par": parent_iso3,
             "n": _clean(st["name"]),
             "ct": _clean(continent),
             "tr": tier,
@@ -140,7 +150,8 @@ def main():
             "author": "Moulay Anwar Sounny-Slitine, PhD",
             "website": "https://sounny.com",
             "repo": "https://github.com/sounny/world-climate-atlas",
-            "count": len(countries),
+            "count": country_count,
+            "subnational_count": subnational_count,
             "tiers": tier_counts,
             "continents": continent_counts,
             "total_area_km2": round(total_area_km2, 0),

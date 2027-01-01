@@ -1,0 +1,440 @@
+{
+  "iso3": "US-FL",
+  "unit_type": "subnational",
+  "parent_iso3": "USA",
+  "name": "Florida",
+  "continent": "US Regions & States",
+  "author": "Moulay Anwar Sounny-Slitine, PhD",
+  "website": "sounny.com",
+  "date": "January 2027",
+  "data_tier": "full",
+  "chelsa_unique_valid_cells": 202428,
+  "chelsa_unique_total_cells": 202428,
+  "coastal_fallback_km": null,
+  "projection": {
+    "label": "Lambert Azimuthal Equal-Area (28.6\u00b0N, 82.5\u00b0W)",
+    "proj4": "+proj=laea +lat_0=28.6410 +lon_0=-82.4850 +datum=WGS84 +units=m +no_defs",
+    "grid_shape": [
+      2465,
+      2600
+    ],
+    "pixel_dx_m": 313.35,
+    "pixel_dy_m": 313.26,
+    "pixel_km2": 0.098159
+  },
+  "boundary": {
+    "source": "GADM 4.1 ADM1 (US State)",
+    "heal_distance_m": 188.01,
+    "raster_inside_area_km2": 147699.8027,
+    "inside_pixels": 1504698
+  },
+  "raw_nan_counts": {
+    "bio1": 0,
+    "bio12": 0,
+    "dem": 0
+  },
+  "tertiles": {
+    "bio1_c": {
+      "t1": 20.35,
+      "t2": 22.464
+    },
+    "bio12_mm": {
+      "p1": 1355.87,
+      "p2": 1451.4
+    }
+  },
+  "national_summary": {
+    "bio1_c": {
+      "min": 18.691,
+      "p05": 19.232,
+      "p25": 20.05,
+      "t1": 20.35,
+      "median": 21.55,
+      "mean": 21.542,
+      "t2": 22.464,
+      "p75": 23.05,
+      "p95": 24.05,
+      "max": 24.85,
+      "std": 1.631
+    },
+    "bio12_mm": {
+      "min": 1037.692,
+      "p05": 1288.223,
+      "p25": 1342.253,
+      "t1": 1355.87,
+      "median": 1391.042,
+      "mean": 1434.259,
+      "t2": 1451.403,
+      "p75": 1501.635,
+      "p95": 1715.895,
+      "max": 2028.518,
+      "std": 135.215
+    },
+    "elev_m": {
+      "min": -9.634,
+      "p05": 1.526,
+      "p25": 7.248,
+      "t1": 9.749,
+      "median": 17.943,
+      "mean": 21.805,
+      "t2": 26.98,
+      "p75": 32.269,
+      "p95": 55.897,
+      "max": 111.408,
+      "std": 17.89
+    },
+    "empirical_lapse_rate_c_per_1000m": null,
+    "pearson_r_bio1_elev": -0.659,
+    "pearson_r_bio12_elev": 0.107,
+    "pearson_r_bio1_bio12": -0.293
+  },
+  "classes": [
+    {
+      "code": 11,
+      "label": "Cool & Dry",
+      "temp_tertile": 1,
+      "precip_tertile": 1,
+      "pixels": 86541,
+      "area_km2": 8494.79,
+      "pct": 5.75,
+      "bio1_mean_c": 19.87,
+      "bio1_min_c": 19.35,
+      "bio1_max_c": 20.35,
+      "bio12_mean_mm": 1327.0,
+      "bio12_min_mm": 1272.7,
+      "bio12_max_mm": 1355.9,
+      "elev_mean_m": 38.7,
+      "elev_max_m": 87.1
+    },
+    {
+      "code": 21,
+      "label": "Moderate & Dry",
+      "temp_tertile": 2,
+      "precip_tertile": 1,
+      "pixels": 254709,
+      "area_km2": 25002.01,
+      "pct": 16.93,
+      "bio1_mean_c": 21.52,
+      "bio1_min_c": 20.35,
+      "bio1_max_c": 22.46,
+      "bio12_mean_mm": 1320.8,
+      "bio12_min_mm": 1247.5,
+      "bio12_max_mm": 1355.9,
+      "elev_mean_m": 23.5,
+      "elev_max_m": 92.1
+    },
+    {
+      "code": 31,
+      "label": "Hot & Dry",
+      "temp_tertile": 3,
+      "precip_tertile": 1,
+      "pixels": 160316,
+      "area_km2": 15736.47,
+      "pct": 10.65,
+      "bio1_mean_c": 23.33,
+      "bio1_min_c": 22.46,
+      "bio1_max_c": 24.85,
+      "bio12_mean_mm": 1304.5,
+      "bio12_min_mm": 1037.7,
+      "bio12_max_mm": 1355.9,
+      "elev_mean_m": 9.0,
+      "elev_max_m": 49.6
+    },
+    {
+      "code": 12,
+      "label": "Cool & Moderate",
+      "temp_tertile": 1,
+      "precip_tertile": 2,
+      "pixels": 118221,
+      "area_km2": 11604.47,
+      "pct": 7.86,
+      "bio1_mean_c": 19.9,
+      "bio1_min_c": 19.05,
+      "bio1_max_c": 20.35,
+      "bio12_mean_mm": 1397.7,
+      "bio12_min_mm": 1355.9,
+      "bio12_max_mm": 1451.4,
+      "elev_mean_m": 32.2,
+      "elev_max_m": 99.3
+    },
+    {
+      "code": 22,
+      "label": "Moderate & Moderate",
+      "temp_tertile": 2,
+      "precip_tertile": 2,
+      "pixels": 222386,
+      "area_km2": 21829.21,
+      "pct": 14.78,
+      "bio1_mean_c": 21.52,
+      "bio1_min_c": 20.35,
+      "bio1_max_c": 22.46,
+      "bio12_mean_mm": 1391.7,
+      "bio12_min_mm": 1355.9,
+      "bio12_max_mm": 1451.4,
+      "elev_mean_m": 21.5,
+      "elev_max_m": 111.4
+    },
+    {
+      "code": 32,
+      "label": "Hot & Moderate",
+      "temp_tertile": 3,
+      "precip_tertile": 2,
+      "pixels": 160957,
+      "area_km2": 15799.39,
+      "pct": 10.7,
+      "bio1_mean_c": 23.22,
+      "bio1_min_c": 22.46,
+      "bio1_max_c": 24.65,
+      "bio12_mean_mm": 1398.9,
+      "bio12_min_mm": 1355.9,
+      "bio12_max_mm": 1451.4,
+      "elev_mean_m": 10.3,
+      "elev_max_m": 64.7
+    },
+    {
+      "code": 13,
+      "label": "Cool & Wet",
+      "temp_tertile": 1,
+      "precip_tertile": 3,
+      "pixels": 281049,
+      "area_km2": 27587.52,
+      "pct": 18.68,
+      "bio1_mean_c": 19.48,
+      "bio1_min_c": 18.69,
+      "bio1_max_c": 20.35,
+      "bio12_mean_mm": 1631.5,
+      "bio12_min_mm": 1451.4,
+      "bio12_max_mm": 2028.5,
+      "elev_mean_m": 37.1,
+      "elev_max_m": 109.5
+    },
+    {
+      "code": 23,
+      "label": "Moderate & Wet",
+      "temp_tertile": 2,
+      "precip_tertile": 3,
+      "pixels": 40225,
+      "area_km2": 3948.45,
+      "pct": 2.67,
+      "bio1_mean_c": 20.89,
+      "bio1_min_c": 20.35,
+      "bio1_max_c": 22.46,
+      "bio12_mean_mm": 1524.6,
+      "bio12_min_mm": 1451.4,
+      "bio12_max_mm": 1869.5,
+      "elev_mean_m": 12.4,
+      "elev_max_m": 44.2
+    },
+    {
+      "code": 33,
+      "label": "Hot & Wet",
+      "temp_tertile": 3,
+      "precip_tertile": 3,
+      "pixels": 180294,
+      "area_km2": 17697.5,
+      "pct": 11.98,
+      "bio1_mean_c": 23.75,
+      "bio1_min_c": 22.46,
+      "bio1_max_c": 24.65,
+      "bio12_mean_mm": 1541.7,
+      "bio12_min_mm": 1451.4,
+      "bio12_max_mm": 1674.7,
+      "elev_mean_m": 4.8,
+      "elev_max_m": 55.3
+    }
+  ],
+  "elevation_bins_200m": [
+    {
+      "mid_m": -100.0,
+      "count": 5425,
+      "bio1_med": 24.15,
+      "bio1_p25": 21.25,
+      "bio1_p75": 24.45,
+      "bio12_med": 1344.24,
+      "bio12_p25": 1289.78,
+      "bio12_p75": 1413.73
+    },
+    {
+      "mid_m": 100.0,
+      "count": 1499273,
+      "bio1_med": 21.55,
+      "bio1_p25": 20.05,
+      "bio1_p75": 23.015,
+      "bio12_med": 1391.27,
+      "bio12_p25": 1342.42,
+      "bio12_p75": 1502.11
+    }
+  ],
+  "extrema": [
+    {
+      "kind": "Hottest pixel",
+      "lat": 24.8793,
+      "lon": -80.6779,
+      "bio1_c": 24.85,
+      "bio12_mm": 1167.9,
+      "elev_m": 0.5
+    },
+    {
+      "kind": "Coldest pixel",
+      "lat": 30.9934,
+      "lon": -86.2779,
+      "bio1_c": 18.69,
+      "bio12_mm": 1630.3,
+      "elev_m": 106.4
+    },
+    {
+      "kind": "Wettest pixel",
+      "lat": 30.3529,
+      "lon": -85.1544,
+      "bio1_c": 19.55,
+      "bio12_mm": 2028.5,
+      "elev_m": 19.8
+    },
+    {
+      "kind": "Driest pixel",
+      "lat": 24.6044,
+      "lon": -81.9222,
+      "bio1_c": 24.75,
+      "bio12_mm": 1037.7,
+      "elev_m": 1.1
+    },
+    {
+      "kind": "Highest pixel",
+      "lat": 27.882,
+      "lon": -81.8932,
+      "bio1_c": 22.13,
+      "bio12_mm": 1394.6,
+      "elev_m": 111.4
+    },
+    {
+      "kind": "Lowest pixel",
+      "lat": 26.9134,
+      "lon": -82.3084,
+      "bio1_c": 23.05,
+      "bio12_mm": 1327.7,
+      "elev_m": -9.6
+    }
+  ],
+  "cities": [
+    {
+      "name": "Miami",
+      "lat": 25.7896,
+      "lon": -80.2261,
+      "bio1_c": 24.35,
+      "bio12_mm": 1517.1,
+      "elev_m": 2.7,
+      "class_code": 33,
+      "class_label": "Hot & Wet"
+    },
+    {
+      "name": "Tampa",
+      "lat": 27.9489,
+      "lon": -82.4606,
+      "bio1_c": 22.15,
+      "bio12_mm": 1348.0,
+      "elev_m": 5.5,
+      "class_code": 21,
+      "class_label": "Moderate & Dry"
+    },
+    {
+      "name": "Fort Lauderdale",
+      "lat": 26.1361,
+      "lon": -80.1418,
+      "bio1_c": 24.25,
+      "bio12_mm": 1540.2,
+      "elev_m": 3.2,
+      "class_code": 33,
+      "class_label": "Hot & Wet"
+    },
+    {
+      "name": "Orlando",
+      "lat": 28.5119,
+      "lon": -81.382,
+      "bio1_c": 21.85,
+      "bio12_mm": 1366.1,
+      "elev_m": 33.5,
+      "class_code": 22,
+      "class_label": "Moderate & Moderate"
+    },
+    {
+      "name": "West Palm Beach",
+      "lat": 26.745,
+      "lon": -80.1236,
+      "bio1_c": 23.75,
+      "bio12_mm": 1613.4,
+      "elev_m": 9.4,
+      "class_code": 33,
+      "class_label": "Hot & Wet"
+    },
+    {
+      "name": "Jacksonville",
+      "lat": 30.332,
+      "lon": -81.6719,
+      "bio1_c": 20.25,
+      "bio12_mm": 1465.4,
+      "elev_m": 7.5,
+      "class_code": 13,
+      "class_label": "Cool & Wet"
+    },
+    {
+      "name": "St. Petersburg",
+      "lat": 27.7705,
+      "lon": -82.6794,
+      "bio1_c": 22.35,
+      "bio12_mm": 1360.6,
+      "elev_m": 15.7,
+      "class_code": 22,
+      "class_label": "Moderate & Moderate"
+    },
+    {
+      "name": "Sarasota",
+      "lat": 27.3361,
+      "lon": -82.5308,
+      "bio1_c": 22.65,
+      "bio12_mm": 1508.2,
+      "elev_m": 9.2,
+      "class_code": 33,
+      "class_label": "Hot & Wet"
+    },
+    {
+      "name": "Miami Beach",
+      "lat": 25.8099,
+      "lon": -80.1318,
+      "bio1_c": 24.46,
+      "bio12_mm": 1483.4,
+      "elev_m": 2.8,
+      "class_code": 33,
+      "class_label": "Hot & Wet"
+    },
+    {
+      "name": "Sanford",
+      "lat": 28.79,
+      "lon": -81.28,
+      "bio1_c": 21.65,
+      "bio12_mm": 1366.7,
+      "elev_m": 12.9,
+      "class_code": 22,
+      "class_label": "Moderate & Moderate"
+    },
+    {
+      "name": "Melbourne",
+      "lat": 28.0833,
+      "lon": -80.6083,
+      "bio1_c": 22.84,
+      "bio12_mm": 1323.2,
+      "elev_m": 7.6,
+      "class_code": 31,
+      "class_label": "Hot & Dry"
+    },
+    {
+      "name": "Naples",
+      "lat": 26.1421,
+      "lon": -81.795,
+      "bio1_c": 23.55,
+      "bio12_mm": 1401.5,
+      "elev_m": 5.0,
+      "class_code": 32,
+      "class_label": "Hot & Moderate"
+    }
+  ]
+}

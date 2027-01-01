@@ -2,7 +2,7 @@
 
 **Live Interactive Atlas:** https://sounny.github.io/world-climate-atlas/
 
-Global thermo-pluviometric bivariate 3D relief atlas covering **252 countries and territories**, built in Python by **Moulay Anwar Sounny-Slitine, PhD** (`sounny.com`).
+Global thermo-pluviometric bivariate 3D relief atlas covering **252 countries and territories** (plus **9 standalone US regional and state plates**), built in Python by **Moulay Anwar Sounny-Slitine, PhD** (`sounny.com`).
 
 Each country includes:
 - `4:5` social poster (`map_4x5.png` locally, web preview committed in `outputs_web/{iso3}/map_4x5.jpg`)
@@ -254,7 +254,7 @@ See [GLOBAL_SUMMARY.md](GLOBAL_SUMMARY.md) for global rankings and [DECISIONS.md
 | `UKR` | Ukraine | Europe | `full` | 601,460 | 8.6 | 607 | 31 (Hot & Dry) | [Report](reports/ukr/REPORT.md) |
 | `ARE` | United Arab Emirates | Asia | `full` | 71,143 | 27.5 | 78 | 23 (Moderate & Wet) | [Report](reports/are/REPORT.md) |
 | `GBR` | United Kingdom | Europe | `full` | 245,863 | 9.1 | 1,212 | 31 (Hot & Dry) | [Report](reports/gbr/REPORT.md) |
-| `USA` | United States | North America | `full` | 9,517,911 | 9.2 | 880 | 33 (Hot & Wet) | [Report](reports/usa/REPORT.md) |
+| `USA` | United States | North America | `full` | 9,489,091 | 9.2 | 877 | 33 (Hot & Wet) | [Report](reports/usa/REPORT.md) |
 | `UMI` | United States Minor Outlying Islands | Oceania | `full` | 97 | 26.5 | 3,063 | 33 (Hot & Wet) | [Report](reports/umi/REPORT.md) |
 | `URY` | Uruguay | South America | `full` | 177,612 | 17.4 | 1,301 | 11 (Cool & Dry) | [Report](reports/ury/REPORT.md) |
 | `UZB` | Uzbekistan | Asia | `full` | 447,557 | 13.1 | 228 | 21 (Moderate & Dry) | [Report](reports/uzb/REPORT.md) |
@@ -268,3 +268,17 @@ See [GLOBAL_SUMMARY.md](GLOBAL_SUMMARY.md) for global rankings and [DECISIONS.md
 | `ZMB` | Zambia | Africa | `full` | 751,162 | 21.9 | 1,018 | 13 (Cool & Wet) | [Report](reports/zmb/REPORT.md) |
 | `ZWE` | Zimbabwe | Africa | `full` | 390,038 | 21.3 | 682 | 13 (Cool & Wet) | [Report](reports/zwe/REPORT.md) |
 | `ALA` | Åland | Europe | `full` | 1,488 | 6.2 | 589 | 13 (Cool & Wet) | [Report](reports/ala/REPORT.md) |
+
+## US Regions & Featured States (9)
+
+| Code | Region / State | Area (km²) | Mean BIO1 (°C) | Mean BIO12 (mm/yr) | Dominant Class | Report |
+| :--- | :--- | ---: | ---: | ---: | :--- | :--- |
+| `US-AK` | Alaska | 1,511,422 | -4.0 | 1,123 | 33 (Hot & Wet) | [Report](reports/us-ak/REPORT.md) |
+| `US-CA` | California | 409,636 | 14.6 | 634 | 31 (Hot & Dry) | [Report](reports/us-ca/REPORT.md) |
+| `US-FL` | Florida | 147,700 | 21.5 | 1,434 | 13 (Cool & Wet) | [Report](reports/us-fl/REPORT.md) |
+| `US-HI` | Hawaii | 16,731 | 18.8 | 1,968 | 31 (Hot & Dry) | [Report](reports/us-hi/REPORT.md) |
+| `US-MN` | Minnesota | 225,349 | 5.6 | 743 | 33 (Hot & Wet) | [Report](reports/us-mn/REPORT.md) |
+| `US-NY` | New York | 135,201 | 8.0 | 1,212 | 13 (Cool & Wet) | [Report](reports/us-ny/REPORT.md) |
+| `US-TX` | Texas | 686,285 | 18.7 | 756 | 11 (Cool & Dry) | [Report](reports/us-tx/REPORT.md) |
+| `US-CONUS` | United States (Lower 48) | 7,960,937 | 11.7 | 828 | 33 (Hot & Wet) | [Report](reports/us-conus/REPORT.md) |
+| `US-WI` | Wisconsin | 169,297 | 7.2 | 868 | 33 (Hot & Wet) | [Report](reports/us-wi/REPORT.md) |

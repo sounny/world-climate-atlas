@@ -63,6 +63,8 @@ def main():
     all_stats = []
     for sf in stat_files:
         st = json.loads(sf.read_text(encoding="utf-8"))
+        if st.get("unit_type", "country") != "country":
+            continue
         all_stats.append(st)
         ns = st["national_summary"]
         b1, b12, el = ns["bio1_c"], ns["bio12_mm"], ns["elev_m"]
@@ -269,11 +271,31 @@ def main():
 
     (REPO_ROOT / "GLOBAL_SUMMARY.md").write_text(_clean("\n".join(gs_lines) + "\n"), encoding="utf-8")
 
-    # Write README.md with complete linked 252-country directory
+    # Write README.md with complete linked 252-country directory + US Regions & States section
+    sub_rows = []
+    for sf in stat_files:
+        st = json.loads(sf.read_text(encoding="utf-8"))
+        if st.get("unit_type") == "subnational":
+            ns = st["national_summary"]
+            cls_sorted = sorted(st["classes"], key=lambda r: -r["pct"])
+            dom = cls_sorted[0]
+            sub_rows.append({
+                "iso3": st["iso3"],
+                "name": st["name"],
+                "area_km2": round(st["boundary"]["raster_inside_area_km2"], 2),
+                "bio1_mean_c": ns["bio1_c"]["mean"],
+                "bio12_mean_mm": ns["bio12_mm"]["mean"],
+                "dominant_class": dom["code"],
+                "dominant_label": dom["label"],
+            })
+    sub_rows.sort(key=lambda r: r["name"].lower())
+
     rd_lines = [
         "# World Climate Atlas (CHELSA v2.1, 1981-2010)",
         "",
-        f"Global thermo-pluviometric bivariate 3D relief atlas covering **{len(rows)} countries and territories**, built in Python by **Moulay Anwar Sounny-Slitine, PhD** (`sounny.com`).",
+        "**Live Interactive Atlas:** https://sounny.github.io/world-climate-atlas/",
+        "",
+        f"Global thermo-pluviometric bivariate 3D relief atlas covering **{len(rows)} countries and territories** (plus **{len(sub_rows)} standalone US regional and state plates**), built in Python by **Moulay Anwar Sounny-Slitine, PhD** (`sounny.com`).",
         "",
         "Each country includes:",
         "- `4:5` social poster (`map_4x5.png` locally, web preview committed in `outputs_web/{iso3}/map_4x5.jpg`)",
@@ -293,6 +315,18 @@ def main():
         rd_lines.append(
             f"| `{r['iso3']}` | {r['name']} | {r['continent']} | `{r['data_tier']}` | {area_s} | {r['bio1_mean_c']:.1f} | {r['bio12_mean_mm']:,.0f} | {r['dominant_class']} ({r['dominant_label']}) | [Report](reports/{r['iso3'].lower()}/REPORT.md) |"
         )
+    if sub_rows:
+        rd_lines += [
+            "",
+            f"## US Regions & Featured States ({len(sub_rows)})",
+            "",
+            "| Code | Region / State | Area (km²) | Mean BIO1 (°C) | Mean BIO12 (mm/yr) | Dominant Class | Report |",
+            "| :--- | :--- | ---: | ---: | ---: | :--- | :--- |",
+        ]
+        for sr in sub_rows:
+            rd_lines.append(
+                f"| `{sr['iso3']}` | {sr['name']} | {sr['area_km2']:,.0f} | {sr['bio1_mean_c']:.1f} | {sr['bio12_mean_mm']:,.0f} | {sr['dominant_class']} ({sr['dominant_label']}) | [Report](reports/{sr['iso3'].lower()}/REPORT.md) |"
+            )
     (REPO_ROOT / "README.md").write_text(_clean("\n".join(rd_lines) + "\n"), encoding="utf-8")
     print("[DONE] Wrote GLOBAL_SUMMARY.md, README.md, global_countries_index.csv, global_summary_stats.json")
 

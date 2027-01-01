@@ -1,0 +1,450 @@
+{
+  "iso3": "US-WI",
+  "unit_type": "subnational",
+  "parent_iso3": "USA",
+  "name": "Wisconsin",
+  "continent": "US Regions & States",
+  "author": "Moulay Anwar Sounny-Slitine, PhD",
+  "website": "sounny.com",
+  "date": "January 2027",
+  "data_tier": "full",
+  "chelsa_unique_valid_cells": 278261,
+  "chelsa_unique_total_cells": 278261,
+  "coastal_fallback_km": null,
+  "projection": {
+    "label": "Lambert Azimuthal Equal-Area (44.6\u00b0N, 89.7\u00b0W)",
+    "proj4": "+proj=laea +lat_0=44.6408 +lon_0=-89.7359 +datum=WGS84 +units=m +no_defs",
+    "grid_shape": [
+      2600,
+      2528
+    ],
+    "pixel_dx_m": 217.74,
+    "pixel_dy_m": 217.74,
+    "pixel_km2": 0.04741
+  },
+  "boundary": {
+    "source": "GADM 4.1 ADM1 (US State)",
+    "heal_distance_m": 130.64,
+    "raster_inside_area_km2": 169297.2841,
+    "inside_pixels": 3570948
+  },
+  "raw_nan_counts": {
+    "bio1": 0,
+    "bio12": 0,
+    "dem": 0
+  },
+  "tertiles": {
+    "bio1_c": {
+      "t1": 6.55,
+      "t2": 7.941
+    },
+    "bio12_mm": {
+      "p1": 840.43,
+      "p2": 884.38
+    }
+  },
+  "national_summary": {
+    "bio1_c": {
+      "min": 4.55,
+      "p05": 5.111,
+      "p25": 6.05,
+      "t1": 6.55,
+      "median": 7.35,
+      "mean": 7.151,
+      "t2": 7.941,
+      "p75": 8.15,
+      "p95": 8.96,
+      "max": 9.55,
+      "std": 1.261
+    },
+    "bio12_mm": {
+      "min": 728.512,
+      "p05": 795.775,
+      "p25": 830.389,
+      "t1": 840.432,
+      "median": 860.757,
+      "mean": 867.828,
+      "t2": 884.377,
+      "p75": 899.982,
+      "p95": 965.441,
+      "max": 1069.302,
+      "std": 51.831
+    },
+    "elev_m": {
+      "min": 151.146,
+      "p05": 173.5,
+      "p25": 242.866,
+      "t1": 263.754,
+      "median": 299.389,
+      "mean": 310.24,
+      "t2": 341.521,
+      "p75": 368.647,
+      "p95": 492.467,
+      "max": 592.395,
+      "std": 95.795
+    },
+    "empirical_lapse_rate_c_per_1000m": -5.27,
+    "pearson_r_bio1_elev": -0.605,
+    "pearson_r_bio12_elev": -0.001,
+    "pearson_r_bio1_bio12": 0.474
+  },
+  "classes": [
+    {
+      "code": 11,
+      "label": "Cool & Dry",
+      "temp_tertile": 1,
+      "precip_tertile": 1,
+      "pixels": 518648,
+      "area_km2": 24588.9,
+      "pct": 14.52,
+      "bio1_mean_c": 5.69,
+      "bio1_min_c": 4.55,
+      "bio1_max_c": 6.55,
+      "bio12_mean_mm": 814.2,
+      "bio12_min_mm": 729.0,
+      "bio12_max_mm": 840.4,
+      "elev_mean_m": 377.5,
+      "elev_max_m": 589.2
+    },
+    {
+      "code": 21,
+      "label": "Moderate & Dry",
+      "temp_tertile": 2,
+      "precip_tertile": 1,
+      "pixels": 552985,
+      "area_km2": 26216.81,
+      "pct": 15.49,
+      "bio1_mean_c": 7.25,
+      "bio1_min_c": 6.55,
+      "bio1_max_c": 7.94,
+      "bio12_mean_mm": 816.0,
+      "bio12_min_mm": 728.5,
+      "bio12_max_mm": 840.4,
+      "elev_mean_m": 253.9,
+      "elev_max_m": 447.7
+    },
+    {
+      "code": 31,
+      "label": "Hot & Dry",
+      "temp_tertile": 3,
+      "precip_tertile": 1,
+      "pixels": 118682,
+      "area_km2": 5626.67,
+      "pct": 3.32,
+      "bio1_mean_c": 8.12,
+      "bio1_min_c": 7.94,
+      "bio1_max_c": 9.35,
+      "bio12_mean_mm": 813.5,
+      "bio12_min_mm": 756.8,
+      "bio12_max_mm": 840.4,
+      "elev_mean_m": 247.6,
+      "elev_max_m": 400.4
+    },
+    {
+      "code": 12,
+      "label": "Cool & Moderate",
+      "temp_tertile": 1,
+      "precip_tertile": 2,
+      "pixels": 496556,
+      "area_km2": 23541.53,
+      "pct": 13.91,
+      "bio1_mean_c": 5.63,
+      "bio1_min_c": 4.55,
+      "bio1_max_c": 6.55,
+      "bio12_mean_mm": 859.9,
+      "bio12_min_mm": 840.4,
+      "bio12_max_mm": 884.4,
+      "elev_mean_m": 397.4,
+      "elev_max_m": 589.9
+    },
+    {
+      "code": 22,
+      "label": "Moderate & Moderate",
+      "temp_tertile": 2,
+      "precip_tertile": 2,
+      "pixels": 430460,
+      "area_km2": 20407.94,
+      "pct": 12.05,
+      "bio1_mean_c": 7.22,
+      "bio1_min_c": 6.55,
+      "bio1_max_c": 7.94,
+      "bio12_mean_mm": 859.8,
+      "bio12_min_mm": 840.4,
+      "bio12_max_mm": 884.4,
+      "elev_mean_m": 295.9,
+      "elev_max_m": 439.9
+    },
+    {
+      "code": 32,
+      "label": "Hot & Moderate",
+      "temp_tertile": 3,
+      "precip_tertile": 2,
+      "pixels": 263299,
+      "area_km2": 12482.91,
+      "pct": 7.37,
+      "bio1_mean_c": 8.31,
+      "bio1_min_c": 7.94,
+      "bio1_max_c": 9.54,
+      "bio12_mean_mm": 866.6,
+      "bio12_min_mm": 840.4,
+      "bio12_max_mm": 884.4,
+      "elev_mean_m": 247.8,
+      "elev_max_m": 391.7
+    },
+    {
+      "code": 13,
+      "label": "Cool & Wet",
+      "temp_tertile": 1,
+      "precip_tertile": 3,
+      "pixels": 166065,
+      "area_km2": 7873.08,
+      "pct": 4.65,
+      "bio1_mean_c": 5.41,
+      "bio1_min_c": 4.59,
+      "bio1_max_c": 6.55,
+      "bio12_mean_mm": 906.2,
+      "bio12_min_mm": 884.4,
+      "bio12_max_mm": 1032.3,
+      "elev_mean_m": 414.6,
+      "elev_max_m": 592.4
+    },
+    {
+      "code": 23,
+      "label": "Moderate & Wet",
+      "temp_tertile": 2,
+      "precip_tertile": 3,
+      "pixels": 215917,
+      "area_km2": 10236.54,
+      "pct": 6.05,
+      "bio1_mean_c": 7.54,
+      "bio1_min_c": 6.55,
+      "bio1_max_c": 7.94,
+      "bio12_mean_mm": 921.3,
+      "bio12_min_mm": 884.4,
+      "bio12_max_mm": 1057.7,
+      "elev_mean_m": 313.2,
+      "elev_max_m": 483.5
+    },
+    {
+      "code": 33,
+      "label": "Hot & Wet",
+      "temp_tertile": 3,
+      "precip_tertile": 3,
+      "pixels": 808336,
+      "area_km2": 38322.9,
+      "pct": 22.64,
+      "bio1_mean_c": 8.65,
+      "bio1_min_c": 7.94,
+      "bio1_max_c": 9.55,
+      "bio12_mean_mm": 933.1,
+      "bio12_min_mm": 884.4,
+      "bio12_max_mm": 1069.3,
+      "elev_mean_m": 267.1,
+      "elev_max_m": 522.6
+    }
+  ],
+  "elevation_bins_200m": [
+    {
+      "mid_m": 100.0,
+      "count": 571455,
+      "bio1_med": 7.55,
+      "bio1_p25": 6.65,
+      "bio1_p75": 8.35,
+      "bio12_med": 857.63,
+      "bio12_p25": 819.82,
+      "bio12_p75": 890.66
+    },
+    {
+      "mid_m": 300.0,
+      "count": 2343039,
+      "bio1_med": 7.714,
+      "bio1_p25": 6.85,
+      "bio1_p75": 8.323,
+      "bio12_med": 865.68,
+      "bio12_p25": 832.77,
+      "bio12_p75": 912.08
+    },
+    {
+      "mid_m": 500.0,
+      "count": 656454,
+      "bio1_med": 5.441,
+      "bio1_p25": 5.15,
+      "bio1_p75": 5.779,
+      "bio12_med": 850.65,
+      "bio12_p25": 828.0,
+      "bio12_p75": 874.0
+    }
+  ],
+  "extrema": [
+    {
+      "kind": "Hottest pixel",
+      "lat": 42.5283,
+      "lon": -87.054,
+      "bio1_c": 9.55,
+      "bio12_mm": 906.6,
+      "elev_m": 173.5
+    },
+    {
+      "kind": "Coldest pixel",
+      "lat": 46.115,
+      "lon": -89.0349,
+      "bio1_c": 4.55,
+      "bio12_mm": 860.4,
+      "elev_m": 561.7
+    },
+    {
+      "kind": "Wettest pixel",
+      "lat": 42.5131,
+      "lon": -87.8445,
+      "bio1_c": 9.25,
+      "bio12_mm": 1069.3,
+      "elev_m": 202.8
+    },
+    {
+      "kind": "Driest pixel",
+      "lat": 45.3289,
+      "lon": -86.9359,
+      "bio1_c": 6.55,
+      "bio12_mm": 728.5,
+      "elev_m": 173.5
+    },
+    {
+      "kind": "Highest pixel",
+      "lat": 45.4214,
+      "lon": -89.508,
+      "bio1_c": 5.3,
+      "bio12_mm": 885.2,
+      "elev_m": 592.4
+    },
+    {
+      "kind": "Lowest pixel",
+      "lat": 42.7731,
+      "lon": -87.7993,
+      "bio1_c": 9.05,
+      "bio12_mm": 974.8,
+      "elev_m": 151.1
+    }
+  ],
+  "cities": [
+    {
+      "name": "Milwaukee",
+      "lat": 43.0296,
+      "lon": -87.9167,
+      "bio1_c": 8.95,
+      "bio12_mm": 885.3,
+      "elev_m": 177.5,
+      "class_code": 33,
+      "class_label": "Hot & Wet"
+    },
+    {
+      "name": "Madison",
+      "lat": 43.073,
+      "lon": -89.4011,
+      "bio1_c": 8.7,
+      "bio12_mm": 908.9,
+      "elev_m": 274.0,
+      "class_code": 33,
+      "class_label": "Hot & Wet"
+    },
+    {
+      "name": "Waukesha",
+      "lat": 43.0117,
+      "lon": -88.2314,
+      "bio1_c": 8.85,
+      "bio12_mm": 948.6,
+      "elev_m": 251.9,
+      "class_code": 33,
+      "class_label": "Hot & Wet"
+    },
+    {
+      "name": "Appleton",
+      "lat": 44.2687,
+      "lon": -88.4005,
+      "bio1_c": 7.81,
+      "bio12_mm": 822.7,
+      "elev_m": 237.6,
+      "class_code": 21,
+      "class_label": "Moderate & Dry"
+    },
+    {
+      "name": "Green Bay",
+      "lat": 44.53,
+      "lon": -88.0,
+      "bio1_c": 7.85,
+      "bio12_mm": 779.9,
+      "elev_m": 178.2,
+      "class_code": 21,
+      "class_label": "Moderate & Dry"
+    },
+    {
+      "name": "Racine",
+      "lat": 42.7277,
+      "lon": -87.8118,
+      "bio1_c": 9.05,
+      "bio12_mm": 959.7,
+      "elev_m": 186.8,
+      "class_code": 33,
+      "class_label": "Hot & Wet"
+    },
+    {
+      "name": "La Crosse",
+      "lat": 43.8014,
+      "lon": -91.2394,
+      "bio1_c": 8.55,
+      "bio12_mm": 794.4,
+      "elev_m": 205.2,
+      "class_code": 31,
+      "class_label": "Hot & Dry"
+    },
+    {
+      "name": "Eau Claire",
+      "lat": 44.8114,
+      "lon": -91.4984,
+      "bio1_c": 7.5,
+      "bio12_mm": 803.9,
+      "elev_m": 243.6,
+      "class_code": 21,
+      "class_label": "Moderate & Dry"
+    },
+    {
+      "name": "Wausau",
+      "lat": 44.9592,
+      "lon": -89.63,
+      "bio1_c": 6.55,
+      "bio12_mm": 822.1,
+      "elev_m": 365.3,
+      "class_code": 21,
+      "class_label": "Moderate & Dry"
+    },
+    {
+      "name": "Oshkosh",
+      "lat": 44.0251,
+      "lon": -88.5425,
+      "bio1_c": 8.05,
+      "bio12_mm": 779.6,
+      "elev_m": 236.6,
+      "class_code": 31,
+      "class_label": "Hot & Dry"
+    },
+    {
+      "name": "Janesville",
+      "lat": 42.6826,
+      "lon": -89.0216,
+      "bio1_c": 9.12,
+      "bio12_mm": 910.2,
+      "elev_m": 236.8,
+      "class_code": 33,
+      "class_label": "Hot & Wet"
+    },
+    {
+      "name": "Fond du Lac",
+      "lat": 43.7734,
+      "lon": -88.4469,
+      "bio1_c": 8.15,
+      "bio12_mm": 774.1,
+      "elev_m": 232.9,
+      "class_code": 31,
+      "class_label": "Hot & Dry"
+    }
+  ]
+}
