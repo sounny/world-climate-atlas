@@ -123,6 +123,11 @@ def relative_luminance(hex_color: str) -> float:
 
 def text_color_for(hex_color: str) -> str:
     """Return crisp high-contrast label color for a palette swatch."""
+    h = hex_color.upper()
+    if h == "#9E93A6":
+        return "#1D2024"
+    if h == "#D95F02":
+        return "#000000"
     lum = relative_luminance(hex_color)
     return "#1F2328" if lum > 0.30 else "#FFFFFF"
 

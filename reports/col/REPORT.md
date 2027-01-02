@@ -23,6 +23,7 @@
 - **Elevation (Copernicus DEM GLO-90):** `-122 m` to `5,421 m` (median `196 m`, mean `560 m`).
 - **Dominant Bivariate Class:** **Hot & Dry (Class 31)** covers `20.01%` (227,580.8 km²).
 - **Empirical Lapse Rate:** `-5.17°C per 1,000 m` across 200 m elevation bins (pixel Pearson `r = -0.981` for BIO1 vs elevation, `r = -0.055` for BIO12 vs elevation).
+- **CHELSA v2.1 Rainfall Ceiling Note:** 48,690 native ~1 km BIO12 source cell(s) hit the uint16 maximum/nodata sentinel (`65535`, i.e., `6,553.5 mm/yr`) where BIO1 is valid. Those cells are filled from nearest valid neighbors during rasterization, so peak and mean rainfall figures in hyper-wet zones represent lower bounds.
 
 ## Equal-Area Tertile Matrix (3x3)
 
@@ -60,15 +61,15 @@
 | Bucaramanga | 7.132 | -73.128 | 968 | 22.34 | 1,753.9 | 11 (Cool & Dry) |
 | Cartagena | 10.402 | -75.516 | 17 | 27.24 | 1,108.0 | 31 (Hot & Dry) |
 | Cúcuta | 7.920 | -72.520 | 326 | 27.28 | 1,609.4 | 31 (Hot & Dry) |
-| Soledad | 10.920 | -74.770 | 13 | 27.15 | 897.2 | 31 (Hot & Dry) |
 | Pereira | 4.810 | -75.680 | 1,440 | 19.34 | 3,337.7 | 12 (Cool & Moderate) |
-| Bello | 6.330 | -75.570 | 1,574 | 19.48 | 2,236.9 | 11 (Cool & Dry) |
 | Santa Marta | 11.247 | -74.202 | 10 | 26.59 | 1,118.9 | 31 (Hot & Dry) |
 | Ibagué | 4.439 | -75.232 | 1,232 | 21.89 | 2,038.0 | 11 (Cool & Dry) |
+| Pasto | 1.214 | -77.281 | 2,535 | 14.03 | 1,681.2 | 11 (Cool & Dry) |
+| Manizales | 5.060 | -75.520 | 1,965 | 16.80 | 2,737.7 | 12 (Cool & Moderate) |
 
 ## Data Sources & Citations
 
-- Karger, D. N., Conrad, O., Bohner, J., Kawohl, T., Kreft, H., Soria-Auza, R. W., Zimmermann, N. E., Linder, H. P., & Kessler, M. (2017). Climatologies at high resolution for the earth's land surface areas. *Scientific Data*, 4, 170122. https://doi.org/10.1038/sdata.2017.122
+- Karger, D. N., Conrad, O., Böhner, J., Kawohl, T., Kreft, H., Soria-Auza, R. W., Zimmermann, N. E., Linder, H. P., & Kessler, M. (2017). Climatologies at high resolution for the earth's land surface areas. *Scientific Data*, 4, 170122. https://doi.org/10.1038/sdata.2017.122
 - Karger, D. N., et al. (2021). Climatologies at high resolution for the earth's land surface areas Version 2.1 (CHELSA V2.1). EnviDat. https://doi.org/10.16904/envidat.228.v2.1
 - European Space Agency (ESA) & Airbus (2024). Copernicus DEM GLO-90 (90 m Global Digital Elevation Model). https://doi.org/10.5270/ESA-c5d3d65
 - GADM (2022). Database of Global Administrative Areas, Version 4.1. https://gadm.org

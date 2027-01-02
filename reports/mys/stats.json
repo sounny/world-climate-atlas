@@ -4,11 +4,13 @@
   "continent": "Asia",
   "author": "Moulay Anwar Sounny-Slitine, PhD",
   "website": "sounny.com",
-  "date": "December 2026",
+  "date": "January 2027",
   "data_tier": "full",
   "chelsa_unique_valid_cells": 394155,
   "chelsa_unique_total_cells": 394155,
+  "bio12_saturated_pixels": 1936,
   "coastal_fallback_km": null,
+  "dem_alignment_note": null,
   "projection": {
     "label": "Lambert Azimuthal Equal-Area (3.8\u00b0N, 109.7\u00b0E)",
     "proj4": "+proj=laea +lat_0=3.7938 +lon_0=109.7113 +datum=WGS84 +units=m +no_defs",
@@ -455,16 +457,6 @@
       "class_label": "Hot & Dry"
     },
     {
-      "name": "Butterworth",
-      "lat": 5.4171,
-      "lon": 100.4,
-      "bio1_c": 27.65,
-      "bio12_mm": 2400.3,
-      "elev_m": 5.1,
-      "class_code": 31,
-      "class_label": "Hot & Dry"
-    },
-    {
       "name": "Malacca",
       "lat": 2.2064,
       "lon": 102.2465,
@@ -533,6 +525,16 @@
       "elev_m": 32.5,
       "class_code": 32,
       "class_label": "Hot & Moderate"
+    },
+    {
+      "name": "Seremban",
+      "lat": 2.7105,
+      "lon": 101.94,
+      "bio1_c": 26.59,
+      "bio12_mm": 2484.4,
+      "elev_m": 57.9,
+      "class_code": 31,
+      "class_label": "Hot & Dry"
     }
   ]
 }

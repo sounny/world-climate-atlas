@@ -2,7 +2,7 @@
 
 **Author:** Moulay Anwar Sounny-Slitine, PhD (`sounny.com`)  
 **Continent:** US Regions & States  
-**Mapped Area:** 169,297 km² (3,570,948 grid pixels; `278,261` overlapping CHELSA ~1 km source cells, tier: `full`)  
+**Mapped Area:** 145,276 km² (3,064,274 grid pixels; `239,172` overlapping CHELSA ~1 km source cells, tier: `full`)  
 **Projection:** Lambert Azimuthal Equal-Area (44.6°N, 89.7°W)  
 **Boundaries:** GADM 4.1 ADM1 (US State)
 
@@ -18,34 +18,34 @@
 
 ## Executive Summary
 
-- **Annual Mean Temperature (BIO1):** `4.55°C` to `9.55°C` (median `7.35°C`, mean `7.15°C`, tertiles `T1 = 6.55°C`, `T2 = 7.94°C`).
-- **Annual Precipitation (BIO12):** `728.5` to `1,069.3 mm/yr` (median `860.8 mm/yr`, mean `867.8 mm/yr`, tertiles `P1 = 840.4 mm/yr`, `P2 = 884.4 mm/yr`).
-- **Elevation (Copernicus DEM GLO-90):** `151 m` to `592 m` (median `299 m`, mean `310 m`).
-- **Dominant Bivariate Class:** **Hot & Wet (Class 33)** covers `22.64%` (38,322.9 km²).
-- **Empirical Lapse Rate:** `-5.27°C per 1,000 m` across 200 m elevation bins (pixel Pearson `r = -0.605` for BIO1 vs elevation, `r = -0.001` for BIO12 vs elevation).
+- **Annual Mean Temperature (BIO1):** `4.55°C` to `9.54°C` (median `7.31°C`, mean `7.12°C`, tertiles `T1 = 6.45°C`, `T2 = 7.89°C`).
+- **Annual Precipitation (BIO12):** `729.0` to `1,069.3 mm/yr` (median `860.6 mm/yr`, mean `869.4 mm/yr`, tertiles `P1 = 840.5 mm/yr`, `P2 = 884.1 mm/yr`).
+- **Elevation (Copernicus DEM GLO-90):** `151 m` to `592 m` (median `316 m`, mean `333 m`).
+- **Dominant Bivariate Class:** **Hot & Wet (Class 33)** covers `22.29%` (32,382.1 km²).
+- **Empirical Lapse Rate:** `-5.52°C per 1,000 m` across 200 m elevation bins (pixel Pearson `r = -0.749` for BIO1 vs elevation, `r = -0.056` for BIO12 vs elevation).
 
 ## Equal-Area Tertile Matrix (3x3)
 
 | Code | Class Label | Hex | Area (km²) | Share (%) | Mean BIO1 (°C) | Mean BIO12 (mm/yr) | Mean Elev. (m) |
 | :--- | :--- | :--- | ---: | ---: | ---: | ---: | ---: |
-| 11 | Cool & Dry | `#E4E1DB` | 24,588.90 | 14.52% | 5.69 | 814.2 | 377.5 |
-| 21 | Moderate & Dry | `#F2B980` | 26,216.81 | 15.49% | 7.25 | 816.0 | 253.9 |
-| 31 | Hot & Dry | `#D95F02` | 5,626.67 | 3.32% | 8.12 | 813.5 | 247.6 |
-| 12 | Cool & Moderate | `#8AB8D8` | 23,541.53 | 13.91% | 5.63 | 859.9 | 397.4 |
-| 22 | Moderate & Moderate | `#9E93A6` | 20,407.94 | 12.05% | 7.22 | 859.8 | 295.9 |
-| 32 | Hot & Moderate | `#994D32` | 12,482.91 | 7.37% | 8.31 | 866.6 | 247.8 |
-| 13 | Cool & Wet | `#1C6BA0` | 7,873.08 | 4.65% | 5.41 | 906.2 | 414.6 |
-| 23 | Moderate & Wet | `#2E4A6E` | 10,236.54 | 6.05% | 7.54 | 921.3 | 313.2 |
-| 33 | Hot & Wet | `#2E1E36` | 38,322.90 | 22.64% | 8.65 | 933.1 | 267.1 |
+| 11 | Cool & Dry | `#E4E1DB` | 21,162.18 | 14.57% | 5.65 | 815.7 | 401.4 |
+| 21 | Moderate & Dry | `#F2B980` | 21,414.31 | 14.74% | 7.24 | 819.3 | 279.8 |
+| 31 | Hot & Dry | `#D95F02` | 5,848.74 | 4.03% | 8.11 | 813.3 | 248.3 |
+| 12 | Cool & Moderate | `#8AB8D8` | 19,349.90 | 13.32% | 5.62 | 860.4 | 428.1 |
+| 22 | Moderate & Moderate | `#9E93A6` | 18,881.07 | 13.00% | 7.12 | 859.9 | 318.3 |
+| 32 | Hot & Moderate | `#994D32` | 10,194.49 | 7.02% | 8.27 | 864.1 | 267.6 |
+| 13 | Cool & Wet | `#1C6BA0` | 7,066.21 | 4.86% | 5.40 | 907.0 | 441.6 |
+| 23 | Moderate & Wet | `#2E4A6E` | 8,977.01 | 6.18% | 7.48 | 922.1 | 326.4 |
+| 33 | Hot & Wet | `#2E1E36` | 32,382.14 | 22.29% | 8.62 | 937.3 | 287.2 |
 
 ## Empirical Climate & Terrain Extrema
 
 | Extreme | BIO1 (°C) | BIO12 (mm/yr) | Elev. (m) | Lat (°N) | Lon (°E) |
 | :--- | ---: | ---: | ---: | ---: | ---: |
-| Hottest pixel | 9.55 | 906.6 | 174 | 42.528 | -87.054 |
+| Hottest pixel | 9.54 | 873.2 | 180 | 42.547 | -90.637 |
 | Coldest pixel | 4.55 | 860.4 | 562 | 46.115 | -89.035 |
 | Wettest pixel | 9.25 | 1,069.3 | 203 | 42.513 | -87.844 |
-| Driest pixel | 6.55 | 728.5 | 174 | 45.329 | -86.936 |
+| Driest pixel | 5.74 | 729.0 | 334 | 45.846 | -88.161 |
 | Highest pixel | 5.30 | 885.2 | 592 | 45.421 | -89.508 |
 | Lowest pixel | 9.05 | 974.8 | 151 | 42.773 | -87.799 |
 
@@ -68,7 +68,7 @@
 
 ## Data Sources & Citations
 
-- Karger, D. N., Conrad, O., Bohner, J., Kawohl, T., Kreft, H., Soria-Auza, R. W., Zimmermann, N. E., Linder, H. P., & Kessler, M. (2017). Climatologies at high resolution for the earth's land surface areas. *Scientific Data*, 4, 170122. https://doi.org/10.1038/sdata.2017.122
+- Karger, D. N., Conrad, O., Böhner, J., Kawohl, T., Kreft, H., Soria-Auza, R. W., Zimmermann, N. E., Linder, H. P., & Kessler, M. (2017). Climatologies at high resolution for the earth's land surface areas. *Scientific Data*, 4, 170122. https://doi.org/10.1038/sdata.2017.122
 - Karger, D. N., et al. (2021). Climatologies at high resolution for the earth's land surface areas Version 2.1 (CHELSA V2.1). EnviDat. https://doi.org/10.16904/envidat.228.v2.1
 - European Space Agency (ESA) & Airbus (2024). Copernicus DEM GLO-90 (90 m Global Digital Elevation Model). https://doi.org/10.5270/ESA-c5d3d65
 - GADM (2022). Database of Global Administrative Areas, Version 4.1. https://gadm.org

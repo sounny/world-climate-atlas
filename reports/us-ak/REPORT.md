@@ -2,7 +2,7 @@
 
 **Author:** Moulay Anwar Sounny-Slitine, PhD (`sounny.com`)  
 **Continent:** US Regions & States  
-**Mapped Area:** 1,511,422 km² (680,860 grid pixels; `100,000` overlapping CHELSA ~1 km source cells, tier: `full`)  
+**Mapped Area:** 1,511,420 km² (680,859 grid pixels; `4,079,676` overlapping CHELSA ~1 km source cells, tier: `full`)  
 **Projection:** Albers Equal-Area Conic (lon 152.2°W, parallels 55°/69°)  
 **Boundaries:** GADM 4.1 ADM1 (US State)
 
@@ -21,8 +21,9 @@
 - **Annual Mean Temperature (BIO1):** `-32.38°C` to `8.21°C` (median `-3.86°C`, mean `-3.96°C`, tertiles `T1 = -5.53°C`, `T2 = -1.81°C`).
 - **Annual Precipitation (BIO12):** `150.6` to `6,536.9 mm/yr` (median `716.9 mm/yr`, mean `1,122.5 mm/yr`, tertiles `P1 = 590.9 mm/yr`, `P2 = 877.9 mm/yr`).
 - **Elevation (Copernicus DEM GLO-90):** `-4 m` to `5,830 m` (median `293 m`, mean `455 m`).
-- **Dominant Bivariate Class:** **Hot & Wet (Class 33)** covers `21.41%` (323,633.0 km²).
+- **Dominant Bivariate Class:** **Hot & Wet (Class 33)** covers `21.41%` (323,630.8 km²).
 - **Empirical Lapse Rate:** `-4.23°C per 1,000 m` across 200 m elevation bins (pixel Pearson `r = -0.407` for BIO1 vs elevation, `r = 0.173` for BIO12 vs elevation).
+- **CHELSA v2.1 Rainfall Ceiling Note:** 22,782 native ~1 km BIO12 source cell(s) hit the uint16 maximum/nodata sentinel (`65535`, i.e., `6,553.5 mm/yr`) where BIO1 is valid. Those cells are filled from nearest valid neighbors during rasterization, so peak and mean rainfall figures in hyper-wet zones represent lower bounds.
 
 ## Equal-Area Tertile Matrix (3x3)
 
@@ -36,7 +37,7 @@
 | 32 | Hot & Moderate | `#994D32` | 160,443.51 | 10.62% | -0.81 | 747.7 | 111.6 |
 | 13 | Cool & Wet | `#1C6BA0` | 79,580.21 | 5.27% | -8.25 | 1,733.0 | 1,527.9 |
 | 23 | Moderate & Wet | `#2E4A6E` | 100,595.74 | 6.66% | -3.38 | 1,950.1 | 862.3 |
-| 33 | Hot & Wet | `#2E1E36` | 323,632.99 | 21.41% | 1.87 | 2,405.6 | 264.5 |
+| 33 | Hot & Wet | `#2E1E36` | 323,630.77 | 21.41% | 1.87 | 2,405.6 | 264.5 |
 
 ## Empirical Climate & Terrain Extrema
 
@@ -68,7 +69,7 @@
 
 ## Data Sources & Citations
 
-- Karger, D. N., Conrad, O., Bohner, J., Kawohl, T., Kreft, H., Soria-Auza, R. W., Zimmermann, N. E., Linder, H. P., & Kessler, M. (2017). Climatologies at high resolution for the earth's land surface areas. *Scientific Data*, 4, 170122. https://doi.org/10.1038/sdata.2017.122
+- Karger, D. N., Conrad, O., Böhner, J., Kawohl, T., Kreft, H., Soria-Auza, R. W., Zimmermann, N. E., Linder, H. P., & Kessler, M. (2017). Climatologies at high resolution for the earth's land surface areas. *Scientific Data*, 4, 170122. https://doi.org/10.1038/sdata.2017.122
 - Karger, D. N., et al. (2021). Climatologies at high resolution for the earth's land surface areas Version 2.1 (CHELSA V2.1). EnviDat. https://doi.org/10.16904/envidat.228.v2.1
 - European Space Agency (ESA) & Airbus (2024). Copernicus DEM GLO-90 (90 m Global Digital Elevation Model). https://doi.org/10.5270/ESA-c5d3d65
 - GADM (2022). Database of Global Administrative Areas, Version 4.1. https://gadm.org

@@ -4,11 +4,13 @@
   "continent": "Europe",
   "author": "Moulay Anwar Sounny-Slitine, PhD",
   "website": "sounny.com",
-  "date": "December 2026",
+  "date": "January 2027",
   "data_tier": "full",
   "chelsa_unique_valid_cells": 209874,
   "chelsa_unique_total_cells": 209874,
+  "bio12_saturated_pixels": 0,
   "coastal_fallback_km": null,
+  "dem_alignment_note": null,
   "projection": {
     "label": "Lambert Azimuthal Equal-Area (39.0\u00b0N, 23.0\u00b0E)",
     "proj4": "+proj=laea +lat_0=39.0418 +lon_0=22.9857 +datum=WGS84 +units=m +no_defs",
@@ -465,16 +467,6 @@
       "class_label": "Moderate & Dry"
     },
     {
-      "name": "Piraeus",
-      "lat": 37.95,
-      "lon": 23.7,
-      "bio1_c": 18.47,
-      "bio12_mm": 409.1,
-      "elev_m": 20.5,
-      "class_code": 31,
-      "class_label": "Hot & Dry"
-    },
-    {
       "name": "Patra",
       "lat": 38.23,
       "lon": 21.73,
@@ -563,6 +555,16 @@
       "elev_m": 22.6,
       "class_code": 33,
       "class_label": "Hot & Wet"
+    },
+    {
+      "name": "Kavala",
+      "lat": 40.9412,
+      "lon": 24.4018,
+      "bio1_c": 15.25,
+      "bio12_mm": 597.3,
+      "elev_m": 76.5,
+      "class_code": 22,
+      "class_label": "Moderate & Moderate"
     }
   ]
 }

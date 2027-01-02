@@ -54,7 +54,6 @@
 | City | Lat (°N) | Lon (°E) | Elev. (m) | BIO1 (°C) | BIO12 (mm/yr) | Class |
 | :--- | ---: | ---: | ---: | ---: | ---: | :--- |
 | Kathmandu | 27.719 | 85.315 | 1,309 | 18.45 | 1,695.4 | 21 (Moderate & Dry) |
-| Lalitpur | 27.667 | 85.333 | 1,295 | 18.36 | 1,572.4 | 21 (Moderate & Dry) |
 | Hetauda | 27.417 | 85.033 | 451 | 23.18 | 2,331.7 | 32 (Hot & Moderate) |
 | Pokhara | 28.204 | 84.006 | 838 | 20.05 | 3,040.4 | 23 (Moderate & Wet) |
 | Biratnagar | 26.484 | 87.283 | 78 | 24.95 | 1,897.5 | 32 (Hot & Moderate) |
@@ -65,10 +64,11 @@
 | Rajbiraj | 26.533 | 86.733 | 83 | 24.95 | 1,697.6 | 31 (Hot & Dry) |
 | Baglung | 28.267 | 83.583 | 1,023 | 19.38 | 2,190.3 | 22 (Moderate & Moderate) |
 | Dandeldhura | 29.300 | 80.600 | 1,647 | 15.38 | 1,635.7 | 21 (Moderate & Dry) |
+| Ilam | 26.908 | 87.926 | 1,190 | 18.25 | 2,585.3 | 23 (Moderate & Wet) |
 
 ## Data Sources & Citations
 
-- Karger, D. N., Conrad, O., Bohner, J., Kawohl, T., Kreft, H., Soria-Auza, R. W., Zimmermann, N. E., Linder, H. P., & Kessler, M. (2017). Climatologies at high resolution for the earth's land surface areas. *Scientific Data*, 4, 170122. https://doi.org/10.1038/sdata.2017.122
+- Karger, D. N., Conrad, O., Böhner, J., Kawohl, T., Kreft, H., Soria-Auza, R. W., Zimmermann, N. E., Linder, H. P., & Kessler, M. (2017). Climatologies at high resolution for the earth's land surface areas. *Scientific Data*, 4, 170122. https://doi.org/10.1038/sdata.2017.122
 - Karger, D. N., et al. (2021). Climatologies at high resolution for the earth's land surface areas Version 2.1 (CHELSA V2.1). EnviDat. https://doi.org/10.16904/envidat.228.v2.1
 - European Space Agency (ESA) & Airbus (2024). Copernicus DEM GLO-90 (90 m Global Digital Elevation Model). https://doi.org/10.5270/ESA-c5d3d65
 - GADM (2022). Database of Global Administrative Areas, Version 4.1. https://gadm.org

@@ -1,8 +1,8 @@
 {
   "total_units": 252,
   "tiers": {
-    "full": 242,
-    "small": 9,
+    "full": 241,
+    "small": 10,
     "microstate": 1
   },
   "continents": {
@@ -95,14 +95,14 @@
       "bio1_mean_c": -4.03
     },
     {
+      "iso3": "BVT",
+      "name": "Bouvet Island",
+      "bio1_mean_c": -2.094
+    },
+    {
       "iso3": "SGS",
       "name": "South Georgia and the South Sandwich Islands",
       "bio1_mean_c": -1.803
-    },
-    {
-      "iso3": "BVT",
-      "name": "Bouvet Island",
-      "bio1_mean_c": -1.564
     },
     {
       "iso3": "HMD",
@@ -228,12 +228,17 @@
     {
       "iso3": "PAK",
       "name": "Pakistan",
-      "bio1_range_c": 60.34
+      "bio1_range_c": 63.91
     },
     {
       "iso3": "USA",
       "name": "United States",
       "bio1_range_c": 58.91
+    },
+    {
+      "iso3": "IND",
+      "name": "India",
+      "bio1_range_c": 55.45
     },
     {
       "iso3": "CHN",
@@ -254,11 +259,6 @@
       "iso3": "NPL",
       "name": "Nepal",
       "bio1_range_c": 50.8
-    },
-    {
-      "iso3": "IND",
-      "name": "India",
-      "bio1_range_c": 50.01
     },
     {
       "iso3": "TJK",
@@ -300,7 +300,7 @@
     {
       "iso3": "IND",
       "name": "India",
-      "bio12_range_mm": 6414.5
+      "bio12_range_mm": 6416.8
     },
     {
       "iso3": "CAN",
@@ -342,7 +342,7 @@
     {
       "iso3": "PAK",
       "name": "Pakistan",
-      "lapse_rate_c_per_1000m": -8.16
+      "lapse_rate_c_per_1000m": -8.3
     },
     {
       "iso3": "SWE",
@@ -365,6 +365,11 @@
       "lapse_rate_c_per_1000m": -7.28
     },
     {
+      "iso3": "IND",
+      "name": "India",
+      "lapse_rate_c_per_1000m": -7.21
+    },
+    {
       "iso3": "URY",
       "name": "Uruguay",
       "lapse_rate_c_per_1000m": -7.17
@@ -373,11 +378,6 @@
       "iso3": "BRA",
       "name": "Brazil",
       "lapse_rate_c_per_1000m": -7.09
-    },
-    {
-      "iso3": "IND",
-      "name": "India",
-      "lapse_rate_c_per_1000m": -7.02
     }
   ]
 }

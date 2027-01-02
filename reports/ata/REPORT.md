@@ -2,7 +2,7 @@
 
 **Author:** Moulay Anwar Sounny-Slitine, PhD (`sounny.com`)  
 **Continent:** Antarctica  
-**Mapped Area:** 12,372,367 km² (2,323,080 grid pixels; `100,000` overlapping CHELSA ~1 km source cells, tier: `full`)  
+**Mapped Area:** 12,372,367 km² (2,323,080 grid pixels; `87,235,701` overlapping CHELSA ~1 km source cells, tier: `full`)  
 **Projection:** Polar Lambert Azimuthal Equal-Area (90°S)  
 **Boundaries:** GADM 4.1 ADM0
 
@@ -24,6 +24,7 @@
 - **Dominant Bivariate Class:** **Cool & Dry (Class 11)** covers `28.06%` (3,472,063.0 km²).
 - **Empty Matrix Cells (`0.00%`):** 13 (Cool & Wet).
 - **Empirical Lapse Rate:** `-9.95°C per 1,000 m` across 200 m elevation bins (pixel Pearson `r = -0.932` for BIO1 vs elevation, `r = -0.585` for BIO12 vs elevation).
+- **CHELSA v2.1 Rainfall Ceiling Note:** 564 native ~1 km BIO12 source cell(s) hit the uint16 maximum/nodata sentinel (`65535`, i.e., `6,553.5 mm/yr`) where BIO1 is valid. Those cells are filled from nearest valid neighbors during rasterization, so peak and mean rainfall figures in hyper-wet zones represent lower bounds.
 
 ## Equal-Area Tertile Matrix (3x3)
 
@@ -69,7 +70,7 @@
 
 ## Data Sources & Citations
 
-- Karger, D. N., Conrad, O., Bohner, J., Kawohl, T., Kreft, H., Soria-Auza, R. W., Zimmermann, N. E., Linder, H. P., & Kessler, M. (2017). Climatologies at high resolution for the earth's land surface areas. *Scientific Data*, 4, 170122. https://doi.org/10.1038/sdata.2017.122
+- Karger, D. N., Conrad, O., Böhner, J., Kawohl, T., Kreft, H., Soria-Auza, R. W., Zimmermann, N. E., Linder, H. P., & Kessler, M. (2017). Climatologies at high resolution for the earth's land surface areas. *Scientific Data*, 4, 170122. https://doi.org/10.1038/sdata.2017.122
 - Karger, D. N., et al. (2021). Climatologies at high resolution for the earth's land surface areas Version 2.1 (CHELSA V2.1). EnviDat. https://doi.org/10.16904/envidat.228.v2.1
 - European Space Agency (ESA) & Airbus (2024). Copernicus DEM GLO-90 (90 m Global Digital Elevation Model). https://doi.org/10.5270/ESA-c5d3d65
 - GADM (2022). Database of Global Administrative Areas, Version 4.1. https://gadm.org

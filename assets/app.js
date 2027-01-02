@@ -8,8 +8,8 @@
     13: "#1C6BA0", 23: "#2E4A6E", 33: "#2E1E36",
   };
   const TEXT_ON_SWATCH = {
-    11: "#1D2024", 21: "#1D2024", 31: "#FFFFFF",
-    12: "#1D2024", 22: "#FFFFFF", 32: "#FFFFFF",
+    11: "#1D2024", 21: "#1D2024", 31: "#000000",
+    12: "#1D2024", 22: "#1D2024", 32: "#FFFFFF",
     13: "#FFFFFF", 23: "#FFFFFF", 33: "#FFFFFF",
   };
   const CLASS_LABELS = {
@@ -29,9 +29,11 @@
   let activeRank = "t_rng";
   let activeModalIso = null;
   let activeModalView = "map";
+  let lastModalOpener = null;
+  let lastLightboxOpener = null;
 
   const $ = (sel) => document.querySelector(sel);
-  const fmtInt = (n) => (n == null ? "-" : Math.round(n).toLocaleString("en-US"));
+  const fmtInt = (n) => (n == null ? "-" : (Math.round(n) || 0).toLocaleString("en-US"));
   const fmtArea = (a) => (a >= 10 ? `${Math.round(a).toLocaleString("en-US")} km\u00B2` : `${a.toFixed(2)} km\u00B2`);
 
   function esc(str) {
@@ -153,13 +155,19 @@
     const anyFilter = activeContinent !== "All" || activeTier !== "all" || activeClass !== null || q.length > 0;
     $("#resetFiltersBtn").hidden = !anyFilter;
 
-    const denom = activeContinent === "US Regions & States"
-      ? allCountries.filter((c) => c.ut === "subnational").length
-      : (q && activeContinent === "All" ? allCountries.length : nationalTotal);
-    let label = `Showing ${filtered.length} of ${denom}`;
+    const subTotal = allCountries.length - nationalTotal;
+    let label = "";
+    if (activeContinent === "US Regions & States") {
+      label = `Showing ${filtered.length} of ${subTotal}`;
+    } else if (q && activeContinent === "All") {
+      label = `Showing ${filtered.length} of ${allCountries.length} (incl. ${subTotal} US plates)`;
+    } else {
+      label = `Showing ${filtered.length} of ${nationalTotal}`;
+    }
     if (activeClass !== null) label += ` \u00B7 Dominant ${activeClass} (${CLASS_LABELS[activeClass]})`;
     $("#resultsCount").textContent = label;
     renderCards();
+    renderScatter();
   }
 
   function renderCards() {
@@ -211,8 +219,8 @@
 
     const isMean = plotMode === "means";
     const national = allCountries.filter((c) => c.ut !== "subnational");
+    const matchedIsos = new Set(filtered.map((c) => c.iso));
     const xs = national.map((c) => (isMean ? c.t_avg : c.t_rng));
-    const ys = national.map((c) => (isMean ? Math.max(c.p_avg, 5) : Math.max(c.p_rng, 1)));
 
     const xMin = isMean ? Math.floor(Math.min(...xs) - 2) : 0;
     const xMax = isMean ? Math.ceil(Math.max(...xs) + 2) : Math.ceil(Math.max(...xs) + 3);
@@ -245,13 +253,17 @@
     out += `<text x="18" y="${m.t + ph / 2}" text-anchor="middle" fill="${textCol}" font-size="12.5" font-weight="600" transform="rotate(-90 18 ${m.t + ph / 2})">${isMean ? "Mean Annual Precipitation, BIO12 (mm/yr, log)" : "Internal Precipitation Range (mm/yr, log)"}</text>`;
 
     national.forEach((c) => {
-      const active = activeContinent === "All" || activeContinent === "US Regions & States" || c.ct === activeContinent;
+      const active = activeContinent !== "US Regions & States" && matchedIsos.has(c.iso);
       const cx = sx(isMean ? c.t_avg : c.t_rng);
       const cy = sy(isMean ? Math.max(c.p_avg, 8) : Math.max(c.p_rng, 1));
       const r = active ? (c.tr === "full" ? 5.2 : 3.8) : 3.2;
-      const op = active ? 0.88 : 0.16;
-      const stroke = isDark ? "rgba(15,23,42,0.8)" : "#FFFFFF";
-      out += `<circle class="scatter-dot" data-iso="${esc(c.iso)}" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r}" fill="${PALETTE[c.dom]}" fill-opacity="${op}" stroke="${stroke}" stroke-width="0.9"/>`;
+      const op = active ? 0.9 : 0.14;
+      const stroke = isDark
+        ? "rgba(15,23,42,0.8)"
+        : (c.dom === 11 ? "rgba(29,32,36,0.58)" : "#FFFFFF");
+      const strokeW = !isDark && c.dom === 11 ? "1.1" : "0.9";
+      const titleText = `${c.n} (${c.iso}): ${c.t_avg.toFixed(1)}\u00B0C, ${fmtInt(c.p_avg)} mm/yr \u00B7 ${c.dom_l}`;
+      out += `<circle class="scatter-dot" data-iso="${esc(c.iso)}" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r}" fill="${PALETTE[c.dom]}" fill-opacity="${op}" stroke="${stroke}" stroke-width="${strokeW}"><title>${esc(titleText)}</title></circle>`;
     });
 
     svg.innerHTML = out;
@@ -271,12 +283,18 @@
       const c = allCountries.find((x) => x.iso === dot.dataset.iso);
       if (!c) return;
       const rect = wrap.getBoundingClientRect();
-      const left = e.clientX - rect.left + 14;
-      const top = e.clientY - rect.top - 10;
+      const rawLeft = e.clientX - rect.left + 14;
+      const rawTop = e.clientY - rect.top - 10;
       tip.innerHTML = `<strong>${esc(c.n)}</strong> (${esc(c.iso)})<br>${esc(c.ct)} &middot; ${esc(c.dom_l)}<br>Mean: ${c.t_avg.toFixed(1)}&deg;C &middot; ${fmtInt(c.p_avg)} mm/yr<br>Range: ${c.t_rng.toFixed(1)}&deg;C &middot; ${fmtInt(c.p_rng)} mm/yr`;
-      tip.style.left = `${Math.min(left, rect.width - 210)}px`;
-      tip.style.top = `${Math.max(top, 4)}px`;
       tip.hidden = false;
+      const tipW = tip.offsetWidth || 210;
+      const tipH = tip.offsetHeight || 72;
+      const left = rawLeft + tipW > rect.width - 6
+        ? Math.max(6, e.clientX - rect.left - tipW - 14)
+        : Math.max(6, rawLeft);
+      const top = Math.max(4, Math.min(rawTop, rect.height - tipH - 6));
+      tip.style.left = `${left}px`;
+      tip.style.top = `${top}px`;
     });
 
     svg.addEventListener("mouseleave", () => { tip.hidden = true; });
@@ -326,19 +344,63 @@
       .join("");
   }
 
+  /* Focus helpers */
+  function getFocusable(container) {
+    return Array.from(
+      container.querySelectorAll(
+        'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      )
+    ).filter((el) => !el.hidden && el.offsetParent !== null);
+  }
+
+  function trapFocus(container, e) {
+    if (e.key !== "Tab") return;
+    const focusable = getFocusable(container);
+    if (!focusable.length) return;
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (e.shiftKey) {
+      if (document.activeElement === first || !container.contains(document.activeElement)) {
+        e.preventDefault();
+        last.focus();
+      }
+    } else if (document.activeElement === last || !container.contains(document.activeElement)) {
+      e.preventDefault();
+      first.focus();
+    }
+  }
+
+  function setModalViewTab(view) {
+    activeModalView = view;
+    document.querySelectorAll(".view-tab").forEach((t) => {
+      const isAct = t.dataset.view === view;
+      t.classList.toggle("active", isAct);
+      t.setAttribute("aria-selected", String(isAct));
+      if (isAct && $("#modalVisualPanel")) {
+        $("#modalVisualPanel").setAttribute("aria-labelledby", t.id);
+      }
+    });
+  }
+
   /* Country Modal */
-  function openModal(iso, updateHash = true) {
+  function openModal(iso, updateHash = true, pushHistory = false) {
     const c = allCountries.find((x) => x.iso === iso.toUpperCase());
     if (!c) return;
-    activeModalIso = c.iso;
-    activeModalView = "map";
+    const modal = $("#countryModal");
+    const wasHidden = modal.hidden;
+    if (wasHidden && document.activeElement && document.activeElement !== document.body) {
+      lastModalOpener = document.activeElement;
+    }
 
+    activeModalIso = c.iso;
+
+    const cellWord = c.cc === 1 ? "cell" : "cells";
     $("#modalIso").textContent = c.iso;
     $("#modalTitle").textContent = c.n;
-    $("#modalSub").textContent = `${c.ct} \u00B7 ${c.tr.charAt(0).toUpperCase() + c.tr.slice(1)} (${c.cc.toLocaleString("en-US")} CHELSA ~1 km cells)`;
+    $("#modalSub").textContent = `${c.ct} \u00B7 ${c.tr.charAt(0).toUpperCase() + c.tr.slice(1)} (${c.cc.toLocaleString("en-US")} CHELSA ~1 km ${cellWord})`;
 
+    setModalViewTab("map");
     updateModalImage(c);
-    document.querySelectorAll(".view-tab").forEach((t) => t.classList.toggle("active", t.dataset.view === "map"));
 
     $("#modalReportLink").href = `https://github.com/sounny/world-climate-atlas/blob/main/reports/${c.s}/REPORT.md`;
     $("#modalCsvLink").href = `reports/${c.s}/classes.csv`;
@@ -368,16 +430,16 @@
       { v: `${fmtInt(c.p_avg)} mm`, l: `Mean BIO12 (${fmtInt(c.p_min)} to ${fmtInt(c.p_max)})` },
       { v: fmtArea(c.ar), l: "Mapped equal area" },
       { v: `${fmtInt(c.e_max)} m`, l: `Peak elev. (min ${fmtInt(c.e_min)} m)` },
-      { v: c.lr != null ? `${c.lr.toFixed(2)}&deg;C` : "N/A", l: "Lapse rate / 1,000 m" },
+      { v: c.lr != null ? `${c.lr.toFixed(2)}&deg;C` : "N/A", l: "Temp-elev. slope / 1,000 m" },
       { v: `${c.dom_p.toFixed(1)}%`, l: `Dominant: ${c.dom_l}` },
     ];
     $("#modalKpis").innerHTML = kpis.map((k) => `<div class="kpi-box"><span class="kpi-val">${k.v}</span><span class="kpi-lbl">${esc(k.l)}</span></div>`).join("");
 
     const noteEl = $("#modalNote");
     const notes = [];
-    if (c.iso === "MAR") notes.push("Unified Moroccan-recognized borders (GADM 4.1 MAR + ESH healed seamlessly along 27.67\u00B0N).");
+    if (c.iso === "MAR") notes.push("Unified Moroccan-recognized borders (GADM 4.1 MAR + ESH healed along 27.67\u00B0N).");
     if (c.emp && c.emp.length) notes.push(`Empty matrix cells (0.0%): ${c.emp.map((code) => `${code} ${CLASS_LABELS[code]}`).join(", ")}.`);
-    if (c.tr !== "full") notes.push(`Small-area notice: overlaps ${c.cc} native ~1 km CHELSA cells, so internal gradients reflect a coarse sample.`);
+    if (c.tr !== "full") notes.push(`Small-area notice: overlaps ${c.cc} native ~1 km CHELSA ${cellWord}, so internal gradients reflect a coarse sample.`);
     if (c.fb) notes.push(`Coastal fallback used: nearest CHELSA cell sits ${c.fb} km away.`);
     if (notes.length) {
       noteEl.textContent = notes.join(" ");
@@ -431,37 +493,101 @@
       cWrap.hidden = true;
     }
 
-    $("#countryModal").hidden = false;
+    modal.hidden = false;
+    const modalBody = modal.querySelector(".modal-body");
+    if (modalBody) modalBody.scrollTop = 0;
     document.body.style.overflow = "hidden";
-    if (updateHash) history.replaceState(null, "", `#${c.s}`);
+    if (wasHidden) {
+      const closeBtn = modal.querySelector('.modal-nav [data-close]');
+      if (closeBtn) closeBtn.focus();
+    }
+    if (updateHash) {
+      const nextUrl = `${location.pathname}${location.search}#${c.s}`;
+      if (pushHistory && wasHidden) {
+        history.pushState({ modalIso: c.iso }, "", nextUrl);
+      } else {
+        history.replaceState({ modalIso: c.iso }, "", nextUrl);
+      }
+    }
   }
 
   function updateModalImage(c) {
     const img = $("#modalImg");
-    if (activeModalView === "map") {
-      img.src = `outputs_web/${c.s}/map_4x5.jpg`;
-      img.alt = `${c.n} 4:5 bivariate thermo-pluviometric relief map`;
-    } else {
-      img.src = `outputs_web/${c.s}/summary_chart.jpg`;
-      img.alt = `${c.n} climate-topography summary chart`;
-    }
+    const nextSrc = activeModalView === "map"
+      ? `outputs_web/${c.s}/map_4x5.jpg`
+      : `outputs_web/${c.s}/summary_chart.jpg`;
+    const nextAlt = activeModalView === "map"
+      ? `${c.n} 4:5 bivariate thermo-pluviometric relief map`
+      : `${c.n} climate-topography summary chart`;
+    img.removeAttribute("src");
+    img.alt = nextAlt;
+    img.src = nextSrc;
   }
 
-  function closeModal() {
-    $("#countryModal").hidden = true;
+  function closeModal(updateHash = true) {
+    const modal = $("#countryModal");
+    if (modal.hidden) return;
+    modal.hidden = true;
+    if (!$("#lightbox").hidden) {
+      $("#lightbox").hidden = true;
+      $("#lightboxImg").removeAttribute("src");
+    }
     document.body.style.overflow = "";
     activeModalIso = null;
-    if (location.hash && allCountries.some((c) => `#${c.s}` === location.hash.toLowerCase())) {
-      history.replaceState(null, "", location.pathname);
+    if (updateHash && location.hash && allCountries.some((c) => `#${c.s}` === location.hash.toLowerCase())) {
+      history.replaceState(null, "", location.pathname + location.search);
     }
+    if (lastModalOpener && typeof lastModalOpener.focus === "function" && lastModalOpener.isConnected) {
+      lastModalOpener.focus();
+    }
+    lastModalOpener = null;
+  }
+
+  function closeLightbox() {
+    const lb = $("#lightbox");
+    if (lb.hidden) return;
+    lb.hidden = true;
+    $("#lightboxImg").removeAttribute("src");
+    if (lastLightboxOpener && typeof lastLightboxOpener.focus === "function" && lastLightboxOpener.isConnected) {
+      lastLightboxOpener.focus();
+    }
+    lastLightboxOpener = null;
   }
 
   function stepModal(delta) {
     if (!activeModalIso) return;
-    const pool = filtered.length ? filtered : allCountries;
-    const idx = pool.findIndex((c) => c.iso === activeModalIso);
+    let pool = filtered.length ? filtered : allCountries;
+    let idx = pool.findIndex((c) => c.iso === activeModalIso);
+    if (idx === -1) {
+      const cur = allCountries.find((c) => c.iso === activeModalIso);
+      if (cur && cur.par) {
+        const siblings = allCountries
+          .filter((x) => x.par === cur.par)
+          .sort((a, b) => a.n.localeCompare(b.n));
+        if (siblings.length > 1) {
+          pool = siblings;
+          idx = pool.findIndex((c) => c.iso === activeModalIso);
+        }
+      }
+      if (idx === -1) {
+        pool = allCountries;
+        idx = pool.findIndex((c) => c.iso === activeModalIso);
+      }
+    }
+    if (idx === -1 || !pool.length) return;
     const nextIdx = (idx + delta + pool.length) % pool.length;
     openModal(pool[nextIdx].iso);
+  }
+
+  function syncModalFromHash() {
+    const hash = location.hash.replace("#", "").toUpperCase();
+    if (hash && allCountries.some((c) => c.iso === hash)) {
+      if (activeModalIso !== hash) {
+        openModal(hash, false);
+      }
+    } else if (!$("#countryModal").hidden) {
+      closeModal(false);
+    }
   }
 
   /* Wiring */
@@ -469,11 +595,13 @@
     document.addEventListener("click", (e) => {
       const opener = e.target.closest("[data-open]");
       if (opener) {
-        openModal(opener.dataset.open);
+        openModal(opener.dataset.open, true, $("#countryModal").hidden);
         return;
       }
       if (e.target.closest("[data-close]")) closeModal();
     });
+
+    window.addEventListener("hashchange", syncModalFromHash);
 
     $("#searchInput").addEventListener("input", (e) => {
       searchQuery = e.target.value;
@@ -491,20 +619,21 @@
       searchQuery = "";
       activeContinent = "All";
       activeTier = "all";
+      activeSort = "name";
       activeClass = null;
       $("#searchInput").value = "";
       $("#tierFilter").value = "all";
+      $("#sortSelect").value = "name";
       document.querySelectorAll("#continentPills .pill").forEach((p) => p.classList.toggle("active", p.dataset.ct === "All"));
       document.querySelectorAll("#heroLegend .leg-btn").forEach((b) => b.classList.remove("active"));
       applyFilters();
-      renderScatter();
     });
 
     $("#surpriseBtn").addEventListener("click", () => {
       const pool = allCountries.filter((c) => c.ut !== "subnational" && c.tr === "full");
       if (!pool.length) return;
       const pick = pool[Math.floor(Math.random() * pool.length)];
-      openModal(pick.iso);
+      openModal(pick.iso, true, true);
     });
 
     document.querySelectorAll(".seg-btn").forEach((btn) => {
@@ -519,14 +648,18 @@
       const btn = e.target.closest(".tab-btn");
       if (!btn) return;
       activeRank = btn.dataset.rank;
-      document.querySelectorAll("#rankingTabs .tab-btn").forEach((b) => b.classList.toggle("active", b === btn));
+      document.querySelectorAll("#rankingTabs .tab-btn").forEach((b) => {
+        const isAct = b === btn;
+        b.classList.toggle("active", isAct);
+        b.setAttribute("aria-selected", String(isAct));
+      });
+      $("#rankingsList").setAttribute("aria-labelledby", btn.id);
       renderRankings();
     });
 
     document.querySelectorAll(".view-tab").forEach((btn) => {
       btn.addEventListener("click", () => {
-        activeModalView = btn.dataset.view;
-        document.querySelectorAll(".view-tab").forEach((b) => b.classList.toggle("active", b === btn));
+        setModalViewTab(btn.dataset.view);
         const c = allCountries.find((x) => x.iso === activeModalIso);
         if (c) updateModalImage(c);
       });
@@ -536,30 +669,43 @@
     $("#nextCountry").addEventListener("click", () => stepModal(1));
 
     $("#modalImgFrame").addEventListener("click", () => {
-      const src = $("#modalImg").src;
+      const src = $("#modalImg").getAttribute("src");
       if (!src) return;
+      lastLightboxOpener = document.activeElement;
       $("#lightboxImg").src = src;
       $("#lightboxImg").alt = $("#modalImg").alt;
       $("#lightbox").hidden = false;
+      const lbClose = $("#lightbox .lightbox-close");
+      if (lbClose) lbClose.focus();
     });
     $("#lightbox").addEventListener("click", (e) => {
       if (e.target === $("#lightbox") || e.target.closest(".lightbox-close")) {
-        $("#lightbox").hidden = true;
+        closeLightbox();
       }
     });
 
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
-        if (!$("#lightbox").hidden) $("#lightbox").hidden = true;
+        if (!$("#lightbox").hidden) closeLightbox();
         else if (!$("#countryModal").hidden) closeModal();
         return;
       }
+      if (!$("#lightbox").hidden) {
+        trapFocus($("#lightbox"), e);
+        return;
+      }
       if (!$("#countryModal").hidden) {
+        if (e.key === "Tab") {
+          trapFocus($("#countryModal .modal-dialog"), e);
+          return;
+        }
         if (e.key === "ArrowLeft") stepModal(-1);
         if (e.key === "ArrowRight") stepModal(1);
         return;
       }
-      if (e.key === "/" && document.activeElement.tagName !== "INPUT") {
+      const el = document.activeElement;
+      const inEditable = el && (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.tagName === "SELECT" || el.isContentEditable);
+      if (e.key === "/" && !inEditable) {
         e.preventDefault();
         $("#searchInput").focus();
       }
@@ -585,10 +731,7 @@
       renderScatter();
       renderRankings();
 
-      const hash = location.hash.replace("#", "").toUpperCase();
-      if (hash && allCountries.some((c) => c.iso === hash)) {
-        openModal(hash, false);
-      }
+      syncModalFromHash();
     } catch (err) {
       $("#cardsGrid").innerHTML = `<div class="empty-state">Unable to load atlas data (<code>data/atlas_data.json</code>): ${esc(err.message)}</div>`;
     }

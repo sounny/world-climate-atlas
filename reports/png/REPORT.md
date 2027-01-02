@@ -23,6 +23,7 @@
 - **Elevation (Copernicus DEM GLO-90):** `-101 m` to `4,328 m` (median `201 m`, mean `606 m`).
 - **Dominant Bivariate Class:** **Hot & Dry (Class 31)** covers `18.95%` (87,991.9 km²).
 - **Empirical Lapse Rate:** `-5.26°C per 1,000 m` across 200 m elevation bins (pixel Pearson `r = -0.994` for BIO1 vs elevation, `r = 0.340` for BIO12 vs elevation).
+- **CHELSA v2.1 Rainfall Ceiling Note:** 15,660 native ~1 km BIO12 source cell(s) hit the uint16 maximum/nodata sentinel (`65535`, i.e., `6,553.5 mm/yr`) where BIO1 is valid. Those cells are filled from nearest valid neighbors during rasterization, so peak and mean rainfall figures in hyper-wet zones represent lower bounds.
 
 ## Equal-Area Tertile Matrix (3x3)
 
@@ -56,7 +57,7 @@
 | Port Moresby | -9.465 | 147.192 | 68 | 26.12 | 1,325.2 | 31 (Hot & Dry) |
 | Lae | -6.733 | 146.990 | 7 | 26.05 | 2,990.3 | 32 (Hot & Moderate) |
 | Madang | -5.225 | 145.785 | 7 | 26.45 | 3,345.9 | 32 (Hot & Moderate) |
-| Mt.  Hagen | -5.863 | 144.217 | 1,741 | 17.77 | 3,199.8 | 12 (Cool & Moderate) |
+| Mt. Hagen | -5.863 | 144.217 | 1,741 | 17.77 | 3,199.8 | 12 (Cool & Moderate) |
 | Arawa | -6.228 | 155.566 | 10 | 25.89 | 3,468.2 | 22 (Moderate & Moderate) |
 | Goroka | -6.083 | 145.386 | 1,575 | 18.82 | 2,136.3 | 11 (Cool & Dry) |
 | Popondetta | -8.769 | 148.248 | 107 | 25.44 | 2,968.0 | 22 (Moderate & Moderate) |
@@ -68,7 +69,7 @@
 
 ## Data Sources & Citations
 
-- Karger, D. N., Conrad, O., Bohner, J., Kawohl, T., Kreft, H., Soria-Auza, R. W., Zimmermann, N. E., Linder, H. P., & Kessler, M. (2017). Climatologies at high resolution for the earth's land surface areas. *Scientific Data*, 4, 170122. https://doi.org/10.1038/sdata.2017.122
+- Karger, D. N., Conrad, O., Böhner, J., Kawohl, T., Kreft, H., Soria-Auza, R. W., Zimmermann, N. E., Linder, H. P., & Kessler, M. (2017). Climatologies at high resolution for the earth's land surface areas. *Scientific Data*, 4, 170122. https://doi.org/10.1038/sdata.2017.122
 - Karger, D. N., et al. (2021). Climatologies at high resolution for the earth's land surface areas Version 2.1 (CHELSA V2.1). EnviDat. https://doi.org/10.16904/envidat.228.v2.1
 - European Space Agency (ESA) & Airbus (2024). Copernicus DEM GLO-90 (90 m Global Digital Elevation Model). https://doi.org/10.5270/ESA-c5d3d65
 - GADM (2022). Database of Global Administrative Areas, Version 4.1. https://gadm.org

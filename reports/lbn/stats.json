@@ -4,11 +4,13 @@
   "continent": "Asia",
   "author": "Moulay Anwar Sounny-Slitine, PhD",
   "website": "sounny.com",
-  "date": "December 2026",
+  "date": "January 2027",
   "data_tier": "full",
   "chelsa_unique_valid_cells": 14897,
   "chelsa_unique_total_cells": 14897,
+  "bio12_saturated_pixels": 0,
   "coastal_fallback_km": null,
+  "dem_alignment_note": null,
   "projection": {
     "label": "Lambert Azimuthal Equal-Area (33.9\u00b0N, 35.9\u00b0E)",
     "proj4": "+proj=laea +lat_0=33.9195 +lon_0=35.8916 +datum=WGS84 +units=m +no_defs",
@@ -503,16 +505,6 @@
       "elev_m": 1042.2,
       "class_code": 21,
       "class_label": "Moderate & Dry"
-    },
-    {
-      "name": "B'abda",
-      "lat": 33.8333,
-      "lon": 35.5333,
-      "bio1_c": 19.35,
-      "bio12_mm": 1071.3,
-      "elev_m": 116.9,
-      "class_code": 32,
-      "class_label": "Hot & Moderate"
     }
   ]
 }

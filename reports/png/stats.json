@@ -4,11 +4,13 @@
   "continent": "Oceania",
   "author": "Moulay Anwar Sounny-Slitine, PhD",
   "website": "sounny.com",
-  "date": "December 2026",
+  "date": "January 2027",
   "data_tier": "full",
   "chelsa_unique_valid_cells": 558960,
   "chelsa_unique_total_cells": 558960,
+  "bio12_saturated_pixels": 15660,
   "coastal_fallback_km": null,
+  "dem_alignment_note": null,
   "projection": {
     "label": "Lambert Azimuthal Equal-Area (6.5\u00b0S, 145.3\u00b0E)",
     "proj4": "+proj=laea +lat_0=-6.4768 +lon_0=145.2539 +datum=WGS84 +units=m +no_defs",
@@ -525,7 +527,7 @@
       "class_label": "Hot & Moderate"
     },
     {
-      "name": "Mt.  Hagen",
+      "name": "Mt. Hagen",
       "lat": -5.8632,
       "lon": 144.2168,
       "bio1_c": 17.77,

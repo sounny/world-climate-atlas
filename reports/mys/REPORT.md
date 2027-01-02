@@ -23,6 +23,7 @@
 - **Elevation (Copernicus DEM GLO-90):** `-3 m` to `3,856 m` (median `123 m`, mean `277 m`).
 - **Dominant Bivariate Class:** **Hot & Dry (Class 31)** covers `17.28%` (57,082.0 km²).
 - **Empirical Lapse Rate:** `-5.95°C per 1,000 m` across 200 m elevation bins (pixel Pearson `r = -0.981` for BIO1 vs elevation, `r = 0.284` for BIO12 vs elevation).
+- **CHELSA v2.1 Rainfall Ceiling Note:** 1,936 native ~1 km BIO12 source cell(s) hit the uint16 maximum/nodata sentinel (`65535`, i.e., `6,553.5 mm/yr`) where BIO1 is valid. Those cells are filled from nearest valid neighbors during rasterization, so peak and mean rainfall figures in hyper-wet zones represent lower bounds.
 
 ## Equal-Area Tertile Matrix (3x3)
 
@@ -57,7 +58,6 @@
 | George Town | 5.414 | 100.329 | 7 | 27.55 | 2,523.7 | 31 (Hot & Dry) |
 | Kelang | 3.043 | 101.447 | 14 | 27.29 | 2,561.4 | 31 (Hot & Dry) |
 | Johor Bahru | 1.482 | 103.728 | 24 | 26.61 | 2,518.7 | 31 (Hot & Dry) |
-| Butterworth | 5.417 | 100.400 | 5 | 27.65 | 2,400.3 | 31 (Hot & Dry) |
 | Malacca | 2.206 | 102.246 | 5 | 27.09 | 2,186.6 | 31 (Hot & Dry) |
 | Ipoh | 4.600 | 101.065 | 48 | 26.85 | 2,618.0 | 31 (Hot & Dry) |
 | Kuching | 1.530 | 110.330 | 8 | 26.39 | 4,651.2 | 33 (Hot & Wet) |
@@ -65,10 +65,11 @@
 | Kota Baharu | 6.120 | 102.230 | 5 | 26.95 | 2,980.7 | 32 (Hot & Moderate) |
 | Shah Alam | 3.067 | 101.550 | 15 | 27.23 | 2,796.4 | 32 (Hot & Moderate) |
 | Sandakan | 5.843 | 118.108 | 32 | 26.69 | 3,471.8 | 32 (Hot & Moderate) |
+| Seremban | 2.711 | 101.940 | 58 | 26.59 | 2,484.4 | 31 (Hot & Dry) |
 
 ## Data Sources & Citations
 
-- Karger, D. N., Conrad, O., Bohner, J., Kawohl, T., Kreft, H., Soria-Auza, R. W., Zimmermann, N. E., Linder, H. P., & Kessler, M. (2017). Climatologies at high resolution for the earth's land surface areas. *Scientific Data*, 4, 170122. https://doi.org/10.1038/sdata.2017.122
+- Karger, D. N., Conrad, O., Böhner, J., Kawohl, T., Kreft, H., Soria-Auza, R. W., Zimmermann, N. E., Linder, H. P., & Kessler, M. (2017). Climatologies at high resolution for the earth's land surface areas. *Scientific Data*, 4, 170122. https://doi.org/10.1038/sdata.2017.122
 - Karger, D. N., et al. (2021). Climatologies at high resolution for the earth's land surface areas Version 2.1 (CHELSA V2.1). EnviDat. https://doi.org/10.16904/envidat.228.v2.1
 - European Space Agency (ESA) & Airbus (2024). Copernicus DEM GLO-90 (90 m Global Digital Elevation Model). https://doi.org/10.5270/ESA-c5d3d65
 - GADM (2022). Database of Global Administrative Areas, Version 4.1. https://gadm.org

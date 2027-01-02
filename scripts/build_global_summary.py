@@ -96,6 +96,9 @@ def main():
             "dominant_pct": dom["pct"],
             "empty_classes": ";".join(empty),
             "cities_count": len(st.get("cities", [])),
+            "bio12_saturated_pixels": int(st.get("bio12_saturated_pixels") or 0),
+            "raw_nan_b1": int(st.get("raw_nan_counts", {}).get("bio1", 0)),
+            "raw_nan_b12": int(st.get("raw_nan_counts", {}).get("bio12", 0)),
         })
 
     rows.sort(key=lambda r: r["name"].lower())
@@ -142,7 +145,7 @@ def main():
     xs = [r["bio1_mean_c"] for r in rows]
     ys = [max(r["bio12_mean_mm"], 1.0) for r in rows]
     cs = [PALETTE[r["dominant_class"]] for r in rows]
-    ax1.scatter(xs, ys, c=cs, s=34, alpha=0.82, edgecolors="#FFFFFF", lw=0.4, zorder=3)
+    ax1.scatter(xs, ys, c=cs, s=36, alpha=0.88, edgecolors="#3E444C", lw=0.45, zorder=3)
     ax1.set_yscale("log")
     ax1.set_title("A.  Mean Temperature vs Precipitation by Country", loc="left", fontproperties=FP["serif_bold"], fontsize=10.8, color=INK, pad=8)
     ax1.set_xlabel("Country Mean BIO1 (°C)", fontproperties=FP["sans_semi"], fontsize=8.8, color=INK)
@@ -150,6 +153,25 @@ def main():
     ax1.grid(True, color="#E4E7EA", lw=0.5, zorder=1)
     for sp in ("top", "right"):
         ax1.spines[sp].set_visible(False)
+
+    # Compact 3x3 bivariate dominant-class legend inset inside Panel A (bottom-left clear corner)
+    leg_ax = ax1.inset_axes([0.04, 0.08, 0.19, 0.30])
+    leg_ax.set_xlim(0, 3)
+    leg_ax.set_ylim(0, 3)
+    leg_ax.set_aspect("equal")
+    for yi in range(3):
+        for xi in range(3):
+            code = (xi + 1) * 10 + (yi + 1)
+            hex_col = PALETTE[code]
+            leg_ax.add_patch(plt.Rectangle((xi + 0.04, yi + 0.04), 0.92, 0.92, facecolor=hex_col, edgecolor="#3E444C", lw=0.35))
+            leg_ax.text(xi + 0.5, yi + 0.5, str(code), ha="center", va="center", fontproperties=FP["sans_semi"], fontsize=5.2, color=pu.text_color_for(hex_col))
+    leg_ax.set_xticks([])
+    leg_ax.set_yticks([])
+    leg_ax.set_xlabel("Temp ->", fontproperties=FP["sans"], fontsize=5.4, color=MUTED, labelpad=1.5)
+    leg_ax.set_ylabel("Rain ->", fontproperties=FP["sans"], fontsize=5.4, color=MUTED, labelpad=1.5)
+    leg_ax.set_title("Dom. class", fontproperties=FP["sans_semi"], fontsize=5.6, color=INK, pad=2.0)
+    for sp in leg_ax.spines.values():
+        sp.set_visible(False)
 
     # Panel B: Widest Temperature Range (top 10 full countries)
     ax2 = fig.add_subplot(gs[0, 1])
@@ -159,18 +181,20 @@ def main():
         ax2.text(r["bio1_range_c"] + 0.6, i, f"{r['bio1_range_c']:.1f}°C", va="center", fontproperties=FP["sans_semi"], fontsize=7.6, color=INK)
     ax2.set_xlim(0, max(r["bio1_range_c"] for r in w10) * 1.24)
     ax2.set_title("B.  Largest Internal Temperature Range (BIO1)", loc="left", fontproperties=FP["serif_bold"], fontsize=10.8, color=INK, pad=8)
+    ax2.set_xlabel("Internal BIO1 Range, Max - Min (°C)", fontproperties=FP["sans_semi"], fontsize=8.6, color=INK)
     ax2.grid(axis="x", color="#E4E7EA", lw=0.5, zorder=1)
     for sp in ("top", "right"):
         ax2.spines[sp].set_visible(False)
 
-    # Panel C: Wettest vs Driest Means (top 5 each)
+    # Panel C: Wettest Means (top 5)
     ax3 = fig.add_subplot(gs[1, 0])
     w5 = wettest[:5][::-1]
     ax3.barh([r["name"][:22] for r in w5], [r["bio12_mean_mm"] for r in w5], color=PALETTE[13], height=0.62, zorder=3)
     for i, r in enumerate(w5):
-        ax3.text(r["bio12_mean_mm"] + 45, i, f"{r['bio12_mean_mm']:,.0f} mm", va="center", fontproperties=FP["sans_semi"], fontsize=7.6, color=INK)
-    ax3.set_xlim(0, max(r["bio12_mean_mm"] for r in w5) * 1.28)
+        ax3.text(r["bio12_mean_mm"] + 45, i, f"{r['bio12_mean_mm']:,.0f} mm/yr", va="center", fontproperties=FP["sans_semi"], fontsize=7.4, color=INK)
+    ax3.set_xlim(0, max(r["bio12_mean_mm"] for r in w5) * 1.36)
     ax3.set_title("C.  Highest Mean Annual Precipitation (Top 5)", loc="left", fontproperties=FP["serif_bold"], fontsize=10.8, color=INK, pad=8)
+    ax3.set_xlabel("Mean Annual Precipitation, BIO12 (mm/yr)", fontproperties=FP["sans_semi"], fontsize=8.6, color=INK)
     ax3.grid(axis="x", color="#E4E7EA", lw=0.5, zorder=1)
     for sp in ("top", "right"):
         ax3.spines[sp].set_visible(False)
@@ -180,15 +204,16 @@ def main():
     d5 = driest[:5][::-1]
     ax4.barh([r["name"][:22] for r in d5], [r["bio12_mean_mm"] for r in d5], color=PALETTE[21], height=0.62, zorder=3)
     for i, r in enumerate(d5):
-        ax4.text(r["bio12_mean_mm"] + 1.5, i, f"{r['bio12_mean_mm']:.1f} mm", va="center", fontproperties=FP["sans_semi"], fontsize=7.6, color=INK)
-    ax4.set_xlim(0, max(r["bio12_mean_mm"] for r in d5) * 1.32)
+        ax4.text(r["bio12_mean_mm"] + 1.5, i, f"{r['bio12_mean_mm']:.1f} mm/yr", va="center", fontproperties=FP["sans_semi"], fontsize=7.4, color=INK)
+    ax4.set_xlim(0, max(r["bio12_mean_mm"] for r in d5) * 1.40)
     ax4.set_title("D.  Lowest Mean Annual Precipitation (Top 5)", loc="left", fontproperties=FP["serif_bold"], fontsize=10.8, color=INK, pad=8)
+    ax4.set_xlabel("Mean Annual Precipitation, BIO12 (mm/yr)", fontproperties=FP["sans_semi"], fontsize=8.6, color=INK)
     ax4.grid(axis="x", color="#E4E7EA", lw=0.5, zorder=1)
     for sp in ("top", "right"):
         ax4.spines[sp].set_visible(False)
 
     fig.add_artist(plt.Line2D([0.055, 0.955], [0.048, 0.048], color=HAIRLINE, lw=0.75))
-    fig.text(0.5, 0.026, "Author: Moulay Anwar Sounny-Slitine, PhD  |  sounny.com  |  December 2026  |  Sources: CHELSA v2.1, Copernicus DEM GLO-90, GADM 4.1", ha="center", va="center", fontproperties=FP["sans"], fontsize=7.6, color=MUTED)
+    fig.text(0.5, 0.026, "Author: Moulay Anwar Sounny-Slitine, PhD  |  sounny.com  |  January 2027  |  Sources: CHELSA v2.1, Copernicus DEM GLO-90, GADM 4.1", ha="center", va="center", fontproperties=FP["sans"], fontsize=7.6, color=MUTED)
 
     OUT_FULL_DIR.mkdir(parents=True, exist_ok=True)
     ov_png = OUT_FULL_DIR / "global_overview_charts.png"
@@ -260,14 +285,36 @@ def main():
     for i, r in enumerate(driest, 1):
         gs_lines.append(f"| {i} | [{r['name']}](reports/{r['iso3'].lower()}/REPORT.md) | {r['bio12_mean_mm']:.1f} | {r['bio12_min_mm']:.1f} |")
 
+    sat_rows = sorted(
+        [r for r in rows if r["bio12_saturated_pixels"] > 0 or (r["raw_nan_b1"] == 0 and r["raw_nan_b12"] > 0)],
+        key=lambda r: (-r["bio12_max_mm"], -r["bio12_saturated_pixels"]),
+    )
     gs_lines += [
         "",
-        "### Steepest Empirical Temperature Lapse Rates (`°C per 1,000 m`)",
-        "| Rank | Country | Lapse Rate (°C / 1,000 m) | Max Elev. (m) |",
+        "### Temperature-Elevation Slope (Latitude-Confounded for Large/Polar Units)",
+        "",
+        "> **Methodological caveat:** Unadjusted regression of 200 m elevation-bin medians against elevation conflates latitudinal cooling with adiabatic lapse rate for wide-latitude and polar units. Values steeper than the dry adiabatic lapse rate (`-9.8 °C / 1,000 m`), such as Australia (`-10.59 °C/km`) and Antarctica (`-9.95 °C/km`), reflect latitude confounding rather than pure atmospheric lapse rate.",
+        "",
+        "| Rank | Country | Slope (°C / 1,000 m) | Max Elev. (m) |",
         "| ---: | :--- | ---: | ---: |",
     ]
     for i, r in enumerate(steepest_lr, 1):
         gs_lines.append(f"| {i} | [{r['name']}](reports/{r['iso3'].lower()}/REPORT.md) | {r['lapse_rate_c_per_1000m']:.2f} | {r['elev_max_m']:,.0f} |")
+
+    gs_lines += [
+        "",
+        "## CHELSA v2.1 BIO12 uint16 Saturation Disclosure (`6,553.5 mm/yr` Ceiling)",
+        "",
+        "CHELSA v2.1 distributes `BIO12` as `uint16` with scale `0.1` and nodata sentinel `65535` (`6,553.5 mm/yr`). Where valid `BIO1` pixels coincide with `BIO12 == 65535`, hyper-wet cells exceed or hit the `uint16` ceiling and are filled from nearest valid neighbors during rasterization, so peak and mean rainfall figures in those units represent lower bounds.",
+        "",
+        f"Affected country/territory units detected (`{len(sat_rows)}`): "
+        + ", ".join(
+            f"{r['name']} ({r['bio12_max_mm']:,.1f} mm/yr, {r['bio12_saturated_pixels']:,} native capped cells)" if r['bio12_saturated_pixels'] > 0
+            else f"{r['name']} ({r['bio12_max_mm']:,.1f} mm/yr, {r['raw_nan_b12']:,} rasterized fill px)"
+            for r in sat_rows[:18]
+        )
+        + ("." if len(sat_rows) <= 18 else f", and {len(sat_rows) - 18} additional units (see individual reports)."),
+    ]
 
     (REPO_ROOT / "GLOBAL_SUMMARY.md").write_text(_clean("\n".join(gs_lines) + "\n"), encoding="utf-8")
 

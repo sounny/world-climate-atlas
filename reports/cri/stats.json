@@ -4,11 +4,13 @@
   "continent": "North America",
   "author": "Moulay Anwar Sounny-Slitine, PhD",
   "website": "sounny.com",
-  "date": "December 2026",
+  "date": "January 2027",
   "data_tier": "full",
   "chelsa_unique_valid_cells": 62398,
   "chelsa_unique_total_cells": 62398,
+  "bio12_saturated_pixels": 1542,
   "coastal_fallback_km": null,
+  "dem_alignment_note": null,
   "projection": {
     "label": "Lambert Azimuthal Equal-Area (10.0\u00b0N, 84.2\u00b0W)",
     "proj4": "+proj=laea +lat_0=9.9726 +lon_0=-84.1958 +datum=WGS84 +units=m +no_defs",
@@ -543,16 +545,6 @@
       "elev_m": 610.4,
       "class_code": 12,
       "class_label": "Cool & Moderate"
-    },
-    {
-      "name": "Heredia",
-      "lat": 9.992,
-      "lon": -84.12,
-      "bio1_c": 20.56,
-      "bio12_mm": 2755.1,
-      "elev_m": 1122.0,
-      "class_code": 11,
-      "class_label": "Cool & Dry"
     },
     {
       "name": "Ca\u00f1as",

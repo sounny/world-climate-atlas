@@ -4,11 +4,13 @@
   "continent": "Asia",
   "author": "Moulay Anwar Sounny-Slitine, PhD",
   "website": "sounny.com",
-  "date": "December 2026",
+  "date": "January 2027",
   "data_tier": "full",
   "chelsa_unique_valid_cells": 374449,
   "chelsa_unique_total_cells": 374449,
+  "bio12_saturated_pixels": 820,
   "coastal_fallback_km": null,
+  "dem_alignment_note": null,
   "projection": {
     "label": "Lambert Azimuthal Equal-Area (11.7\u00b0N, 122.9\u00b0E)",
     "proj4": "+proj=laea +lat_0=11.7362 +lon_0=122.8660 +datum=WGS84 +units=m +no_defs",
@@ -445,16 +447,6 @@
       "class_label": "Hot & Dry"
     },
     {
-      "name": "Quezon City",
-      "lat": 14.6504,
-      "lon": 121.03,
-      "bio1_c": 27.61,
-      "bio12_mm": 2293.4,
-      "elev_m": 41.3,
-      "class_code": 31,
-      "class_label": "Hot & Dry"
-    },
-    {
       "name": "Davao",
       "lat": 7.112,
       "lon": 125.6281,
@@ -551,6 +543,16 @@
       "bio1_c": 26.95,
       "bio12_mm": 1642.7,
       "elev_m": 8.2,
+      "class_code": 31,
+      "class_label": "Hot & Dry"
+    },
+    {
+      "name": "Iloilo",
+      "lat": 10.705,
+      "lon": 122.545,
+      "bio1_c": 27.35,
+      "bio12_mm": 2042.4,
+      "elev_m": 4.2,
       "class_code": 31,
       "class_label": "Hot & Dry"
     }

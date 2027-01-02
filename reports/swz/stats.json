@@ -1,14 +1,16 @@
 {
   "iso3": "SWZ",
-  "name": "Swaziland",
+  "name": "Eswatini",
   "continent": "Africa",
   "author": "Moulay Anwar Sounny-Slitine, PhD",
   "website": "sounny.com",
-  "date": "December 2026",
+  "date": "January 2027",
   "data_tier": "full",
   "chelsa_unique_valid_cells": 23059,
   "chelsa_unique_total_cells": 23059,
+  "bio12_saturated_pixels": 0,
   "coastal_fallback_km": null,
+  "dem_alignment_note": null,
   "projection": {
     "label": "Lambert Azimuthal Equal-Area (26.6\u00b0S, 31.5\u00b0E)",
     "proj4": "+proj=laea +lat_0=-26.5654 +lon_0=31.4981 +datum=WGS84 +units=m +no_defs",

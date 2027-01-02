@@ -1,4 +1,4 @@
-# Côted'Ivoire (CIV) - Thermo-Pluviometric Profile (1981-2010)
+# Côte d'Ivoire (CIV) - Thermo-Pluviometric Profile (1981-2010)
 
 **Author:** Moulay Anwar Sounny-Slitine, PhD (`sounny.com`)  
 **Continent:** Africa  
@@ -10,9 +10,9 @@
 
 ## Visual Plates
 
-![Côted'Ivoire Thermo-Pluviometric Map](../../outputs_web/civ/map_4x5.jpg)
+![Côte d'Ivoire Thermo-Pluviometric Map](../../outputs_web/civ/map_4x5.jpg)
 
-![Côted'Ivoire Climate-Topography Summary](../../outputs_web/civ/summary_chart.jpg)
+![Côte d'Ivoire Climate-Topography Summary](../../outputs_web/civ/summary_chart.jpg)
 
 ---
 
@@ -68,7 +68,7 @@
 
 ## Data Sources & Citations
 
-- Karger, D. N., Conrad, O., Bohner, J., Kawohl, T., Kreft, H., Soria-Auza, R. W., Zimmermann, N. E., Linder, H. P., & Kessler, M. (2017). Climatologies at high resolution for the earth's land surface areas. *Scientific Data*, 4, 170122. https://doi.org/10.1038/sdata.2017.122
+- Karger, D. N., Conrad, O., Böhner, J., Kawohl, T., Kreft, H., Soria-Auza, R. W., Zimmermann, N. E., Linder, H. P., & Kessler, M. (2017). Climatologies at high resolution for the earth's land surface areas. *Scientific Data*, 4, 170122. https://doi.org/10.1038/sdata.2017.122
 - Karger, D. N., et al. (2021). Climatologies at high resolution for the earth's land surface areas Version 2.1 (CHELSA V2.1). EnviDat. https://doi.org/10.16904/envidat.228.v2.1
 - European Space Agency (ESA) & Airbus (2024). Copernicus DEM GLO-90 (90 m Global Digital Elevation Model). https://doi.org/10.5270/ESA-c5d3d65
 - GADM (2022). Database of Global Administrative Areas, Version 4.1. https://gadm.org

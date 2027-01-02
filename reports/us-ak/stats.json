@@ -8,8 +8,9 @@
   "website": "sounny.com",
   "date": "January 2027",
   "data_tier": "full",
-  "chelsa_unique_valid_cells": 100000,
-  "chelsa_unique_total_cells": 100000,
+  "chelsa_unique_valid_cells": 4079676,
+  "chelsa_unique_total_cells": 4079676,
+  "bio12_saturated_pixels": 22782,
   "coastal_fallback_km": null,
   "projection": {
     "label": "Albers Equal-Area Conic (lon 152.2\u00b0W, parallels 55\u00b0/69\u00b0)",
@@ -25,8 +26,8 @@
   "boundary": {
     "source": "GADM 4.1 ADM1 (US State)",
     "heal_distance_m": 447.1,
-    "raster_inside_area_km2": 1511422.3938,
-    "inside_pixels": 680860
+    "raster_inside_area_km2": 1511420.174,
+    "inside_pixels": 680859
   },
   "raw_nan_counts": {
     "bio1": 0,
@@ -52,8 +53,8 @@
       "median": -3.856,
       "mean": -3.962,
       "t2": -1.808,
-      "p75": -1.144,
-      "p95": 3.587,
+      "p75": -1.145,
+      "p95": 3.586,
       "max": 8.208,
       "std": 4.483
     },
@@ -62,23 +63,23 @@
       "p05": 306.233,
       "p25": 528.368,
       "t1": 590.866,
-      "median": 716.857,
-      "mean": 1122.527,
-      "t2": 877.856,
-      "p75": 1050.181,
-      "p95": 4001.088,
+      "median": 716.856,
+      "mean": 1122.524,
+      "t2": 877.855,
+      "p75": 1050.18,
+      "p95": 4001.089,
       "max": 6536.915,
-      "std": 1150.591
+      "std": 1150.589
     },
     "elev_m": {
       "min": -4.36,
       "p05": 7.27,
       "p25": 99.294,
-      "t1": 155.096,
-      "median": 292.962,
-      "mean": 455.07,
+      "t1": 155.097,
+      "median": 292.963,
+      "mean": 455.071,
       "t2": 505.014,
-      "p75": 664.419,
+      "p75": 664.42,
       "p95": 1434.565,
       "max": 5829.871,
       "std": 479.236
@@ -230,8 +231,8 @@
       "label": "Hot & Wet",
       "temp_tertile": 3,
       "precip_tertile": 3,
-      "pixels": 145789,
-      "area_km2": 323632.99,
+      "pixels": 145788,
+      "area_km2": 323630.77,
       "pct": 21.41,
       "bio1_mean_c": 1.87,
       "bio1_min_c": -1.81,
@@ -256,7 +257,7 @@
     },
     {
       "mid_m": 100.0,
-      "count": 267076,
+      "count": 267075,
       "bio1_med": -1.65,
       "bio1_p25": -5.242,
       "bio1_p75": 0.438,

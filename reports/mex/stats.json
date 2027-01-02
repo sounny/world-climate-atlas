@@ -1,14 +1,16 @@
 {
   "iso3": "MEX",
-  "name": "M\u00e9xico",
+  "name": "Mexico",
   "continent": "North America",
   "author": "Moulay Anwar Sounny-Slitine, PhD",
   "website": "sounny.com",
-  "date": "December 2026",
+  "date": "January 2027",
   "data_tier": "full",
   "chelsa_unique_valid_cells": 2517738,
   "chelsa_unique_total_cells": 2517738,
+  "bio12_saturated_pixels": 0,
   "coastal_fallback_km": null,
+  "dem_alignment_note": null,
   "projection": {
     "label": "Lambert Azimuthal Equal-Area (24.0\u00b0N, 102.5\u00b0W)",
     "proj4": "+proj=laea +lat_0=23.9514 +lon_0=-102.5476 +datum=WGS84 +units=m +no_defs",

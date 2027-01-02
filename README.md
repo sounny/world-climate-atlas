@@ -46,7 +46,7 @@ See [GLOBAL_SUMMARY.md](GLOBAL_SUMMARY.md) for global rankings and [DECISIONS.md
 | `BES` | Bonaire, Sint Eustatius and Saba | North America | `full` | 324 | 26.4 | 626 | 31 (Hot & Dry) | [Report](reports/bes/REPORT.md) |
 | `BIH` | Bosnia and Herzegovina | Europe | `full` | 51,069 | 9.7 | 1,279 | 31 (Hot & Dry) | [Report](reports/bih/REPORT.md) |
 | `BWA` | Botswana | Africa | `full` | 577,875 | 22.0 | 401 | 33 (Hot & Wet) | [Report](reports/bwa/REPORT.md) |
-| `BVT` | Bouvet Island | Antarctica | `full` | 77 | -1.6 | 2,460 | 13 (Cool & Wet) | [Report](reports/bvt/REPORT.md) |
+| `BVT` | Bouvet Island | Antarctica | `full` | 50 | -2.1 | 2,786 | 31 (Hot & Dry) | [Report](reports/bvt/REPORT.md) |
 | `BRA` | Brazil | South America | `full` | 8,511,040 | 24.7 | 1,830 | 23 (Moderate & Wet) | [Report](reports/bra/REPORT.md) |
 | `IOT` | British Indian Ocean Territory | Africa | `full` | 64 | 26.4 | 2,941 | 22 (Moderate & Moderate) | [Report](reports/iot/REPORT.md) |
 | `VGB` | British Virgin Islands | North America | `full` | 168 | 25.8 | 1,262 | 31 (Hot & Dry) | [Report](reports/vgb/REPORT.md) |
@@ -75,7 +75,7 @@ See [GLOBAL_SUMMARY.md](GLOBAL_SUMMARY.md) for global rankings and [DECISIONS.md
 | `CUW` | Curaçao | North America | `full` | 437 | 26.4 | 666 | 13 (Cool & Wet) | [Report](reports/cuw/REPORT.md) |
 | `CYP` | Cyprus | Asia | `full` | 5,720 | 18.4 | 581 | 31 (Hot & Dry) | [Report](reports/cyp/REPORT.md) |
 | `CZE` | Czechia | Europe | `full` | 78,844 | 8.1 | 719 | 13 (Cool & Wet) | [Report](reports/cze/REPORT.md) |
-| `CIV` | Côted'Ivoire | Africa | `full` | 321,552 | 26.2 | 1,307 | 13 (Cool & Wet) | [Report](reports/civ/REPORT.md) |
+| `CIV` | Côte d'Ivoire | Africa | `full` | 321,552 | 26.2 | 1,307 | 13 (Cool & Wet) | [Report](reports/civ/REPORT.md) |
 | `COD` | Democratic Republic of the Congo | Africa | `full` | 2,328,905 | 23.8 | 1,671 | 11 (Cool & Dry) | [Report](reports/cod/REPORT.md) |
 | `DNK` | Denmark | Europe | `full` | 43,153 | 8.5 | 785 | 31 (Hot & Dry) | [Report](reports/dnk/REPORT.md) |
 | `DJI` | Djibouti | Africa | `full` | 22,371 | 28.2 | 199 | 13 (Cool & Wet) | [Report](reports/dji/REPORT.md) |
@@ -87,10 +87,11 @@ See [GLOBAL_SUMMARY.md](GLOBAL_SUMMARY.md) for global rankings and [DECISIONS.md
 | `GNQ` | Equatorial Guinea | Africa | `full` | 26,971 | 23.3 | 2,990 | 21 (Moderate & Dry) | [Report](reports/gnq/REPORT.md) |
 | `ERI` | Eritrea | Africa | `full` | 120,468 | 26.6 | 316 | 31 (Hot & Dry) | [Report](reports/eri/REPORT.md) |
 | `EST` | Estonia | Europe | `full` | 45,516 | 5.9 | 724 | 31 (Hot & Dry) | [Report](reports/est/REPORT.md) |
+| `SWZ` | Eswatini | Africa | `full` | 17,380 | 19.5 | 826 | 31 (Hot & Dry) | [Report](reports/swz/REPORT.md) |
 | `ETH` | Ethiopia | Africa | `full` | 1,129,018 | 23.1 | 916 | 31 (Hot & Dry) | [Report](reports/eth/REPORT.md) |
 | `FLK` | Falkland Islands | South America | `full` | 12,399 | 6.5 | 639 | 13 (Cool & Wet) | [Report](reports/flk/REPORT.md) |
 | `FRO` | Faroe Islands | Europe | `full` | 1,439 | 6.0 | 2,510 | 13 (Cool & Wet) | [Report](reports/fro/REPORT.md) |
-| `FJI` | Fiji | Oceania | `full` | 19,001 | 24.1 | 2,614 | 32 (Hot & Moderate) | [Report](reports/fji/REPORT.md) |
+| `FJI` | Fiji | Oceania | `full` | 18,984 | 24.1 | 2,632 | 13 (Cool & Wet) | [Report](reports/fji/REPORT.md) |
 | `FIN` | Finland | Europe | `full` | 337,360 | 2.4 | 744 | 31 (Hot & Dry) | [Report](reports/fin/REPORT.md) |
 | `FRA` | France | Europe | `full` | 549,701 | 11.0 | 980 | 13 (Cool & Wet) | [Report](reports/fra/REPORT.md) |
 | `GUF` | French Guiana | South America | `full` | 83,302 | 25.6 | 2,644 | 31 (Hot & Dry) | [Report](reports/guf/REPORT.md) |
@@ -117,7 +118,7 @@ See [GLOBAL_SUMMARY.md](GLOBAL_SUMMARY.md) for global rankings and [DECISIONS.md
 | `HND` | Honduras | North America | `full` | 112,325 | 23.2 | 1,838 | 33 (Hot & Wet) | [Report](reports/hnd/REPORT.md) |
 | `HUN` | Hungary | Europe | `full` | 93,040 | 10.9 | 622 | 13 (Cool & Wet) | [Report](reports/hun/REPORT.md) |
 | `ISL` | Iceland | Europe | `full` | 102,239 | 1.2 | 1,683 | 13 (Cool & Wet) | [Report](reports/isl/REPORT.md) |
-| `IND` | India | Asia | `full` | 3,113,686 | 24.1 | 1,362 | 13 (Cool & Wet) | [Report](reports/ind/REPORT.md) |
+| `IND` | India | Asia | `full` | 3,153,530 | 23.7 | 1,355 | 13 (Cool & Wet) | [Report](reports/ind/REPORT.md) |
 | `IDN` | Indonesia | Asia | `full` | 1,895,670 | 24.8 | 3,233 | 13 (Cool & Wet) | [Report](reports/idn/REPORT.md) |
 | `IRN` | Iran | Asia | `full` | 1,621,956 | 17.7 | 311 | 13 (Cool & Wet) | [Report](reports/irn/REPORT.md) |
 | `IRQ` | Iraq | Asia | `full` | 436,473 | 22.6 | 230 | 21 (Moderate & Dry) | [Report](reports/irq/REPORT.md) |
@@ -131,7 +132,7 @@ See [GLOBAL_SUMMARY.md](GLOBAL_SUMMARY.md) for global rankings and [DECISIONS.md
 | `JOR` | Jordan | Asia | `full` | 89,189 | 18.9 | 123 | 13 (Cool & Wet) | [Report](reports/jor/REPORT.md) |
 | `KAZ` | Kazakhstan | Asia | `full` | 2,730,628 | 6.7 | 274 | 13 (Cool & Wet) | [Report](reports/kaz/REPORT.md) |
 | `KEN` | Kenya | Africa | `full` | 586,067 | 25.1 | 678 | 13 (Cool & Wet) | [Report](reports/ken/REPORT.md) |
-| `KIR` | Kiribati | Oceania | `full` | 1,016 | 26.7 | 1,572 | 33 (Hot & Wet) | [Report](reports/kir/REPORT.md) |
+| `KIR` | Kiribati | Oceania | `full` | 1,011 | 26.9 | 1,760 | 32 (Hot & Moderate) | [Report](reports/kir/REPORT.md) |
 | `XKO` | Kosovo | Europe | `full` | 10,837 | 10.0 | 869 | 13 (Cool & Wet) | [Report](reports/xko/REPORT.md) |
 | `KWT` | Kuwait | Asia | `full` | 17,425 | 25.8 | 122 | 12 (Cool & Moderate) | [Report](reports/kwt/REPORT.md) |
 | `KGZ` | Kyrgyzstan | Asia | `full` | 197,455 | 0.2 | 723 | 31 (Hot & Dry) | [Report](reports/kgz/REPORT.md) |
@@ -155,6 +156,7 @@ See [GLOBAL_SUMMARY.md](GLOBAL_SUMMARY.md) for global rankings and [DECISIONS.md
 | `MRT` | Mauritania | Africa | `full` | 1,041,197 | 27.3 | 92 | 33 (Hot & Wet) | [Report](reports/mrt/REPORT.md) |
 | `MUS` | Mauritius | Africa | `full` | 2,037 | 22.9 | 1,714 | 31 (Hot & Dry) | [Report](reports/mus/REPORT.md) |
 | `MYT` | Mayotte | Africa | `full` | 392 | 25.5 | 1,505 | 13 (Cool & Wet) | [Report](reports/myt/REPORT.md) |
+| `MEX` | Mexico | North America | `full` | 1,953,636 | 20.5 | 833 | 33 (Hot & Wet) | [Report](reports/mex/REPORT.md) |
 | `FSM` | Micronesia | Oceania | `full` | 761 | 26.6 | 4,542 | 31 (Hot & Dry) | [Report](reports/fsm/REPORT.md) |
 | `MDA` | Moldova | Europe | `full` | 33,907 | 9.9 | 559 | 31 (Hot & Dry) | [Report](reports/mda/REPORT.md) |
 | `MCO` | Monaco | Europe | `small` | 2.39 | 15.8 | 817 | 31 (Hot & Dry) | [Report](reports/mco/REPORT.md) |
@@ -164,7 +166,6 @@ See [GLOBAL_SUMMARY.md](GLOBAL_SUMMARY.md) for global rankings and [DECISIONS.md
 | `MAR` | Morocco | Africa | `full` | 680,881 | 20.0 | 198 | 13 (Cool & Wet) | [Report](reports/mar/REPORT.md) |
 | `MOZ` | Mozambique | Africa | `full` | 787,872 | 23.7 | 993 | 13 (Cool & Wet) | [Report](reports/moz/REPORT.md) |
 | `MMR` | Myanmar | Asia | `full` | 670,659 | 23.3 | 2,433 | 31 (Hot & Dry) | [Report](reports/mmr/REPORT.md) |
-| `MEX` | México | North America | `full` | 1,953,636 | 20.5 | 833 | 33 (Hot & Wet) | [Report](reports/mex/REPORT.md) |
 | `NAM` | Namibia | Africa | `full` | 824,084 | 21.2 | 279 | 33 (Hot & Wet) | [Report](reports/nam/REPORT.md) |
 | `NRU` | Nauru | Oceania | `small` | 22 | 27.1 | 2,329 | 22 (Moderate & Moderate) | [Report](reports/nru/REPORT.md) |
 | `NPL` | Nepal | Asia | `full` | 147,661 | 12.6 | 2,173 | 32 (Hot & Moderate) | [Report](reports/npl/REPORT.md) |
@@ -182,7 +183,7 @@ See [GLOBAL_SUMMARY.md](GLOBAL_SUMMARY.md) for global rankings and [DECISIONS.md
 | `MNP` | Northern Mariana Islands | Oceania | `full` | 504 | 26.2 | 2,221 | 32 (Hot & Moderate) | [Report](reports/mnp/REPORT.md) |
 | `NOR` | Norway | Europe | `full` | 325,502 | 2.0 | 1,615 | 11 (Cool & Dry) | [Report](reports/nor/REPORT.md) |
 | `OMN` | Oman | Asia | `full` | 309,150 | 27.6 | 68 | 32 (Hot & Moderate) | [Report](reports/omn/REPORT.md) |
-| `PAK` | Pakistan | Asia | `full` | 862,414 | 20.6 | 402 | 31 (Hot & Dry) | [Report](reports/pak/REPORT.md) |
+| `PAK` | Pakistan | Asia | `full` | 874,457 | 20.1 | 406 | 13 (Cool & Wet) | [Report](reports/pak/REPORT.md) |
 | `PLW` | Palau | Oceania | `full` | 483 | 26.8 | 3,933 | 13 (Cool & Wet) | [Report](reports/plw/REPORT.md) |
 | `PSE` | Palestine | Asia | `full` | 6,220 | 19.2 | 559 | 31 (Hot & Dry) | [Report](reports/pse/REPORT.md) |
 | `PAN` | Panama | North America | `full` | 75,522 | 24.5 | 3,268 | 13 (Cool & Wet) | [Report](reports/pan/REPORT.md) |
@@ -231,7 +232,6 @@ See [GLOBAL_SUMMARY.md](GLOBAL_SUMMARY.md) for global rankings and [DECISIONS.md
 | `SDN` | Sudan | Africa | `full` | 1,872,242 | 26.8 | 219 | 11 (Cool & Dry) | [Report](reports/sdn/REPORT.md) |
 | `SUR` | Suriname | South America | `full` | 146,427 | 25.8 | 2,109 | 21 (Moderate & Dry) | [Report](reports/sur/REPORT.md) |
 | `SJM` | Svalbard and Jan Mayen | Europe | `full` | 60,408 | -8.9 | 638 | 33 (Hot & Wet) | [Report](reports/sjm/REPORT.md) |
-| `SWZ` | Swaziland | Africa | `full` | 17,380 | 19.5 | 826 | 31 (Hot & Dry) | [Report](reports/swz/REPORT.md) |
 | `SWE` | Sweden | Europe | `full` | 451,394 | 3.4 | 836 | 31 (Hot & Dry) | [Report](reports/swe/REPORT.md) |
 | `CHE` | Switzerland | Europe | `full` | 41,235 | 4.9 | 1,634 | 31 (Hot & Dry) | [Report](reports/che/REPORT.md) |
 | `SYR` | Syria | Asia | `full` | 186,925 | 18.4 | 283 | 13 (Cool & Wet) | [Report](reports/syr/REPORT.md) |
@@ -246,16 +246,16 @@ See [GLOBAL_SUMMARY.md](GLOBAL_SUMMARY.md) for global rankings and [DECISIONS.md
 | `TON` | Tonga | Oceania | `full` | 762 | 24.4 | 2,281 | 33 (Hot & Wet) | [Report](reports/ton/REPORT.md) |
 | `TTO` | Trinidad and Tobago | North America | `full` | 5,160 | 25.8 | 2,087 | 31 (Hot & Dry) | [Report](reports/tto/REPORT.md) |
 | `TUN` | Tunisia | Africa | `full` | 154,881 | 20.0 | 237 | 13 (Cool & Wet) | [Report](reports/tun/REPORT.md) |
-| `TUR` | Turkey | Asia | `full` | 780,909 | 11.1 | 740 | 21 (Moderate & Dry) | [Report](reports/tur/REPORT.md) |
 | `TKM` | Turkmenistan | Asia | `full` | 489,620 | 16.3 | 161 | 33 (Hot & Wet) | [Report](reports/tkm/REPORT.md) |
 | `TCA` | Turks and Caicos Islands | North America | `full` | 991 | 25.8 | 1,142 | 31 (Hot & Dry) | [Report](reports/tca/REPORT.md) |
 | `TUV` | Tuvalu | Oceania | `full` | 40 | 27.2 | 3,213 | 22 (Moderate & Moderate) | [Report](reports/tuv/REPORT.md) |
+| `TUR` | Türkiye | Asia | `full` | 780,909 | 11.1 | 740 | 21 (Moderate & Dry) | [Report](reports/tur/REPORT.md) |
 | `UGA` | Uganda | Africa | `full` | 241,402 | 22.8 | 1,309 | 23 (Moderate & Wet) | [Report](reports/uga/REPORT.md) |
 | `UKR` | Ukraine | Europe | `full` | 601,460 | 8.6 | 607 | 31 (Hot & Dry) | [Report](reports/ukr/REPORT.md) |
 | `ARE` | United Arab Emirates | Asia | `full` | 71,143 | 27.5 | 78 | 23 (Moderate & Wet) | [Report](reports/are/REPORT.md) |
 | `GBR` | United Kingdom | Europe | `full` | 245,863 | 9.1 | 1,212 | 31 (Hot & Dry) | [Report](reports/gbr/REPORT.md) |
-| `USA` | United States | North America | `full` | 9,489,091 | 9.2 | 877 | 33 (Hot & Wet) | [Report](reports/usa/REPORT.md) |
-| `UMI` | United States Minor Outlying Islands | Oceania | `full` | 97 | 26.5 | 3,063 | 33 (Hot & Wet) | [Report](reports/umi/REPORT.md) |
+| `USA` | United States | North America | `full` | 9,334,195 | 9.3 | 877 | 33 (Hot & Wet) | [Report](reports/usa/REPORT.md) |
+| `UMI` | United States Minor Outlying Islands | Oceania | `small` | 47 | 24.9 | 1,815 | 21 (Moderate & Dry) | [Report](reports/umi/REPORT.md) |
 | `URY` | Uruguay | South America | `full` | 177,612 | 17.4 | 1,301 | 11 (Cool & Dry) | [Report](reports/ury/REPORT.md) |
 | `UZB` | Uzbekistan | Asia | `full` | 447,557 | 13.1 | 228 | 21 (Moderate & Dry) | [Report](reports/uzb/REPORT.md) |
 | `VUT` | Vanuatu | Oceania | `full` | 12,322 | 24.1 | 2,683 | 31 (Hot & Dry) | [Report](reports/vut/REPORT.md) |
@@ -273,12 +273,12 @@ See [GLOBAL_SUMMARY.md](GLOBAL_SUMMARY.md) for global rankings and [DECISIONS.md
 
 | Code | Region / State | Area (km²) | Mean BIO1 (°C) | Mean BIO12 (mm/yr) | Dominant Class | Report |
 | :--- | :--- | ---: | ---: | ---: | :--- | :--- |
-| `US-AK` | Alaska | 1,511,422 | -4.0 | 1,123 | 33 (Hot & Wet) | [Report](reports/us-ak/REPORT.md) |
+| `US-AK` | Alaska | 1,511,420 | -4.0 | 1,123 | 33 (Hot & Wet) | [Report](reports/us-ak/REPORT.md) |
 | `US-CA` | California | 409,636 | 14.6 | 634 | 31 (Hot & Dry) | [Report](reports/us-ca/REPORT.md) |
-| `US-FL` | Florida | 147,700 | 21.5 | 1,434 | 13 (Cool & Wet) | [Report](reports/us-fl/REPORT.md) |
+| `US-FL` | Florida | 147,687 | 21.5 | 1,434 | 13 (Cool & Wet) | [Report](reports/us-fl/REPORT.md) |
 | `US-HI` | Hawaii | 16,731 | 18.8 | 1,968 | 31 (Hot & Dry) | [Report](reports/us-hi/REPORT.md) |
-| `US-MN` | Minnesota | 225,349 | 5.6 | 743 | 33 (Hot & Wet) | [Report](reports/us-mn/REPORT.md) |
-| `US-NY` | New York | 135,201 | 8.0 | 1,212 | 13 (Cool & Wet) | [Report](reports/us-ny/REPORT.md) |
+| `US-MN` | Minnesota | 218,456 | 5.6 | 742 | 33 (Hot & Wet) | [Report](reports/us-mn/REPORT.md) |
+| `US-NY` | New York | 126,337 | 7.9 | 1,225 | 13 (Cool & Wet) | [Report](reports/us-ny/REPORT.md) |
 | `US-TX` | Texas | 686,285 | 18.7 | 756 | 11 (Cool & Dry) | [Report](reports/us-tx/REPORT.md) |
-| `US-CONUS` | United States (Lower 48) | 7,960,937 | 11.7 | 828 | 33 (Hot & Wet) | [Report](reports/us-conus/REPORT.md) |
-| `US-WI` | Wisconsin | 169,297 | 7.2 | 868 | 33 (Hot & Wet) | [Report](reports/us-wi/REPORT.md) |
+| `US-CONUS` | United States (Lower 48) | 7,806,044 | 11.8 | 827 | 33 (Hot & Wet) | [Report](reports/us-conus/REPORT.md) |
+| `US-WI` | Wisconsin | 145,276 | 7.1 | 869 | 33 (Hot & Wet) | [Report](reports/us-wi/REPORT.md) |

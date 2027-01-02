@@ -4,11 +4,13 @@
   "continent": "Europe",
   "author": "Moulay Anwar Sounny-Slitine, PhD",
   "website": "sounny.com",
-  "date": "December 2026",
+  "date": "January 2027",
   "data_tier": "full",
-  "chelsa_unique_valid_cells": 100000,
-  "chelsa_unique_total_cells": 100000,
+  "chelsa_unique_valid_cells": 42220527,
+  "chelsa_unique_total_cells": 42220527,
+  "bio12_saturated_pixels": 0,
   "coastal_fallback_km": null,
+  "dem_alignment_note": null,
   "projection": {
     "label": "Albers Equal-Area Conic (lon 96.7\u00b0E, parallels 48\u00b0/75\u00b0)",
     "proj4": "+proj=aea +lat_1=47.9668 +lat_2=75.0783 +lat_0=61.5225 +lon_0=96.7235 +datum=WGS84 +units=m +no_defs",
@@ -505,7 +507,7 @@
       "class_label": "Hot & Wet"
     },
     {
-      "name": "St.  Petersburg",
+      "name": "St. Petersburg",
       "lat": 59.941,
       "lon": 30.3141,
       "bio1_c": 4.75,

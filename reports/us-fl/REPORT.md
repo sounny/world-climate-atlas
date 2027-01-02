@@ -2,7 +2,7 @@
 
 **Author:** Moulay Anwar Sounny-Slitine, PhD (`sounny.com`)  
 **Continent:** US Regions & States  
-**Mapped Area:** 147,700 km² (1,504,698 grid pixels; `202,428` overlapping CHELSA ~1 km source cells, tier: `full`)  
+**Mapped Area:** 147,687 km² (1,504,566 grid pixels; `202,342` overlapping CHELSA ~1 km source cells, tier: `full`)  
 **Projection:** Lambert Azimuthal Equal-Area (28.6°N, 82.5°W)  
 **Boundaries:** GADM 4.1 ADM1 (US State)
 
@@ -19,23 +19,23 @@
 ## Executive Summary
 
 - **Annual Mean Temperature (BIO1):** `18.69°C` to `24.85°C` (median `21.55°C`, mean `21.54°C`, tertiles `T1 = 20.35°C`, `T2 = 22.46°C`).
-- **Annual Precipitation (BIO12):** `1037.7` to `2,028.5 mm/yr` (median `1,391.0 mm/yr`, mean `1,434.3 mm/yr`, tertiles `P1 = 1355.9 mm/yr`, `P2 = 1451.4 mm/yr`).
+- **Annual Precipitation (BIO12):** `1037.7` to `2,028.5 mm/yr` (median `1,391.1 mm/yr`, mean `1,434.3 mm/yr`, tertiles `P1 = 1355.9 mm/yr`, `P2 = 1451.4 mm/yr`).
 - **Elevation (Copernicus DEM GLO-90):** `-10 m` to `111 m` (median `18 m`, mean `22 m`).
-- **Dominant Bivariate Class:** **Cool & Wet (Class 13)** covers `18.68%` (27,587.5 km²).
+- **Dominant Bivariate Class:** **Cool & Wet (Class 13)** covers `18.68%` (27,586.0 km²).
 
 ## Equal-Area Tertile Matrix (3x3)
 
 | Code | Class Label | Hex | Area (km²) | Share (%) | Mean BIO1 (°C) | Mean BIO12 (mm/yr) | Mean Elev. (m) |
 | :--- | :--- | :--- | ---: | ---: | ---: | ---: | ---: |
-| 11 | Cool & Dry | `#E4E1DB` | 8,494.79 | 5.75% | 19.87 | 1,327.0 | 38.7 |
-| 21 | Moderate & Dry | `#F2B980` | 25,002.01 | 16.93% | 21.52 | 1,320.8 | 23.5 |
-| 31 | Hot & Dry | `#D95F02` | 15,736.47 | 10.65% | 23.33 | 1,304.5 | 9.0 |
-| 12 | Cool & Moderate | `#8AB8D8` | 11,604.47 | 7.86% | 19.90 | 1,397.7 | 32.2 |
-| 22 | Moderate & Moderate | `#9E93A6` | 21,829.21 | 14.78% | 21.52 | 1,391.7 | 21.5 |
-| 32 | Hot & Moderate | `#994D32` | 15,799.39 | 10.70% | 23.22 | 1,398.9 | 10.3 |
-| 13 | Cool & Wet | `#1C6BA0` | 27,587.52 | 18.68% | 19.48 | 1,631.5 | 37.1 |
-| 23 | Moderate & Wet | `#2E4A6E` | 3,948.45 | 2.67% | 20.89 | 1,524.6 | 12.4 |
-| 33 | Hot & Wet | `#2E1E36` | 17,697.50 | 11.98% | 23.75 | 1,541.7 | 4.8 |
+| 11 | Cool & Dry | `#E4E1DB` | 8,496.06 | 5.75% | 19.87 | 1,327.0 | 38.7 |
+| 21 | Moderate & Dry | `#F2B980` | 25,001.91 | 16.93% | 21.52 | 1,320.9 | 23.5 |
+| 31 | Hot & Dry | `#D95F02` | 15,730.98 | 10.65% | 23.33 | 1,304.6 | 9.0 |
+| 12 | Cool & Moderate | `#8AB8D8` | 11,604.76 | 7.86% | 19.90 | 1,397.7 | 32.2 |
+| 22 | Moderate & Moderate | `#9E93A6` | 21,823.61 | 14.78% | 21.52 | 1,391.7 | 21.5 |
+| 32 | Hot & Moderate | `#994D32` | 15,800.57 | 10.70% | 23.22 | 1,398.9 | 10.3 |
+| 13 | Cool & Wet | `#1C6BA0` | 27,585.95 | 18.68% | 19.48 | 1,631.5 | 37.1 |
+| 23 | Moderate & Wet | `#2E4A6E` | 3,945.60 | 2.67% | 20.89 | 1,524.7 | 12.4 |
+| 33 | Hot & Wet | `#2E1E36` | 17,697.40 | 11.98% | 23.75 | 1,541.7 | 4.8 |
 
 ## Empirical Climate & Terrain Extrema
 
@@ -67,7 +67,7 @@
 
 ## Data Sources & Citations
 
-- Karger, D. N., Conrad, O., Bohner, J., Kawohl, T., Kreft, H., Soria-Auza, R. W., Zimmermann, N. E., Linder, H. P., & Kessler, M. (2017). Climatologies at high resolution for the earth's land surface areas. *Scientific Data*, 4, 170122. https://doi.org/10.1038/sdata.2017.122
+- Karger, D. N., Conrad, O., Böhner, J., Kawohl, T., Kreft, H., Soria-Auza, R. W., Zimmermann, N. E., Linder, H. P., & Kessler, M. (2017). Climatologies at high resolution for the earth's land surface areas. *Scientific Data*, 4, 170122. https://doi.org/10.1038/sdata.2017.122
 - Karger, D. N., et al. (2021). Climatologies at high resolution for the earth's land surface areas Version 2.1 (CHELSA V2.1). EnviDat. https://doi.org/10.16904/envidat.228.v2.1
 - European Space Agency (ESA) & Airbus (2024). Copernicus DEM GLO-90 (90 m Global Digital Elevation Model). https://doi.org/10.5270/ESA-c5d3d65
 - GADM (2022). Database of Global Administrative Areas, Version 4.1. https://gadm.org

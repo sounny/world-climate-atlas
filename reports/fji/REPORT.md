@@ -2,8 +2,8 @@
 
 **Author:** Moulay Anwar Sounny-Slitine, PhD (`sounny.com`)  
 **Continent:** Oceania  
-**Mapped Area:** 19,001 km² (118,015 grid pixels; `100,000` overlapping CHELSA ~1 km source cells, tier: `full`)  
-**Projection:** Albers Equal-Area Conic (lon 161.9°E, parallels -20°/-14°)  
+**Mapped Area:** 18,984 km² (88,744 grid pixels; `26,195` overlapping CHELSA ~1 km source cells, tier: `full`)  
+**Projection:** Albers Equal-Area Conic (lon 178.0°E, parallels -20°/-16°)  
 **Boundaries:** GADM 4.1 ADM0
 
 ---
@@ -18,49 +18,49 @@
 
 ## Executive Summary
 
-- **Annual Mean Temperature (BIO1):** `20.85°C` to `26.85°C` (median `24.39°C`, mean `24.13°C`, tertiles `T1 = 23.83°C`, `T2 = 24.82°C`).
-- **Annual Precipitation (BIO12):** `1619.6` to `3,738.4 mm/yr` (median `2,532.1 mm/yr`, mean `2,613.7 mm/yr`, tertiles `P1 = 2385.3 mm/yr`, `P2 = 2762.5 mm/yr`).
-- **Elevation (Copernicus DEM GLO-90):** `-1 m` to `1,249 m` (median `142 m`, mean `209 m`).
-- **Dominant Bivariate Class:** **Hot & Moderate (Class 32)** covers `17.52%` (3,328.2 km²).
-- **Empirical Lapse Rate:** `-3.63°C per 1,000 m` across 200 m elevation bins (pixel Pearson `r = -0.654` for BIO1 vs elevation, `r = 0.210` for BIO12 vs elevation).
+- **Annual Mean Temperature (BIO1):** `17.88°C` to `26.85°C` (median `24.43°C`, mean `24.07°C`, tertiles `T1 = 23.84°C`, `T2 = 24.89°C`).
+- **Annual Precipitation (BIO12):** `1618.4` to `3,952.3 mm/yr` (median `2,532.2 mm/yr`, mean `2,632.1 mm/yr`, tertiles `P1 = 2387.8 mm/yr`, `P2 = 2771.5 mm/yr`).
+- **Elevation (Copernicus DEM GLO-90):** `0 m` to `1,235 m` (median `142 m`, mean `209 m`).
+- **Dominant Bivariate Class:** **Cool & Wet (Class 13)** covers `18.12%` (3,440.0 km²).
+- **Empirical Lapse Rate:** `-6.11°C per 1,000 m` across 200 m elevation bins (pixel Pearson `r = -0.829` for BIO1 vs elevation, `r = 0.271` for BIO12 vs elevation).
 
 ## Equal-Area Tertile Matrix (3x3)
 
 | Code | Class Label | Hex | Area (km²) | Share (%) | Mean BIO1 (°C) | Mean BIO12 (mm/yr) | Mean Elev. (m) |
 | :--- | :--- | :--- | ---: | ---: | ---: | ---: | ---: |
-| 11 | Cool & Dry | `#E4E1DB` | 1,576.58 | 8.30% | 23.25 | 2,251.7 | 304.6 |
-| 21 | Moderate & Dry | `#F2B980` | 2,273.10 | 11.96% | 24.39 | 2,096.0 | 131.8 |
-| 31 | Hot & Dry | `#D95F02` | 2,484.02 | 13.07% | 25.28 | 2,068.1 | 72.6 |
-| 12 | Cool & Moderate | `#8AB8D8` | 1,471.93 | 7.75% | 22.61 | 2,565.8 | 413.4 |
-| 22 | Moderate & Moderate | `#9E93A6` | 1,533.60 | 8.07% | 24.51 | 2,603.4 | 167.4 |
-| 32 | Hot & Moderate | `#994D32` | 3,328.18 | 17.52% | 25.23 | 2,517.0 | 131.8 |
-| 13 | Cool & Wet | `#1C6BA0` | 3,285.20 | 17.29% | 22.60 | 3,222.9 | 379.2 |
-| 23 | Moderate & Wet | `#2E4A6E` | 2,527.01 | 13.30% | 24.29 | 3,128.1 | 168.4 |
-| 33 | Hot & Wet | `#2E1E36` | 521.66 | 2.75% | 25.16 | 3,014.3 | 74.8 |
+| 11 | Cool & Dry | `#E4E1DB` | 1,233.25 | 6.50% | 23.08 | 2,203.0 | 328.2 |
+| 21 | Moderate & Dry | `#F2B980` | 2,171.29 | 11.44% | 24.41 | 2,063.5 | 120.2 |
+| 31 | Hot & Dry | `#D95F02` | 2,923.43 | 15.40% | 25.33 | 2,065.7 | 84.2 |
+| 12 | Cool & Moderate | `#8AB8D8` | 1,654.67 | 8.72% | 22.46 | 2,576.9 | 426.1 |
+| 22 | Moderate & Moderate | `#9E93A6` | 1,804.63 | 9.51% | 24.52 | 2,596.3 | 167.7 |
+| 32 | Hot & Moderate | `#994D32` | 2,868.66 | 15.11% | 25.26 | 2,507.6 | 102.6 |
+| 13 | Cool & Wet | `#1C6BA0` | 3,440.04 | 18.12% | 22.36 | 3,310.6 | 413.6 |
+| 23 | Moderate & Wet | `#2E4A6E` | 2,352.05 | 12.39% | 24.32 | 3,209.5 | 132.7 |
+| 33 | Hot & Wet | `#2E1E36` | 536.08 | 2.82% | 25.20 | 3,079.6 | 39.8 |
 
 ## Empirical Climate & Terrain Extrema
 
 | Extreme | BIO1 (°C) | BIO12 (mm/yr) | Elev. (m) | Lat (°N) | Lon (°E) |
 | :--- | ---: | ---: | ---: | ---: | ---: |
-| Hottest pixel | 26.85 | 3,723.0 | 8 | -12.480 | 177.077 |
-| Coldest pixel | 20.85 | 2,954.8 | 1,018 | -17.763 | 177.967 |
-| Wettest pixel | 26.75 | 3,738.4 | 60 | -12.498 | 177.093 |
-| Driest pixel | 24.05 | 1,619.6 | 2 | -21.009 | -178.752 |
-| Highest pixel | 21.38 | 2,905.6 | 1,249 | -17.617 | 178.019 |
-| Lowest pixel | 25.04 | 1,718.5 | -1 | -18.869 | -178.906 |
+| Hottest pixel | 26.85 | 3,844.4 | 1 | -12.481 | 177.124 |
+| Coldest pixel | 17.88 | 3,282.0 | 1,206 | -17.796 | 178.011 |
+| Wettest pixel | 22.93 | 3,952.3 | 387 | -17.676 | 178.510 |
+| Driest pixel | 24.05 | 1,618.4 | 1 | -21.011 | -178.749 |
+| Highest pixel | 17.91 | 3,247.2 | 1,235 | -17.796 | 178.008 |
+| Lowest pixel | 26.05 | 2,373.1 | 0 | -16.302 | -179.251 |
 
 ## Benchmark Cities (Natural Earth 10m)
 
 | City | Lat (°N) | Lon (°E) | Elev. (m) | BIO1 (°C) | BIO12 (mm/yr) | Class |
 | :--- | ---: | ---: | ---: | ---: | ---: | :--- |
-| Suva | -18.133 | 178.442 | 43 | 24.76 | 2,986.5 | 23 (Moderate & Wet) |
-| Lautoka | -17.616 | 177.467 | 18 | 25.01 | 2,008.9 | 31 (Hot & Dry) |
-| Nandi | -17.800 | 177.417 | 8 | 24.96 | 1,854.6 | 31 (Hot & Dry) |
-| Labasa | -16.417 | 179.383 | 6 | 25.23 | 2,371.8 | 31 (Hot & Dry) |
+| Suva | -18.133 | 178.442 | 46 | 24.66 | 2,952.9 | 23 (Moderate & Wet) |
+| Lautoka | -17.616 | 177.467 | 17 | 25.25 | 1,954.9 | 31 (Hot & Dry) |
+| Nandi | -17.800 | 177.417 | 8 | 25.21 | 1,803.5 | 31 (Hot & Dry) |
+| Labasa | -16.417 | 179.383 | 4 | 25.21 | 2,413.7 | 32 (Hot & Moderate) |
 
 ## Data Sources & Citations
 
-- Karger, D. N., Conrad, O., Bohner, J., Kawohl, T., Kreft, H., Soria-Auza, R. W., Zimmermann, N. E., Linder, H. P., & Kessler, M. (2017). Climatologies at high resolution for the earth's land surface areas. *Scientific Data*, 4, 170122. https://doi.org/10.1038/sdata.2017.122
+- Karger, D. N., Conrad, O., Böhner, J., Kawohl, T., Kreft, H., Soria-Auza, R. W., Zimmermann, N. E., Linder, H. P., & Kessler, M. (2017). Climatologies at high resolution for the earth's land surface areas. *Scientific Data*, 4, 170122. https://doi.org/10.1038/sdata.2017.122
 - Karger, D. N., et al. (2021). Climatologies at high resolution for the earth's land surface areas Version 2.1 (CHELSA V2.1). EnviDat. https://doi.org/10.16904/envidat.228.v2.1
 - European Space Agency (ESA) & Airbus (2024). Copernicus DEM GLO-90 (90 m Global Digital Elevation Model). https://doi.org/10.5270/ESA-c5d3d65
 - GADM (2022). Database of Global Administrative Areas, Version 4.1. https://gadm.org

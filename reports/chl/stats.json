@@ -4,11 +4,13 @@
   "continent": "South America",
   "author": "Moulay Anwar Sounny-Slitine, PhD",
   "website": "sounny.com",
-  "date": "December 2026",
+  "date": "January 2027",
   "data_tier": "full",
   "chelsa_unique_valid_cells": 1192929,
   "chelsa_unique_total_cells": 1192929,
+  "bio12_saturated_pixels": 65585,
   "coastal_fallback_km": null,
+  "dem_alignment_note": null,
   "projection": {
     "label": "Albers Equal-Area Conic (lon 71.4\u00b0W, parallels -50\u00b0/-24\u00b0)",
     "proj4": "+proj=aea +lat_1=-49.5662 +lat_2=-23.9121 +lat_0=-36.7392 +lon_0=-71.3886 +datum=WGS84 +units=m +no_defs",
@@ -625,16 +627,6 @@
       "class_label": "Hot & Moderate"
     },
     {
-      "name": "Vi\u00f1a del Mar",
-      "lat": -33.0249,
-      "lon": -71.5571,
-      "bio1_c": 14.06,
-      "bio12_mm": 450.9,
-      "elev_m": 21.5,
-      "class_code": 32,
-      "class_label": "Hot & Moderate"
-    },
-    {
       "name": "Antofagasta",
       "lat": -23.65,
       "lon": -70.4,
@@ -713,6 +705,16 @@
       "elev_m": 39.3,
       "class_code": 31,
       "class_label": "Hot & Dry"
+    },
+    {
+      "name": "Osorno",
+      "lat": -40.5787,
+      "lon": -73.1307,
+      "bio1_c": 11.41,
+      "bio12_mm": 1197.9,
+      "elev_m": 40.4,
+      "class_code": 22,
+      "class_label": "Moderate & Moderate"
     }
   ]
 }

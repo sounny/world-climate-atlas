@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>World Climate Atlas | 252 Countries &amp; Territories (1981-2010)</title>
-  <meta name="description" content="Explore thermo-pluviometric 3D relief bivariate climate maps, 2D climate-space charts, elevation lapse rates, and structured reports for 252 countries and territories from CHELSA v2.1 (1981-2010) and Copernicus DEM GLO-90.">
+  <title>World Climate Atlas | 252 Countries &amp; Territories + 9 US Plates (1981-2010)</title>
+  <meta name="description" content="Explore thermo-pluviometric 3D relief bivariate climate maps, 2D climate-space charts, temp-elevation slopes, and structured reports for 252 countries and territories plus 9 standalone US plates from CHELSA v2.1 (1981-2010) and Copernicus DEM GLO-90.">
   <meta name="author" content="Moulay Anwar Sounny-Slitine, PhD">
   <link rel="canonical" href="https://sounny.github.io/world-climate-atlas/">
 
@@ -20,13 +20,17 @@
   <!-- Open Graph / Social -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="World Climate Atlas (1981-2010)">
-  <meta property="og:description" content="Bivariate 3D relief climate maps, elevation gradients, and downloadable data for 252 countries and territories built from CHELSA v2.1 and Copernicus DEM GLO-90.">
+  <meta property="og:description" content="Bivariate 3D relief climate maps, elevation gradients, and downloadable data for 252 countries and territories plus 9 standalone US plates built from CHELSA v2.1 and Copernicus DEM GLO-90.">
   <meta property="og:url" content="https://sounny.github.io/world-climate-atlas/">
   <meta property="og:image" content="https://sounny.github.io/world-climate-atlas/outputs_web/mar/map_4x5.jpg">
+  <meta property="og:image:width" content="1000">
+  <meta property="og:image:height" content="1250">
+  <meta property="og:image:alt" content="Morocco 3D shaded relief thermo-pluviometric bivariate climate map (1981-2010)">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="World Climate Atlas (1981-2010)">
-  <meta name="twitter:description" content="252 countries and territories mapped in equal-area bivariate climate space from CHELSA v2.1 and Copernicus DEM GLO-90.">
+  <meta name="twitter:description" content="252 countries and territories plus 9 standalone US plates mapped in equal-area bivariate climate space from CHELSA v2.1 and Copernicus DEM GLO-90.">
   <meta name="twitter:image" content="https://sounny.github.io/world-climate-atlas/outputs_web/mar/map_4x5.jpg">
+  <meta name="twitter:image:alt" content="Morocco 3D shaded relief thermo-pluviometric bivariate climate map (1981-2010)">
 
   <link rel="stylesheet" href="assets/style.css">
 
@@ -43,7 +47,7 @@
         "sameAs": [
           "https://www.wikidata.org/wiki/Q140745446",
           "https://orcid.org/0000-0001-6669-9246",
-          "https://scholar.google.com/citations?user=7xUuX4QAAAAJ",
+          "https://scholar.google.com/citations?user=47zZT9AAAAAJ",
           "https://www.linkedin.com/in/sounny/",
           "https://github.com/sounny"
         ]
@@ -58,22 +62,46 @@
       {
         "@type": "Dataset",
         "name": "World Climate Atlas (CHELSA v2.1, 1981-2010)",
-        "description": "Thermo-pluviometric bivariate classification (BIO1 annual mean temperature and BIO12 annual precipitation), elevation gradients, and 3D relief maps across 252 countries and territories.",
+        "description": "Thermo-pluviometric bivariate classification (BIO1 annual mean temperature and BIO12 annual precipitation), elevation gradients, and 3D relief maps across 252 countries and territories plus 9 standalone US ADM1 plates.",
         "url": "https://sounny.github.io/world-climate-atlas/",
         "creator": { "@id": "https://sounny.com/#person" },
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "keywords": [
+          "climate",
+          "CHELSA v2.1",
+          "Copernicus DEM GLO-90",
+          "bivariate map",
+          "BIO1",
+          "BIO12",
+          "equal-area projection",
+          "temperature",
+          "precipitation"
+        ],
+        "citation": [
+          "Karger, D. N., Conrad, O., Böhner, J., Kawohl, T., Kreft, H., Soria-Auza, R. W., Zimmermann, N. E., Linder, H. P., & Kessler, M. (2017). Climatologies at high resolution for the earth's land surface areas. Scientific Data, 4, 170122. https://doi.org/10.1038/sdata.2017.122",
+          "Karger, D. N., et al. (2021). Climatologies at high resolution for the earth's land surface areas Version 2.1 (CHELSA V2.1). EnviDat. https://doi.org/10.16904/envidat.228.v2.1"
+        ],
         "temporalCoverage": "1981/2010",
         "spatialCoverage": "Global",
-        "distribution": {
-          "@type": "DataDownload",
-          "encodingFormat": "text/csv",
-          "contentUrl": "https://sounny.github.io/world-climate-atlas/data/global_countries_index.csv"
-        }
+        "distribution": [
+          {
+            "@type": "DataDownload",
+            "encodingFormat": "text/csv",
+            "contentUrl": "https://sounny.github.io/world-climate-atlas/data/global_countries_index.csv"
+          },
+          {
+            "@type": "DataDownload",
+            "encodingFormat": "application/json",
+            "contentUrl": "https://sounny.github.io/world-climate-atlas/data/atlas_data.json"
+          }
+        ]
       }
     ]
   }
   </script>
 </head>
 <body>
+  <a href="#top" class="skip-link">Skip to main content</a>
   <header class="site-header">
     <div class="header-inner">
       <a href="#top" class="brand" aria-label="World Climate Atlas home">
@@ -108,7 +136,7 @@
     </div>
   </header>
 
-  <main id="top">
+  <main id="top" tabindex="-1">
     <!-- Hero -->
     <section class="hero">
       <div class="hero-grid">
@@ -116,7 +144,7 @@
           <p class="eyebrow">CHELSA v2.1 &middot; Copernicus DEM GLO-90 &middot; 1981-2010</p>
           <h1>World Climate Atlas</h1>
           <p class="hero-lead">
-            Thermo-pluviometric 3D relief maps crossing annual mean temperature (BIO1) and annual precipitation (BIO12) across 252 countries and territories in equal-area projections.
+            Thermo-pluviometric 3D relief maps crossing annual mean temperature (BIO1) and annual precipitation (BIO12) across 252 countries and territories plus 9 standalone US plates in equal-area projections.
           </p>
 
           <div class="hero-metrics" id="heroMetrics" aria-label="Atlas summary statistics">
@@ -168,6 +196,10 @@
         <div class="results-count" id="resultsCount">Loading 252 units...</div>
       </div>
 
+      <p class="section-cue">
+        Colors show each unit's own 3 &times; 3 equal-area tertiles, so arid countries such as Libya still display relative "Cool &amp; Wet" zones inside their own national range.
+      </p>
+
       <div class="controls-bar">
         <div class="search-wrap">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
@@ -190,7 +222,7 @@
           <option value="p_avg_asc">Sort: Driest mean</option>
           <option value="t_rng_desc">Sort: Widest temp range</option>
           <option value="p_rng_desc">Sort: Widest precip range</option>
-          <option value="lr_asc">Sort: Steepest lapse rate</option>
+          <option value="lr_asc">Sort: Steepest temp-elev. slope</option>
         </select>
 
         <button type="button" id="resetFiltersBtn" class="btn-ghost" hidden>Clear filters</button>
@@ -233,16 +265,19 @@
           <h2>Global Rankings</h2>
         </div>
         <div class="tab-row" id="rankingTabs" role="tablist" aria-label="Global ranking metrics">
-          <button type="button" class="tab-btn active" data-rank="t_rng" role="tab">Widest Temp Range</button>
-          <button type="button" class="tab-btn" data-rank="p_avg_hi" role="tab">Wettest</button>
-          <button type="button" class="tab-btn" data-rank="p_avg_lo" role="tab">Driest</button>
-          <button type="button" class="tab-btn" data-rank="t_avg_hi" role="tab">Warmest</button>
-          <button type="button" class="tab-btn" data-rank="t_avg_lo" role="tab">Coldest</button>
-          <button type="button" class="tab-btn" data-rank="lr" role="tab">Steepest Lapse Rate</button>
+          <button type="button" class="tab-btn active" id="rankTab-t_rng" data-rank="t_rng" role="tab" aria-selected="true" aria-controls="rankingsList">Widest Temp Range</button>
+          <button type="button" class="tab-btn" id="rankTab-p_avg_hi" data-rank="p_avg_hi" role="tab" aria-selected="false" aria-controls="rankingsList">Wettest</button>
+          <button type="button" class="tab-btn" id="rankTab-p_avg_lo" data-rank="p_avg_lo" role="tab" aria-selected="false" aria-controls="rankingsList">Driest</button>
+          <button type="button" class="tab-btn" id="rankTab-t_avg_hi" data-rank="t_avg_hi" role="tab" aria-selected="false" aria-controls="rankingsList">Warmest</button>
+          <button type="button" class="tab-btn" id="rankTab-t_avg_lo" data-rank="t_avg_lo" role="tab" aria-selected="false" aria-controls="rankingsList">Coldest</button>
+          <button type="button" class="tab-btn" id="rankTab-lr" data-rank="lr" role="tab" aria-selected="false" aria-controls="rankingsList">Temp-Elev. Slope</button>
         </div>
       </div>
 
-      <div class="rankings-list" id="rankingsList"></div>
+      <div class="rankings-list" id="rankingsList" role="tabpanel" aria-labelledby="rankTab-t_rng"></div>
+      <p class="rankings-note">
+        Note: Temp-Elev. Slope regresses 200 m elevation-bin medians against elevation without adjusting for latitude, so wide-latitude units such as Australia (AUS) and Antarctica (ATA) reflect combined latitudinal and vertical cooling rather than a pure adiabatic lapse rate.
+      </p>
     </section>
 
     <!-- Methodology & Citations -->
@@ -270,14 +305,23 @@
         <article class="method-card">
           <h3>Boundaries &amp; Accessibility</h3>
           <p>
-            Country boundaries come from <strong>GADM 4.1 ADM0</strong>. The Morocco plate unifies <code>MAR</code> and <code>ESH</code> with a display-pixel morphological close bridging the ~200 m sliver along 27.67&deg;N. <code>XCA</code> (Caspian Sea) is excluded. The blue-neutral-orange/plum 3&times;3 palette was checked under Machado (2009) CVD simulation (minimum pairwise CIELAB dE76 &ge; 15.6 across normal vision, deuteranopia, protanopia, and tritanopia).
+            Boundaries cover 252 countries and territories from <strong>GADM 4.1 ADM0</strong> plus 9 standalone US <strong>ADM1</strong> plates. The Morocco plate unifies <code>MAR</code> and <code>ESH</code> with a display-pixel morphological close bridging the ~200 m sliver along 27.67&deg;N. <code>XCA</code> (Caspian Sea) is excluded. The blue-neutral-orange/plum 3&times;3 palette was checked under Machado (2009) CVD simulation (minimum pairwise CIELAB dE76 &ge; 15.6 across normal vision, deuteranopia, protanopia, and tritanopia).
           </p>
+        </article>
+        <article class="method-card method-caveats">
+          <h3>Known Data Limits &amp; Caveats</h3>
+          <ul class="caveat-list">
+            <li><strong>Local 3 &times; 3 tertiles:</strong> Classes are calculated inside each unit using equal-area tertiles (33.3% / 66.7%). Arid countries such as Libya therefore still show relative "Cool &amp; Wet" zones even where absolute rainfall is low.</li>
+            <li><strong>CHELSA v2.1 BIO12 ceiling:</strong> Scaled <code>uint16</code> storage saturates at 6,553.5 mm/yr (<code>fill = 65535</code>). In 26 high-rainfall units (including Colombia, Peru, Papua New Guinea, Bangladesh, and Alaska), saturated pixels are filled from nearest valid neighbors, which can understate peak and mean precipitation.</li>
+            <li><strong>Temp-Elev. Slope confounding:</strong> Regressing 200 m elevation-bin medians against elevation without controlling for latitude combines latitudinal and vertical cooling. Wide-latitude units such as Australia (<code>AUS</code>) and Antarctica (<code>ATA</code>) exceed pure adiabatic rates for this reason.</li>
+            <li><strong>Copernicus DEM GLO-90 surface model:</strong> GLO-90 is a DSM, not a bare-earth DTM. Open-pit mines, canopy height, and InSAR/radar voids can produce localized negative land lows (for example in Ukraine and Germany) or smoothed summit peaks.</li>
+          </ul>
         </article>
       </div>
 
       <div class="downloads-strip">
         <a href="data/global_countries_index.csv" class="btn-solid" download>Download Master CSV (252 Rows)</a>
-        <a href="data/atlas_data.json" class="btn-ghost-box" download>Download JSON Bundle</a>
+        <a href="data/atlas_data.json" class="btn-ghost-box" download>Download JSON Bundle (261 Units)</a>
         <a href="GLOBAL_SUMMARY.md" class="btn-ghost-box">Global Summary (MD)</a>
         <a href="DECISIONS.md" class="btn-ghost-box">Editorial Decisions</a>
       </div>
@@ -285,7 +329,7 @@
       <div class="citations">
         <h3>Formal Citations</h3>
         <ul>
-          <li>Karger, D. N., Conrad, O., Bohner, J., Kawohl, T., Kreft, H., Soria-Auza, R. W., Zimmermann, N. E., Linder, H. P., &amp; Kessler, M. (2017). Climatologies at high resolution for the earth's land surface areas. <em>Scientific Data</em>, 4, 170122. <a href="https://doi.org/10.1038/sdata.2017.122" target="_blank" rel="noopener">doi:10.1038/sdata.2017.122</a></li>
+          <li>Karger, D. N., Conrad, O., Böhner, J., Kawohl, T., Kreft, H., Soria-Auza, R. W., Zimmermann, N. E., Linder, H. P., &amp; Kessler, M. (2017). Climatologies at high resolution for the earth's land surface areas. <em>Scientific Data</em>, 4, 170122. <a href="https://doi.org/10.1038/sdata.2017.122" target="_blank" rel="noopener">doi:10.1038/sdata.2017.122</a></li>
           <li>Karger, D. N., et al. (2021). Climatologies at high resolution for the earth's land surface areas Version 2.1 (CHELSA V2.1). EnviDat. <a href="https://doi.org/10.16904/envidat.228.v2.1" target="_blank" rel="noopener">doi:10.16904/envidat.228.v2.1</a></li>
           <li>European Space Agency (ESA) &amp; Airbus (2024). Copernicus DEM GLO-90. <a href="https://doi.org/10.5270/ESA-c5d3d65" target="_blank" rel="noopener">doi:10.5270/ESA-c5d3d65</a></li>
           <li>GADM (2022). Database of Global Administrative Areas, Version 4.1. <a href="https://gadm.org" target="_blank" rel="noopener">gadm.org</a></li>
@@ -300,7 +344,7 @@
       <strong>Moulay Anwar Sounny-Slitine, PhD</strong> &middot;
       <a href="https://sounny.com" target="_blank" rel="noopener">sounny.com</a> &middot;
       <a href="https://github.com/sounny/world-climate-atlas" target="_blank" rel="noopener">GitHub</a> &middot;
-      December 2026
+      January 2027
     </p>
   </footer>
 
@@ -329,12 +373,14 @@
 
       <div class="modal-body">
         <div class="modal-visuals">
-          <div class="view-tabs" role="tablist">
-            <button type="button" class="view-tab active" data-view="map">4:5 Bivariate Map</button>
-            <button type="button" class="view-tab" data-view="chart">Summary Chart</button>
+          <div class="view-tabs" role="tablist" aria-label="Unit visual view">
+            <button type="button" class="view-tab active" id="viewTab-map" data-view="map" role="tab" aria-selected="true" aria-controls="modalVisualPanel">4:5 Bivariate Map</button>
+            <button type="button" class="view-tab" id="viewTab-chart" data-view="chart" role="tab" aria-selected="false" aria-controls="modalVisualPanel">Summary Chart</button>
           </div>
-          <div class="modal-img-frame" id="modalImgFrame" title="Click to view larger">
-            <img id="modalImg" src="" alt="">
+          <div id="modalVisualPanel" role="tabpanel" aria-labelledby="viewTab-map">
+            <button type="button" class="modal-img-frame" id="modalImgFrame" aria-label="View enlarged image" title="Click to view larger">
+              <img id="modalImg" alt="">
+            </button>
           </div>
           <div class="modal-links">
             <a id="modalReportLink" href="#" target="_blank" rel="noopener" class="btn-solid-sm">Full Report (MD)</a>
@@ -370,9 +416,9 @@
   </div>
 
   <!-- Lightbox -->
-  <div id="lightbox" class="lightbox" hidden>
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged climate map" hidden>
     <button type="button" class="lightbox-close" aria-label="Close full image">&times;</button>
-    <img id="lightboxImg" src="" alt="">
+    <img id="lightboxImg" alt="">
   </div>
 
   <script src="assets/app.js"></script>

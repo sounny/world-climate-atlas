@@ -4,11 +4,13 @@
   "continent": "South America",
   "author": "Moulay Anwar Sounny-Slitine, PhD",
   "website": "sounny.com",
-  "date": "December 2026",
+  "date": "January 2027",
   "data_tier": "full",
   "chelsa_unique_valid_cells": 1342422,
   "chelsa_unique_total_cells": 1342422,
+  "bio12_saturated_pixels": 48690,
   "coastal_fallback_km": null,
+  "dem_alignment_note": null,
   "projection": {
     "label": "Lambert Azimuthal Equal-Area (3.9\u00b0N, 73.1\u00b0W)",
     "proj4": "+proj=laea +lat_0=3.8984 +lon_0=-73.0785 +datum=WGS84 +units=m +no_defs",
@@ -635,16 +637,6 @@
       "class_label": "Hot & Dry"
     },
     {
-      "name": "Soledad",
-      "lat": 10.92,
-      "lon": -74.77,
-      "bio1_c": 27.15,
-      "bio12_mm": 897.2,
-      "elev_m": 13.0,
-      "class_code": 31,
-      "class_label": "Hot & Dry"
-    },
-    {
       "name": "Pereira",
       "lat": 4.8104,
       "lon": -75.68,
@@ -653,16 +645,6 @@
       "elev_m": 1439.5,
       "class_code": 12,
       "class_label": "Cool & Moderate"
-    },
-    {
-      "name": "Bello",
-      "lat": 6.33,
-      "lon": -75.57,
-      "bio1_c": 19.48,
-      "bio12_mm": 2236.9,
-      "elev_m": 1574.1,
-      "class_code": 11,
-      "class_label": "Cool & Dry"
     },
     {
       "name": "Santa Marta",
@@ -683,6 +665,26 @@
       "elev_m": 1232.1,
       "class_code": 11,
       "class_label": "Cool & Dry"
+    },
+    {
+      "name": "Pasto",
+      "lat": 1.2136,
+      "lon": -77.2811,
+      "bio1_c": 14.03,
+      "bio12_mm": 1681.2,
+      "elev_m": 2535.0,
+      "class_code": 11,
+      "class_label": "Cool & Dry"
+    },
+    {
+      "name": "Manizales",
+      "lat": 5.06,
+      "lon": -75.52,
+      "bio1_c": 16.8,
+      "bio12_mm": 2737.7,
+      "elev_m": 1965.4,
+      "class_code": 12,
+      "class_label": "Cool & Moderate"
     }
   ]
 }

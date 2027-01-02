@@ -2,7 +2,7 @@
 
 **Author:** Moulay Anwar Sounny-Slitine, PhD (`sounny.com`)  
 **Continent:** Europe  
-**Mapped Area:** 16,958,878 km² (1,628,157 grid pixels; `100,000` overlapping CHELSA ~1 km source cells, tier: `full`)  
+**Mapped Area:** 16,958,878 km² (1,628,157 grid pixels; `42,220,527` overlapping CHELSA ~1 km source cells, tier: `full`)  
 **Projection:** Albers Equal-Area Conic (lon 96.7°E, parallels 48°/75°)  
 **Boundaries:** GADM 4.1 ADM0
 
@@ -54,7 +54,7 @@
 | City | Lat (°N) | Lon (°E) | Elev. (m) | BIO1 (°C) | BIO12 (mm/yr) | Class |
 | :--- | ---: | ---: | ---: | ---: | ---: | :--- |
 | Moscow | 55.754 | 37.614 | 130 | 5.32 | 689.4 | 33 (Hot & Wet) |
-| St.  Petersburg | 59.941 | 30.314 | 12 | 4.75 | 689.6 | 33 (Hot & Wet) |
+| St. Petersburg | 59.941 | 30.314 | 12 | 4.75 | 689.6 | 33 (Hot & Wet) |
 | Novosibirsk | 55.032 | 82.958 | 182 | 1.46 | 492.5 | 31 (Hot & Dry) |
 | Yekaterinburg | 56.852 | 60.598 | 247 | 2.36 | 545.6 | 32 (Hot & Moderate) |
 | Nizhny Novgorod | 56.335 | 43.998 | 80 | 4.77 | 685.7 | 33 (Hot & Wet) |
@@ -68,7 +68,7 @@
 
 ## Data Sources & Citations
 
-- Karger, D. N., Conrad, O., Bohner, J., Kawohl, T., Kreft, H., Soria-Auza, R. W., Zimmermann, N. E., Linder, H. P., & Kessler, M. (2017). Climatologies at high resolution for the earth's land surface areas. *Scientific Data*, 4, 170122. https://doi.org/10.1038/sdata.2017.122
+- Karger, D. N., Conrad, O., Böhner, J., Kawohl, T., Kreft, H., Soria-Auza, R. W., Zimmermann, N. E., Linder, H. P., & Kessler, M. (2017). Climatologies at high resolution for the earth's land surface areas. *Scientific Data*, 4, 170122. https://doi.org/10.1038/sdata.2017.122
 - Karger, D. N., et al. (2021). Climatologies at high resolution for the earth's land surface areas Version 2.1 (CHELSA V2.1). EnviDat. https://doi.org/10.16904/envidat.228.v2.1
 - European Space Agency (ESA) & Airbus (2024). Copernicus DEM GLO-90 (90 m Global Digital Elevation Model). https://doi.org/10.5270/ESA-c5d3d65
 - GADM (2022). Database of Global Administrative Areas, Version 4.1. https://gadm.org

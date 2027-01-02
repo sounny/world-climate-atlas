@@ -4,11 +4,13 @@
   "continent": "Asia",
   "author": "Moulay Anwar Sounny-Slitine, PhD",
   "website": "sounny.com",
-  "date": "December 2026",
+  "date": "January 2027",
   "data_tier": "full",
   "chelsa_unique_valid_cells": 197826,
   "chelsa_unique_total_cells": 197826,
+  "bio12_saturated_pixels": 0,
   "coastal_fallback_km": null,
+  "dem_alignment_note": null,
   "projection": {
     "label": "Lambert Azimuthal Equal-Area (28.3\u00b0N, 83.9\u00b0E)",
     "proj4": "+proj=laea +lat_0=28.2590 +lon_0=83.9461 +datum=WGS84 +units=m +no_defs",
@@ -705,16 +707,6 @@
       "class_label": "Moderate & Dry"
     },
     {
-      "name": "Lalitpur",
-      "lat": 27.6666,
-      "lon": 85.3333,
-      "bio1_c": 18.36,
-      "bio12_mm": 1572.4,
-      "elev_m": 1294.6,
-      "class_code": 21,
-      "class_label": "Moderate & Dry"
-    },
-    {
       "name": "Hetauda",
       "lat": 27.4167,
       "lon": 85.0334,
@@ -813,6 +805,16 @@
       "elev_m": 1647.1,
       "class_code": 21,
       "class_label": "Moderate & Dry"
+    },
+    {
+      "name": "Ilam",
+      "lat": 26.908,
+      "lon": 87.926,
+      "bio1_c": 18.25,
+      "bio12_mm": 2585.3,
+      "elev_m": 1190.2,
+      "class_code": 23,
+      "class_label": "Moderate & Wet"
     }
   ]
 }

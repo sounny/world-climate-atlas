@@ -55,7 +55,6 @@
 | :--- | ---: | ---: | ---: | ---: | ---: | :--- |
 | Athens | 37.985 | 23.731 | 95 | 18.01 | 391.5 | 31 (Hot & Dry) |
 | Thessaloniki | 40.698 | 22.883 | 97 | 15.79 | 518.6 | 21 (Moderate & Dry) |
-| Piraeus | 37.950 | 23.700 | 20 | 18.47 | 409.1 | 31 (Hot & Dry) |
 | Patra | 38.230 | 21.730 | 10 | 17.84 | 837.0 | 33 (Hot & Wet) |
 | Iraklio | 35.325 | 25.131 | 68 | 18.84 | 628.7 | 32 (Hot & Moderate) |
 | Larissa | 39.630 | 22.420 | 79 | 16.53 | 440.9 | 31 (Hot & Dry) |
@@ -65,10 +64,11 @@
 | Agrinio | 38.622 | 21.408 | 70 | 17.05 | 1,028.8 | 33 (Hot & Wet) |
 | Chalkida | 38.464 | 23.612 | 10 | 18.00 | 431.7 | 31 (Hot & Dry) |
 | Kalamata | 37.039 | 22.114 | 23 | 17.95 | 997.0 | 33 (Hot & Wet) |
+| Kavala | 40.941 | 24.402 | 76 | 15.25 | 597.3 | 22 (Moderate & Moderate) |
 
 ## Data Sources & Citations
 
-- Karger, D. N., Conrad, O., Bohner, J., Kawohl, T., Kreft, H., Soria-Auza, R. W., Zimmermann, N. E., Linder, H. P., & Kessler, M. (2017). Climatologies at high resolution for the earth's land surface areas. *Scientific Data*, 4, 170122. https://doi.org/10.1038/sdata.2017.122
+- Karger, D. N., Conrad, O., Böhner, J., Kawohl, T., Kreft, H., Soria-Auza, R. W., Zimmermann, N. E., Linder, H. P., & Kessler, M. (2017). Climatologies at high resolution for the earth's land surface areas. *Scientific Data*, 4, 170122. https://doi.org/10.1038/sdata.2017.122
 - Karger, D. N., et al. (2021). Climatologies at high resolution for the earth's land surface areas Version 2.1 (CHELSA V2.1). EnviDat. https://doi.org/10.16904/envidat.228.v2.1
 - European Space Agency (ESA) & Airbus (2024). Copernicus DEM GLO-90 (90 m Global Digital Elevation Model). https://doi.org/10.5270/ESA-c5d3d65
 - GADM (2022). Database of Global Administrative Areas, Version 4.1. https://gadm.org

@@ -23,6 +23,7 @@
 - **Elevation (Copernicus DEM GLO-90):** `0 m` to `3,736 m` (median `254 m`, mean `561 m`).
 - **Dominant Bivariate Class:** **Hot & Dry (Class 31)** covers `21.61%` (11,062.0 km²).
 - **Empirical Lapse Rate:** `-5.99°C per 1,000 m` across 200 m elevation bins (pixel Pearson `r = -0.982` for BIO1 vs elevation, `r = 0.336` for BIO12 vs elevation).
+- **CHELSA v2.1 Rainfall Ceiling Note:** 1,542 native ~1 km BIO12 source cell(s) hit the uint16 maximum/nodata sentinel (`65535`, i.e., `6,553.5 mm/yr`) where BIO1 is valid. Those cells are filled from nearest valid neighbors during rasterization, so peak and mean rainfall figures in hyper-wet zones represent lower bounds.
 
 ## Equal-Area Tertile Matrix (3x3)
 
@@ -59,7 +60,6 @@
 | Limón | 10.000 | -83.033 | 20 | 25.54 | 3,780.2 | 32 (Hot & Moderate) |
 | Liberia | 10.634 | -85.433 | 150 | 26.13 | 2,148.9 | 31 (Hot & Dry) |
 | Quesada | 10.331 | -84.440 | 610 | 22.29 | 3,752.5 | 12 (Cool & Moderate) |
-| Heredia | 9.992 | -84.120 | 1,122 | 20.56 | 2,755.1 | 11 (Cool & Dry) |
 | Cañas | 10.430 | -85.100 | 83 | 25.99 | 2,007.1 | 31 (Hot & Dry) |
 | Golfito | 8.650 | -83.150 | 328 | 23.86 | 5,426.3 | 23 (Moderate & Wet) |
 | La Cruz | 11.070 | -85.630 | 235 | 25.36 | 1,773.3 | 31 (Hot & Dry) |
@@ -68,7 +68,7 @@
 
 ## Data Sources & Citations
 
-- Karger, D. N., Conrad, O., Bohner, J., Kawohl, T., Kreft, H., Soria-Auza, R. W., Zimmermann, N. E., Linder, H. P., & Kessler, M. (2017). Climatologies at high resolution for the earth's land surface areas. *Scientific Data*, 4, 170122. https://doi.org/10.1038/sdata.2017.122
+- Karger, D. N., Conrad, O., Böhner, J., Kawohl, T., Kreft, H., Soria-Auza, R. W., Zimmermann, N. E., Linder, H. P., & Kessler, M. (2017). Climatologies at high resolution for the earth's land surface areas. *Scientific Data*, 4, 170122. https://doi.org/10.1038/sdata.2017.122
 - Karger, D. N., et al. (2021). Climatologies at high resolution for the earth's land surface areas Version 2.1 (CHELSA V2.1). EnviDat. https://doi.org/10.16904/envidat.228.v2.1
 - European Space Agency (ESA) & Airbus (2024). Copernicus DEM GLO-90 (90 m Global Digital Elevation Model). https://doi.org/10.5270/ESA-c5d3d65
 - GADM (2022). Database of Global Administrative Areas, Version 4.1. https://gadm.org

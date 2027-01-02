@@ -58,11 +58,10 @@
 | Saida | 33.563 | 35.369 | 11 | 19.58 | 1,013.3 | 32 (Hot & Moderate) |
 | Nabatiye et Tahta | 33.383 | 35.450 | 414 | 17.17 | 1,094.8 | 33 (Hot & Wet) |
 | Zahlé | 33.850 | 35.904 | 1,042 | 14.21 | 719.4 | 21 (Moderate & Dry) |
-| B'abda | 33.833 | 35.533 | 117 | 19.35 | 1,071.3 | 32 (Hot & Moderate) |
 
 ## Data Sources & Citations
 
-- Karger, D. N., Conrad, O., Bohner, J., Kawohl, T., Kreft, H., Soria-Auza, R. W., Zimmermann, N. E., Linder, H. P., & Kessler, M. (2017). Climatologies at high resolution for the earth's land surface areas. *Scientific Data*, 4, 170122. https://doi.org/10.1038/sdata.2017.122
+- Karger, D. N., Conrad, O., Böhner, J., Kawohl, T., Kreft, H., Soria-Auza, R. W., Zimmermann, N. E., Linder, H. P., & Kessler, M. (2017). Climatologies at high resolution for the earth's land surface areas. *Scientific Data*, 4, 170122. https://doi.org/10.1038/sdata.2017.122
 - Karger, D. N., et al. (2021). Climatologies at high resolution for the earth's land surface areas Version 2.1 (CHELSA V2.1). EnviDat. https://doi.org/10.16904/envidat.228.v2.1
 - European Space Agency (ESA) & Airbus (2024). Copernicus DEM GLO-90 (90 m Global Digital Elevation Model). https://doi.org/10.5270/ESA-c5d3d65
 - GADM (2022). Database of Global Administrative Areas, Version 4.1. https://gadm.org

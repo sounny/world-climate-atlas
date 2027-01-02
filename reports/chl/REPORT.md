@@ -23,6 +23,7 @@
 - **Elevation (Copernicus DEM GLO-90):** `-0 m` to `6,419 m` (median `839 m`, mean `1,334 m`).
 - **Dominant Bivariate Class:** **Hot & Dry (Class 31)** covers `22.19%` (166,967.7 km²).
 - **Empirical Lapse Rate:** `-3.18°C per 1,000 m` across 200 m elevation bins (pixel Pearson `r = -0.341` for BIO1 vs elevation, `r = -0.383` for BIO12 vs elevation).
+- **CHELSA v2.1 Rainfall Ceiling Note:** 65,585 native ~1 km BIO12 source cell(s) hit the uint16 maximum/nodata sentinel (`65535`, i.e., `6,553.5 mm/yr`) where BIO1 is valid. Those cells are filled from nearest valid neighbors during rasterization, so peak and mean rainfall figures in hyper-wet zones represent lower bounds.
 
 ## Equal-Area Tertile Matrix (3x3)
 
@@ -56,7 +57,6 @@
 | Santiago | -33.440 | -70.650 | 589 | 15.66 | 621.8 | 32 (Hot & Moderate) |
 | Concepción | -36.830 | -73.050 | 92 | 13.12 | 1,607.7 | 32 (Hot & Moderate) |
 | Valparaíso | -33.048 | -71.617 | 74 | 13.89 | 595.6 | 32 (Hot & Moderate) |
-| Viña del Mar | -33.025 | -71.557 | 22 | 14.06 | 450.9 | 32 (Hot & Moderate) |
 | Antofagasta | -23.650 | -70.400 | 77 | 16.13 | 35.8 | 31 (Hot & Dry) |
 | Temuco | -38.730 | -72.580 | 107 | 11.77 | 1,624.2 | 32 (Hot & Moderate) |
 | San Bernardo | -33.600 | -70.700 | 576 | 15.29 | 557.6 | 32 (Hot & Moderate) |
@@ -65,10 +65,11 @@
 | Arica | -18.500 | -70.290 | 84 | 18.93 | 30.5 | 31 (Hot & Dry) |
 | Coquimbo | -29.953 | -71.344 | 13 | 15.33 | 108.3 | 31 (Hot & Dry) |
 | La Serena | -29.900 | -71.250 | 39 | 15.47 | 118.2 | 31 (Hot & Dry) |
+| Osorno | -40.579 | -73.131 | 40 | 11.41 | 1,197.9 | 22 (Moderate & Moderate) |
 
 ## Data Sources & Citations
 
-- Karger, D. N., Conrad, O., Bohner, J., Kawohl, T., Kreft, H., Soria-Auza, R. W., Zimmermann, N. E., Linder, H. P., & Kessler, M. (2017). Climatologies at high resolution for the earth's land surface areas. *Scientific Data*, 4, 170122. https://doi.org/10.1038/sdata.2017.122
+- Karger, D. N., Conrad, O., Böhner, J., Kawohl, T., Kreft, H., Soria-Auza, R. W., Zimmermann, N. E., Linder, H. P., & Kessler, M. (2017). Climatologies at high resolution for the earth's land surface areas. *Scientific Data*, 4, 170122. https://doi.org/10.1038/sdata.2017.122
 - Karger, D. N., et al. (2021). Climatologies at high resolution for the earth's land surface areas Version 2.1 (CHELSA V2.1). EnviDat. https://doi.org/10.16904/envidat.228.v2.1
 - European Space Agency (ESA) & Airbus (2024). Copernicus DEM GLO-90 (90 m Global Digital Elevation Model). https://doi.org/10.5270/ESA-c5d3d65
 - GADM (2022). Database of Global Administrative Areas, Version 4.1. https://gadm.org

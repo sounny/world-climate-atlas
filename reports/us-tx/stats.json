@@ -10,6 +10,7 @@
   "data_tier": "full",
   "chelsa_unique_valid_cells": 944573,
   "chelsa_unique_total_cells": 944573,
+  "bio12_saturated_pixels": 0,
   "coastal_fallback_km": null,
   "projection": {
     "label": "Lambert Azimuthal Equal-Area (31.5\u00b0N, 99.4\u00b0W)",
@@ -467,7 +468,7 @@
       "class_label": "Hot & Moderate"
     },
     {
-      "name": "Ft.  Worth",
+      "name": "Ft. Worth",
       "lat": 32.74,
       "lon": -97.34,
       "bio1_c": 18.85,

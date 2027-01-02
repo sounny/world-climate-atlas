@@ -45,6 +45,7 @@ import palette_utils as pu  # noqa: E402
 USA_1_GEOJSON = bc.BOUNDARIES_DIR / "gadm41_USA_1.json"
 USA_STATES_OUT = bc.LC_ROOT / "outputs" / "usa_states"
 USA_FULL_CACHE = bc.LC_ROOT / "outputs" / "usa" / "display_cache.npz"
+GREAT_LAKES_GEOJSON = bc.DATA_DIR / "great_lakes_ne10m.geojson"
 
 CONUS_PROJ = "+proj=aea +lat_1=29.5 +lat_2=45.5 +lat_0=37.5 +lon_0=-96 +datum=WGS84 +units=m +no_defs"
 
@@ -100,6 +101,13 @@ def weighted_summary(values: np.ndarray, weights: np.ndarray) -> dict:
 
 
 def load_usa1_geometries():
+    gl_union = None
+    if GREAT_LAKES_GEOJSON.exists():
+        gl_data = json.loads(GREAT_LAKES_GEOJSON.read_text(encoding="utf-8"))
+        gl_union = unary_union([shape(f["geometry"]).buffer(0) for f in gl_data["features"]])
+        print(f"[LAKES] Loaded Great Lakes mask ({len(gl_data['features'])} lakes) from {GREAT_LAKES_GEOJSON.name}", flush=True)
+
+    gl_states = {"US-WI", "US-MN", "US-NY", "US-MI", "US-OH", "US-PA", "US-IL", "US-IN"}
     data = json.loads(USA_1_GEOJSON.read_text(encoding="utf-8"))
     by_iso = {}
     conus_parts = []
@@ -107,12 +115,14 @@ def load_usa1_geometries():
         props = feat.get("properties") or {}
         iso1 = str(props.get("ISO_1") or "").upper()
         name1 = str(props.get("NAME_1") or "")
-        geom = bc.drop_degenerate_parts(shape(feat["geometry"]))
+        geom = bc.drop_degenerate_parts(shape(feat["geometry"])).buffer(0)
+        if gl_union is not None and iso1 in gl_states:
+            geom = bc.drop_degenerate_parts(geom.difference(gl_union)).buffer(0)
         by_iso[iso1] = (name1, geom)
         if iso1 not in ("US-AK", "US-HI"):
             conus_parts.append(geom)
     conus_geom = bc.drop_degenerate_parts(unary_union(conus_parts))
-    return by_iso, conus_geom
+    return by_iso, conus_geom, gl_union
 
 
 def build_conus_dem_grid(conus_geom_4326):
@@ -190,6 +200,7 @@ def prepare_region_data(code: str, name: str, g_4326, dem_raw: np.ndarray, exten
     bio1_arr, _ = bc.read_chelsa_to_grid(bc.BIO1_GLOBAL, 0.1, -273.15, g_4326.bounds, (ny, nx), transform, dst_crs, wide_or_polar)
     bio12_arr, _ = bc.read_chelsa_to_grid(bc.BIO12_GLOBAL, 0.1, 0.0, g_4326.bounds, (ny, nx), transform, dst_crs, wide_or_polar)
     valid_b1_cells, total_b1_cells = bc.count_unique_chelsa_cells(bc.BIO1_GLOBAL, g_4326, wide_or_polar)
+    bio12_sat_cells = bc.count_bio12_saturated_cells(bc.BIO1_GLOBAL, bc.BIO12_GLOBAL, g_4326, wide_or_polar)
 
     raw_nan_b1 = int((inside & ~np.isfinite(bio1_arr)).sum())
     raw_nan_b12 = int((inside & ~np.isfinite(bio12_arr)).sum())
@@ -237,6 +248,7 @@ def prepare_region_data(code: str, name: str, g_4326, dem_raw: np.ndarray, exten
         "dem_unclipped": dem_unclipped,
         "valid_b1_cells": valid_b1_cells,
         "total_b1_cells": total_b1_cells,
+        "bio12_sat_cells": bio12_sat_cells,
         "raw_nan_b1": raw_nan_b1,
         "raw_nan_b12": raw_nan_b12,
         "raw_nan_dem": raw_nan_dem,
@@ -299,17 +311,7 @@ def sample_cities_for_regions(regions: list[dict], max_cities: int = 12) -> list
                 "class_label": bc.CLASS_LABELS[code],
             })
             break
-    cand.sort(key=lambda r: (0 if r["is_capital"] else 1, -r["pop"]))
-    seen = set()
-    cities = []
-    for c in cand:
-        if c["name"] in seen:
-            continue
-        seen.add(c["name"])
-        cities.append({k: v for k, v in c.items() if k not in ("pop", "is_capital")})
-        if len(cities) >= max_cities:
-            break
-    return cities
+    return bc._dedupe_cities(cand, max_cities=max_cities)
 
 
 def save_subnational_plate(reg: dict, display_extent_override=None, is_hawaii_crop: bool = False):
@@ -443,6 +445,7 @@ def save_subnational_plate(reg: dict, display_extent_override=None, is_hawaii_cr
         "data_tier": "full",
         "chelsa_unique_valid_cells": reg["valid_b1_cells"],
         "chelsa_unique_total_cells": reg["total_b1_cells"],
+        "bio12_saturated_pixels": reg["bio12_sat_cells"],
         "coastal_fallback_km": None,
         "projection": {
             "label": bc.human_proj_label(reg["proj4"]),
@@ -850,8 +853,9 @@ def rebuild_national_usa(conus: dict, ak: dict, hi: dict, usa_geom_4326):
         "website": "sounny.com",
         "date": "January 2027",
         "data_tier": "full",
-        "chelsa_unique_valid_cells": 100000,
-        "chelsa_unique_total_cells": 100000,
+        "chelsa_unique_valid_cells": int(conus["valid_b1_cells"] + ak["valid_b1_cells"] + hi["valid_b1_cells"]),
+        "chelsa_unique_total_cells": int(conus["total_b1_cells"] + ak["total_b1_cells"] + hi["total_b1_cells"]),
+        "bio12_saturated_pixels": int(conus["bio12_sat_cells"] + ak["bio12_sat_cells"] + hi["bio12_sat_cells"]),
         "coastal_fallback_km": None,
         "projection": {
             "label": "Albers Equal-Area Conic (CONUS, Alaska & Hawaii insets)",
@@ -908,10 +912,14 @@ def rebuild_national_usa(conus: dict, ak: dict, hi: dict, usa_geom_4326):
     render_usa_inset_poster("4x5", conus, ak, hi, rgba_c, sh_c, rgba_ak, sh_ak, rgba_hi, sh_hi, hi_disp_ext, hi_disp_geom, usa_geom_4326, stats, full_dir / "map_4x5.png")
     render_usa_inset_poster("a4", conus, ak, hi, rgba_c, sh_c, rgba_ak, sh_ak, rgba_hi, sh_hi, hi_disp_ext, hi_disp_geom, usa_geom_4326, stats, full_dir / "map_a4.png", full_dir / "map_a4.pdf")
 
-    # Summary chart using national pooled pixels (sample <= 45,000 inside render_summary_chart)
-    flat_inside = np.ones((1, len(b1_all)), dtype=bool)
-    bivar_all = np.concatenate([conus["bivar_nat"][conus["inside"]], ak["bivar_nat"][ak["inside"]], hi["bivar_nat"][hi["inside"]]])[None, :]
-    bc.render_summary_chart("United States", b1_all[None, :], b12_all[None, :], flat_inside, bivar_all, stats, full_dir / "summary_chart.png")
+    # Area-weighted summary chart Panel A sampling so Hawaii is NOT oversampled 20x vs CONUS/AK
+    rng = np.random.default_rng(42)
+    n_sample = min(45000, len(b1_all))
+    probs = w_all / w_all.sum()
+    s_idx = rng.choice(len(b1_all), size=n_sample, replace=False, p=probs)
+    bivar_pool = np.concatenate([conus["bivar_nat"][conus["inside"]], ak["bivar_nat"][ak["inside"]], hi["bivar_nat"][hi["inside"]]])
+    flat_inside = np.ones((1, n_sample), dtype=bool)
+    bc.render_summary_chart("United States", b1_all[s_idx][None, :], b12_all[s_idx][None, :], flat_inside, bivar_pool[s_idx][None, :], stats, full_dir / "summary_chart.png")
 
     bc.save_web_jpg(full_dir / "map_4x5.png", web_dir / "map_4x5.jpg", max_width=1000, quality=85)
     bc.save_web_jpg(full_dir / "summary_chart.png", web_dir / "summary_chart.jpg", max_width=1200, quality=85)
@@ -932,8 +940,10 @@ def main():
     args = ap.parse_args()
 
     bc.load_meta_caches()
-    by_iso, conus_geom = load_usa1_geometries()
+    by_iso, conus_geom, gl_union = load_usa1_geometries()
     usa_geom_4326, _ = bc.load_geojson_geom(bc.BOUNDARIES_DIR / "gadm41_USA_0.json")
+    if gl_union is not None:
+        usa_geom_4326 = bc.drop_degenerate_parts(usa_geom_4326.buffer(0).difference(gl_union))
 
     # 1. Build CONUS (Lower 48)
     dem_conus, ext_conus, proj_conus = build_conus_dem_grid(conus_geom)

@@ -2,7 +2,7 @@
 
 **Author:** Moulay Anwar Sounny-Slitine, PhD (`sounny.com`)  
 **Continent:** Antarctica  
-**Mapped Area:** 77 km² (2,670,396 grid pixels; `194` overlapping CHELSA ~1 km source cells, tier: `full`)  
+**Mapped Area:** 50 km² (1,716,493 grid pixels; `194` overlapping CHELSA ~1 km source cells, tier: `full`)  
 **Projection:** Lambert Azimuthal Equal-Area (54.4°S, 3.4°E)  
 **Boundaries:** GADM 4.1 ADM0
 
@@ -18,41 +18,42 @@
 
 ## Executive Summary
 
-- **Annual Mean Temperature (BIO1):** `-3.55°C` to `-0.55°C` (median `-1.38°C`, mean `-1.56°C`, tertiles `T1 = -2.00°C`, `T2 = -0.77°C`).
-- **Annual Precipitation (BIO12):** `1496.7` to `3,757.4 mm/yr` (median `2,373.2 mm/yr`, mean `2,459.7 mm/yr`, tertiles `P1 = 2059.4 mm/yr`, `P2 = 2766.4 mm/yr`).
-- **Elevation (Copernicus DEM GLO-90):** `0 m` to `739 m` (median `184 m`, mean `225 m`).
-- **Dominant Bivariate Class:** **Cool & Wet (Class 13)** covers `30.71%` (23.7 km²).
+- **Annual Mean Temperature (BIO1):** `-3.55°C` to `-0.55°C` (median `-2.05°C`, mean `-2.09°C`, tertiles `T1 = -2.53°C`, `T2 = -1.64°C`).
+- **Annual Precipitation (BIO12):** `1653.2` to `3,757.4 mm/yr` (median `2,794.5 mm/yr`, mean `2,786.4 mm/yr`, tertiles `P1 = 2537.2 mm/yr`, `P2 = 3049.6 mm/yr`).
+- **Elevation (Copernicus DEM GLO-90):** `0 m` to `739 m` (median `342 m`, mean `349 m`).
+- **Dominant Bivariate Class:** **Hot & Dry (Class 31)** covers `29.20%` (14.5 km²).
 - **Empty Matrix Cells (`0.00%`):** 11 (Cool & Dry), 33 (Hot & Wet).
-- **Empirical Lapse Rate:** `-4.52°C per 1,000 m` across 200 m elevation bins (pixel Pearson `r = -0.986` for BIO1 vs elevation, `r = 0.942` for BIO12 vs elevation).
+- **Empirical Lapse Rate:** `-3.69°C per 1,000 m` across 200 m elevation bins (pixel Pearson `r = -0.977` for BIO1 vs elevation, `r = 0.907` for BIO12 vs elevation).
+- **Coastline / DEM Alignment Note:** GADM 4.1 Bouvet Island polygon (77.1 km2) extends ~36% east beyond the island shoreline in Copernicus DEM GLO-90; mapped land mask is clipped to valid DEM land (> 0.5 m, hole-filled), yielding 49.6 km2 (real area ~49 km2).
 
 ## Equal-Area Tertile Matrix (3x3)
 
 | Code | Class Label | Hex | Area (km²) | Share (%) | Mean BIO1 (°C) | Mean BIO12 (mm/yr) | Mean Elev. (m) |
 | :--- | :--- | :--- | ---: | ---: | ---: | ---: | ---: |
 | 11 | Cool & Dry | `#E4E1DB` | 0.00 | 0.00% | - | - | - |
-| 21 | Moderate & Dry | `#F2B980` | 3.35 | 4.35% | -0.99 | 1,950.7 | 59.2 |
-| 31 | Hot & Dry | `#D95F02` | 22.36 | 28.99% | -0.57 | 1,810.8 | 0.2 |
-| 12 | Cool & Moderate | `#8AB8D8` | 2.03 | 2.63% | -2.25 | 2,622.0 | 425.3 |
-| 22 | Moderate & Moderate | `#9E93A6` | 20.33 | 26.36% | -1.40 | 2,406.3 | 178.4 |
-| 32 | Hot & Moderate | `#994D32` | 3.35 | 4.35% | -0.65 | 2,117.9 | 1.0 |
-| 13 | Cool & Wet | `#1C6BA0` | 23.68 | 30.71% | -2.78 | 3,193.3 | 507.3 |
-| 23 | Moderate & Wet | `#2E4A6E` | 2.03 | 2.63% | -1.89 | 2,824.6 | 301.7 |
+| 21 | Moderate & Dry | `#F2B980` | 2.05 | 4.13% | -1.86 | 2,407.1 | 302.5 |
+| 31 | Hot & Dry | `#D95F02` | 14.48 | 29.20% | -1.18 | 2,237.7 | 130.7 |
+| 12 | Cool & Moderate | `#8AB8D8` | 2.10 | 4.24% | -2.77 | 2,923.7 | 547.2 |
+| 22 | Moderate & Moderate | `#9E93A6` | 12.37 | 24.96% | -2.03 | 2,801.5 | 344.0 |
+| 32 | Hot & Moderate | `#994D32` | 2.05 | 4.13% | -1.52 | 2,606.3 | 220.8 |
+| 13 | Cool & Wet | `#1C6BA0` | 14.42 | 29.09% | -3.03 | 3,335.3 | 559.4 |
+| 23 | Moderate & Wet | `#2E4A6E` | 2.10 | 4.24% | -2.41 | 3,118.1 | 419.0 |
 | 33 | Hot & Wet | `#2E1E36` | 0.00 | 0.00% | - | - | - |
 
 ## Empirical Climate & Terrain Extrema
 
 | Extreme | BIO1 (°C) | BIO12 (mm/yr) | Elev. (m) | Lat (°N) | Lon (°E) |
 | :--- | ---: | ---: | ---: | ---: | ---: |
-| Hottest pixel | -0.55 | 1,572.8 | 0 | -54.402 | 3.433 |
+| Hottest pixel | -0.55 | 1,675.7 | 2 | -54.412 | 3.287 |
 | Coldest pixel | -3.55 | 3,709.2 | 658 | -54.404 | 3.354 |
 | Wettest pixel | -3.55 | 3,757.4 | 701 | -54.413 | 3.354 |
-| Driest pixel | -0.55 | 1,496.7 | 0 | -54.420 | 3.478 |
+| Driest pixel | -0.60 | 1,653.2 | 0 | -54.407 | 3.285 |
 | Highest pixel | -3.30 | 3,580.8 | 739 | -54.407 | 3.351 |
-| Lowest pixel | -0.67 | 2,058.9 | 0 | -54.386 | 3.351 |
+| Lowest pixel | -1.33 | 2,154.2 | 0 | -54.453 | 3.327 |
 
 ## Data Sources & Citations
 
-- Karger, D. N., Conrad, O., Bohner, J., Kawohl, T., Kreft, H., Soria-Auza, R. W., Zimmermann, N. E., Linder, H. P., & Kessler, M. (2017). Climatologies at high resolution for the earth's land surface areas. *Scientific Data*, 4, 170122. https://doi.org/10.1038/sdata.2017.122
+- Karger, D. N., Conrad, O., Böhner, J., Kawohl, T., Kreft, H., Soria-Auza, R. W., Zimmermann, N. E., Linder, H. P., & Kessler, M. (2017). Climatologies at high resolution for the earth's land surface areas. *Scientific Data*, 4, 170122. https://doi.org/10.1038/sdata.2017.122
 - Karger, D. N., et al. (2021). Climatologies at high resolution for the earth's land surface areas Version 2.1 (CHELSA V2.1). EnviDat. https://doi.org/10.16904/envidat.228.v2.1
 - European Space Agency (ESA) & Airbus (2024). Copernicus DEM GLO-90 (90 m Global Digital Elevation Model). https://doi.org/10.5270/ESA-c5d3d65
 - GADM (2022). Database of Global Administrative Areas, Version 4.1. https://gadm.org
